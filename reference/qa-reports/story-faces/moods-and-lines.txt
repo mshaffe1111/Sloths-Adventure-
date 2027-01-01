@@ -1,0 +1,719 @@
+## prologue
+0 [Pokey:face_calm_closed] Narrator: Morning came down through the canopy one branch at a time. Pokey's branch was usually last.
+1 [Pokey:surprised Dot:yelp] Dot: I'm sorry, I'm so sorry I'm late. I have letters. Important letters. I wanted to have them here this morn
+2 [Pokey:happy Dot:perch] Pokey: Well. It seems to me that it's still morning.
+3 [Pokey:happy Dot:puzzled] Dot: Yesterday morning. I meant yesterday morning.
+4 [Dot:puzzled] Pokey: Oh. Well, you're really late then.
+5 [Pokey:happy Dot:yelp] Dot: There was a headwind over the river, I hit it head on, and then there was another one right behind it, a 
+6 [Dot:perch] Narrator: She stopped and looked at him properly.
+7 [Pokey:surprised Dot:puzzled] Dot: You look thin. Have you lost weight? Have you been eating?
+8 [Pokey:happy Meeca:cheer Dot:perch] Meeca: Dot. If I've told you once, I've told you twice. It's fine. It's just mail. Come here, both of you, come 
+9 [Pokey:happy Meeca:happy Dot:perch] Pokey: I'm looking. I'm looking.
+10 [Pokey:happy Dot:perch] Meeca: It's never opened for me. Not once. Not since Grandma. Everybody sit down. Sit, sit, I'll go get the tea,
+13 [Meeca:happy Dot:perch] Pokey: How long are we gonna sit here and watch it?
+14 [Dot:perch] Meeca: All day, if it takes all day.
+15 [Meeca:laugh Dot:perch] Pokey: I'm happy for you. I really am. But sitting here staring at it isn't gonna make it grow any faster.
+16 [Pokey:happy Dot:perch] Meeca: You once sat and watched a snail win a race.
+17 [Meeca:laugh Dot:perch] Pokey: Of course I did. He trained for it.
+18 [Pokey:happy Meeca:happy Dot:cheer] Dot: Well, you can't watch a flower all day on an empty stomach. I'll go get snacks. Don't let it open without
+19 [Pokey:worried Meeca:surprised] Narrator: She was already lifting off the branch when the birds went quiet. Every one of them, all at once.
+20 [Pokey:worried Meeca:surprised Dot:gasp] Narrator: Dot stopped in the air. And way off in the distance, up in the Highlands, thunder.
+21 [Pokey:worried Meeca:surprised] Pokey: Did I just hear thunder? You know how I feel about thunder.
+22 [PN:hold_branch Meeca:surprised] Narrator: His hands were already on the branch. Both of them.
+23 [PN:hold_branch Meeca:sad] Pokey: It's only weather. It's only weather.
+24 [PN:hold_branch Meeca:sad Dot:sad] Narrator: Meeca looked at his hands. Then, to be kind, she looked at the sky. Dot's wing went to the pouch at her s
+25 [PN:hold_branch Meeca:scared Dot:yelp] Dot: That's not weather. Inside. Both of you, inside, right now. Meeca, leave the flower. Pokey, I need you to
+26 [Pokey:worried Meeca:scared] Narrator: The Heartbloom closed up, petal over petal, and its light went out.
+27 [Pokey:worried Meeca:scared boss10:shadow] Narrator: Soldiers came, in two straight lines. The one in front was bigger than the rest.
+28 [Pokey:worried Meeca:scared boss10:shadow] General I: The General does not knock.
+29 [Pokey:worried boss10:shadow] Meeca: It's a garden. There's no door.
+30 [Pokey:worried Meeca:scared boss10:shadow] General I: That one. She's the keeper. Bring her to me.
+31 [Pokey:worried boss10:shadow] Meeca: Excuse me? You're blocking my flower.
+32 [Pokey:worried Meeca:surprised boss10:shadow] General I: Come, little bloom. You're coming with me.
+33 [Pokey:worried Meeca:surprised boss10:shadow] Meeca: Who told you that?
+34 [Pokey:worried Meeca:scared boss10:angry] General I: Grab her. We're leaving.
+35 [Meeca:scared boss10:angry] Pokey: Excuse me, sir? I think there's been some kind of misunderstanding here.
+36 [Meeca:scared boss10:angry] Pokey: Are you feeling okay? You seem a little grumpy.
+37 [Pokey:worried Meeca:scared boss10:angry] General I: The General has flattened forts for less.
+38 [Pokey:worried Meeca:scared boss10:angry] General I: One.
+39 [Pokey:urgent Meeca:scared] Narrator: Pokey looked over at Meeca, and he moved faster than he had ever moved in his life.
+40 [Pokey:urgent boss10:angry] General I: Two.
+41 [Pokey:urgent Meeca:scared] Narrator: He threw his arms out toward her, reaching for her hand.
+42 [Pokey:urgent boss10:angry] General I: Three.
+43 [Pokey:urgent Meeca:scaredwave] Meeca: Pokey! Pokey, help me! Follow the petals! Follow the petals, Pokey!
+44 [Pokey:worried boss10:angry] General I: Him? Save you? He's too slow. He was always too slow. He'll never make it. Nothing slow has ever reached 
+45 [Pokey:worried Dot:yelp] Dot: Pokey. Pokey, look at me. Look at me. I'm the fast one. I'll follow them. I'll see where. And I'll come s
+46 [Pokey:sad] Narrator: And she was gone.
+49 [Pokey:hurt] Narrator: He tripped over the old root he said good morning to every day, and this time he didn't say anything to i
+50 [Pokey:sad] Narrator: When he looked up, they were a line along the ridge. Then they were only rain.
+51 [Pokey:sad GR:stand_hands] Narrator: He stood there alone in the rain. And for a second, by the closed-up Heartbloom, he could have sworn he s
+52 [Pokey:surprised GR:point] Grandma: Follow the petals, Pokey.
+53 [Pokey:surprised] Narrator: He blinked the rain out of his eyes. There was nobody there.
+54 [Pokey:face_surprised+face_worried] Pokey: Was that Meeca's grandma?
+55 [PX:petal_glow] Narrator: On his wrist, the faded petal Meeca had tied there years ago began to warm, and slowly, all by itself, it
+56 [Pokey:face_calm] Pokey: Hang on, Meeca. I'm coming. I'm slow, but I'm coming.
+## open1
+0 [small:sign+laughing] Narrator: The squirrels who lived under the old vine had put up a sign years ago, the day Pokey sat on that vine fo
+1 [small:sign+shocked] Narrator: They'd been watching him leave for two days now. He was almost out of sight.
+2 [small:sign+shocked] Squirrel: Hey! Sloth! Where are you going?
+3 [small:sign+shocked] Pokey: North.
+4 [small:sign+laughing] Squirrel: North! At that speed? See you next year!
+5 [small:kids+laughing] Narrator: Somewhere behind the squirrel, a lot of smaller squirrels laughed.
+6 [small:kids+laughing] Pokey: I'll write.
+9 [Pokey:surprised Dot:yelp] Dot: Pokey! Pokey, there you are, oh, thank goodness. Don't move. Don't you move.
+10 [Dot:yelp] Pokey: Historically, not a problem.
+11 [Pokey:surprised Dot:yelp] Dot: Do you know how many pink things there are in this forest? Do you have any idea? I followed the petals fo
+13 [Dot:sad] Narrator: Dot's wing went to the pouch at her side.
+15 [Pokey:happy] Pokey: Not very fast.
+16 [Pokey:worried] Pokey: Did you see her? Is she okay?
+17 [Pokey:worried] Dot: She's okay. She's okay. They took her all the way up to the Highlands, Pokey, to the fortress, the big on
+19 [Pokey:happy] Dot: One of them looked right at me and said, "Is that a hummingbird?" And a different one said, "Where?" And 
+22 [Pokey:worried] Pokey: So I can't tell her I'm coming.
+23 [Pokey:worried] Dot: She knows you're coming.
+25 [Pokey:happy] Dot: "Pokey. If you have this, you found the petal. I put it low so you wouldn't have to look up. I saw you ru
+26 [PX:read_a] Narrator: Pokey read it again himself, slowly, the part about running.
+27 [Pokey:determined] Pokey: Which way?
+28 [Pokey:determined] Dot: North. Everything's north. The petals go north.
+29 [boss1:shadow] Narrator: On a branch above them, something long shifted its weight. It had been told to look fearsome and had been
+## mid1
+0 [Pokey:tired] Dot: I've got another one. I was saving it. You looked like you needed it.
+1 [Pokey:happy] Dot: "Pokey. I'm fine. I have a window, a chair, a blanket that smells like mothballs, and a lieutenant who sa
+2 [MS:desk_write_a+desk_write_b] Narrator: Far away, in a tower, a sloth sat up straight at a desk by a window. She had been sitting that way for an
+4 [Pokey:think] Narrator: He ran a claw under the writing. The words sat on the line, evenly, from one edge of the paper to the oth
+5 [Pokey:worried] Pokey: She falls off the end of the line. Always. She runs out of room and writes the last word on top.
+6 [Pokey:worried] Dot: Look, she even left margins. She had room for—
+7 [Pokey:worried Dot:sad] Narrator: Dot stopped.
+8 [Pokey:worried Dot:sad] Pokey: Yeah.
+9 [Pokey:tired] Narrator: He folded the note along its own creases and put it in the satchel with the first one. It took him two tr
+## boss1
+0 [boss1:calm] Venom Fan: Ssloth. What are you doing on my branch?
+1 [Pokey:determined boss1:calm] Pokey: I'm going to get Meeca back.
+2 [boss1:calm] Venom Fan: You're going to take her from him? From the General. Up there. I was told to stop anyone who followed her
+3 [boss1:angry] Venom Fan: You'll have to get through me, ssloth. Take all the time you need.
+4 [boss1:calm] Pokey: I usually do.
+## beaten1
+0 [boss1:beaten] Venom Fan: Tied up. By the slowest sloth in the whole rainforest.
+1 [Pokey:happy boss1:beaten] Pokey: Wait till the neighbors hear.
+2 [boss1:beaten] Venom Fan: She thanked me, on the way past. I am not often thanked.
+3 [boss1:beaten] Venom Fan: The king at the river has a crown now. Don't laugh.
+4 [Pokey:happy boss1:beaten] Pokey: May I go past now?
+5 [boss1:beaten] Venom Fan: Mind the knot, little branch.
+## open2
+1 [Pokey:happy] Pokey: Huh. I could live here.
+2 [Pokey:happy Dot:yelp] Dot: Don't you dare.
+3 [TC:hat_shout] Narrator: At the top of the bank, the village crier, Gruntlewick, was reading out a flood warning. He had started o
+4 [PO:walk_parcel TC:scroll] Dot: And that's the mailman. With the package. He's been taking that package to number nine since before the r
+5 [Pokey:happy PO:carry_walk TC:scroll] Narrator: The mailman and Pokey passed each other on the path. They nodded. It took a while, and neither of them mi
+6 [TC:announce] Gruntlewi: Young man. You've come a long way. Are your folks behind you? They'll want to know where you've gotten to
+7 [TC:announce] Pokey: Somewhere back there. I think they stopped for lunch.
+8 [TC:hat_stand] Gruntlewi: Ah. Then they'll catch up.
+9 [TC:hat_stand] Pokey: Any day now.
+10 [Dot:flinch TC:hat_stand] Narrator: Dot had been in the middle of a sentence. She left it there and went and looked hard at a reed.
+11 [PX:petal_wrist] Narrator: Pokey touched the petal on his wrist.
+12 [boss2:shadow] Narrator: Out on the water, a log was drifting toward the bank, against the current. On top of the log, slightly cr
+## mid2
+0 [PO:carry_stand TC:point_bell] Narrator: The village had promised Pokey a raft. They started building it the morning he arrived. By the afternoon,
+1 [Pokey:tired] Narrator: Pokey sat on the bank and watched them.
+2 [Pokey:tired Dot:puzzled] Dot: Pokey. Your foot's tapping.
+4 [Pokey:surprised] Dot: It is. Look at it. I've known you your whole life, and I have never once seen that foot move on its own.
+5 [Pokey:think] Narrator: Pokey looked down at his foot. He put his hand on it.
+7 [Dot:perch] Dot: Every single day.
+9 [Pokey:worried] Dot: "Every guardian wears an iron collar with thorns on the inside. They scratch at them when they think they
+12 [PO:carry_stand] Narrator: Down on the bank, a sloth carefully fitted the first log of the raft into place, stepped back, and looked
+16 [Dot:flinch] Dot: It's a thing. It isn't for you.
+## boss2
+0 [boss2:angry] Crocus Re: HALT! You stand on the bank of Crocus Rex, King of the Sunlit Riverbank! The toll is one traveler, and to
+1 [boss2:calm] Pokey: Nice crown.
+2 [boss2:calm] Crocus Re: Don't look at it. It's crooked. The little keeper made it for me on the way across, with a soldier on eac
+3 [boss2:calm] Pokey: It suits you.
+4 [boss2:angry] Crocus Re: Does it? No. NO. Nice try. It is a matter of professional pride that I bite something first.
+## beaten2
+0 [boss2:beaten] Crocus Re: Upside down! I, Crocus Rex, King of the Sunlit Riverbank, upside down in my own river! The village will n
+1 [Pokey:happy boss2:beaten] Pokey: They're pretty slow. You've got a few years.
+2 [boss2:beaten] Crocus Re: My crown! It is crooked... I like it crooked. Fine. You may have the river. The General need not know. An
+3 [Pokey:happy boss2:beaten] Pokey: I'll tell her.
+4 [boss2:beaten] Crocus Re: Now go. Before I'm ordered to be unreasonable.
+## mem_waiting
+1 [small:hammering] Narrator: Below him, a squirrel was nailing up a sign. It said THE SLOTH.
+2 [Meeca:happy] Meeca: You've been on this vine two days. Is it a good vine?
+3 [Pokey:happy Meeca:happy] Pokey: Very good. I'm nearly halfway.
+7 [Pokey:think Meeca:laugh] Pokey: I've lost track. It's still a good vine.
+8 [Meeca:happy] Narrator: Every other cub who came along that branch had said "Hurry up" or "Can you move?" She sat down next to hi
+9 [Pokey:surprised Meeca:cheer] Meeca: Then I'll wait. I brought breakfast.
+10 [Meeca:happy] Pokey: Won't you be bored?
+11 [Pokey:happy Meeca:think] Meeca: Nobody's ever let me look at anything this long.
+12 [Pokey:happy Meeca:happy] Narrator: She waited six hours. When he got to the end of the vine, she was still there, and she had saved him the 
+## open3
+1 [Dot:flinch] Dot: I don't do dark, Pokey. I do daylight. I'll do a little dusk if I have to. This isn't dusk. This is the i
+2 [Pokey:happy] Pokey: Stay close. I'm dim, but I'm steady.
+3 [Pokey:happy] Dot: Dim and steady. Fine. Don't let go of me.
+4 [Pokey:happy Dot:puzzled] Dot: Have you got everything? Petal? Satchel? Ears?
+5 [Pokey:happy] Narrator: Pokey stopped to listen to the glowworms, and the glowworms noticed. One at a time, over his head, they t
+7 [Pokey:worried] Narrator: On the floor, in the mud, were footprints. Each one was as wide as Pokey was tall. They went once around 
+8 [Pokey:worried] Dot: I'm looking at them with my eyes closed.
+10 [Pokey:worried boss3:shadow] Narrator: Far back in the dark, two eyes opened, and didn't blink. Whatever it was, it could stand perfectly still,
+## mid3
+1 [Pokey:surprised] Pokey: Like what?
+3 [Pokey:surprised Dot:flinch] Dot: And then there were boots everywhere, so I hid them. In ferns. A lot of ferns. All the way to the mountai
+4 [Pokey:surprised] Pokey: In ferns.
+5 [Pokey:surprised] Dot: It was a good plan. The ferns were the problem. All ferns look alike.
+8 [Pokey:duck] Narrator: So the search for Meeca's grandma's things began. A sloth crouched beside a fern, and a hummingbird hover
+## boss3
+0 [boss3:calm] Shadow Pr: Word came down the river that the snake lost to a sloth. I did not believe it. I still do not.
+1 [boss3:calm] Shadow Pr: You will not see me coming, little sloth. I am the dark between the threads. I try to be.
+2 [boss3:calm] Pokey: I can wait.
+3 [boss3:calm] Shadow Pr: Everyone says that. Then they hurry. Everyone hurries. Not one has lasted me past the second hour.
+4 [Pokey:determined boss3:calm] Pokey: I never learned how to hurry.
+## beaten3
+0 [boss3:beaten] Shadow Pr: That was not a game. I was resting. I do my resting very fast.
+1 [Pokey:happy boss3:beaten] Pokey: You purred.
+2 [boss3:beaten] Shadow Pr: That was the cave.
+3 [boss3:beaten] Shadow Pr: My collar has gone quiet. It is never quiet for long. So listen.
+4 [boss3:beaten] Shadow Pr: Meeca went north, toward the clouds. The thorns on our necks are called the Iron Pact. Ask the others how
+## mem_horn
+0 [Pokey:tired] Narrator: They came out of the Grotto at dawn, the way you come out of a long sleep: slowly, not quite sure of the 
+1 [Pokey:tired Dot:cheer] Dot: We did it. You did it. I was there, and I was loud.
+2 [Pokey:happy] Pokey: You were really loud. It helped.
+4 [Pokey:determined boss3:beaten] Pokey: She's up there.
+5 [Pokey:determined boss3:beaten] Dot: And the weather lives up there too. I've been trying not to say it.
+6 [boss3:beaten] Shadow Pr: North, past the falls. Follow the wind, not the path. And, sloth. When the horn sounds, do not stand near
+7 [Pokey:worried boss3:beaten] Pokey: What horn?
+8 [Pokey:worried boss3:beaten] Narrator: The note came down out of the north. It was so low he felt it in his feet before he heard it, and back in
+9 [Pokey:worried Dot:gasp boss3:angry] Narrator: It rolled on and on, like thunder. Pokey grabbed the ledge.
+10 [Pokey:worried boss3:angry] Narrator: The collar on the Prowler's neck turned the red of a coal. His eyes went flat, as if someone far away had
+11 [Pokey:urgent boss3:angry] Shadow Pr: Run. Run, little one. I cannot—
+12 [Pokey:urgent boss3:angry] General I: Prowler. The ledge.
+13 [Pokey:urgent boss3:angry] Narrator: The Prowler's claws came down on the ledge. He fought them every inch of the way, and he wasn't strong en
+14 [Pokey:urgent boss3:angry] Shadow Pr: Forgive me, little one. Forgive me.
+## mem_map
+3 [LP:stand_worry] Lieutenan: Sir, I am sorry to interrupt. I am also sorry to report that the mess hall is out of forks.
+4 [LP:stand_worry] General I: Spoons.
+5 [LP:shrug] Lieutenan: Sir, the spoons are for the soup. I am sorry. People will notice. Sir. Everyone will notice.
+6 [LP:tray_walk] Narrator: Pell went away and came back with a tray of spoons.
+7 [LP:stand_worry] Narrator: The General laid his paw flat on the map. The last fork stood four fingers from the tower.
+8 [LP:stand_worry] General I: He has not gone around anything. Not the river. Not the Grotto. He walks straight through.
+9 [LP:hands_clasped] Lieutenan: That is very foolish of him, sir.
+10 [LP:hands_clasped] General I: Yes.
+11 [LP:hands_clasped] General I: Lieutenant. The prisoner will have a blanket. That is an order. It is not from me.
+12 [LP:salute_nervous] Lieutenan: Yes, sir. Not from you, sir.
+13 [LP:hands_clasped] General I: Go to bed, Lieutenant. Leave the lantern.
+14 [LP:salute_nervous] Lieutenan: Yes, sir. Good night, sir. I am sorry about the spoons.
+## mid4
+1 [Pokey:worried] Pokey: Short.
+2 [Pokey:worried] Narrator: Today's note said, "Still here." That was all of it.
+3 [Pokey:think] Narrator: Dot kept turning so Pokey would only see one side of her.
+5 [Pokey:worried Dot:sad] Narrator: She didn't, and then she did. There was a bare patch on her tail the size of a thumb.
+6 [Pokey:worried Dot:sad] Dot: It's nothing. It's the netting. It's a scratch. It's nine scratches. I'm fine.
+8 [Pokey:surprised] Dot: Two words weigh nothing. I checked. I weighed it against a berry, and the berry won. I was really thoroug
+9 [Pokey:happy] Pokey: Oh, Dot.
+10 [Pokey:happy] Dot: Don't. I'll cry, and I can't afford the water weight.
+## boss4
+0 [boss4:angry] Sky Sover: Nothing climbs my cliffs. State your business, sloth, and keep it short. I was mid-dive.
+1 [Pokey:determined boss4:calm] Pokey: I'm going to get Meeca back.
+2 [boss4:calm] Sky Sover: I saw her. She waved. I have orders concerning whatever follows her. You're the one who went off the ledg
+3 [boss4:calm] Pokey: Slowly.
+4 [boss4:calm] Dot: He's very polite, he gets that from me, I mean he doesn't, I'm a bird, but he gets it from me.
+5 [boss4:angry] Sky Sover: The cat says you outwaited him. Cats lie.
+## beaten4
+0 [boss4:beaten] Sky Sover: I am never on the ground. The owls will be talking about this for a year.
+1 [Pokey:happy boss4:beaten] Pokey: I won't tell anybody.
+2 [boss4:beaten] Dot: I'm telling everybody.
+3 [boss4:beaten] Sky Sover: The cat did not lie, then. The cliff is yours. I am relieved, if you must know. Do not repeat that. And I
+4 [Pokey:happy boss4:beaten] Pokey: I know. I heard who did.
+5 [boss4:beaten] Sky Sover: Good. Watch the next collar. The General's hand is on every one of them, and it does not ask.
+## mem_garden
+0 [Meeca:think GR:water] Narrator: The Heartbloom garden, years ago. Meeca's grandma was teaching her how to keep it.
+1 [Meeca:think GR:wave_talk] Grandma: Don't fuss at it, dear. Sit.
+2 [Meeca:think GR:laugh] Meeca: But how will I know it's happy?
+3 [Meeca:think GR:hand_chest] Grandma: When it opens. Until then, you bring a chair, and you sit with it, and you don't poke. Bring your knittin
+5 [Pokey:worried Meeca:laugh GR:look_up] Pokey: I think I watered the fern.
+6 [Pokey:worried Meeca:laugh GR:giggle] Meeca: You watered the fern, the snail, and my sandal.
+7 [Pokey:worried Meeca:laugh GR:hand_chest] Grandma: Thank you for watering it anyway, Pokey. The fern never gets any. That frond's been unrolling all week. S
+8 [Pokey:happy Meeca:happy GR:laugh] Pokey: It's Monday.
+9 [Pokey:happy Meeca:happy GR:wave_talk] Grandma: You're staying for supper, Pokey. You always are.
+10 [Pokey:happy Meeca:happy GR:wave] Narrator: The frond unrolled another inch while they argued about the sandal.
+## open5
+0 [Pokey:tired] Narrator: The Orchid Sanctuary was the loveliest place on the whole road, and Pokey was counting the insides of his
+1 [Pokey:worried] Narrator: It was barely afternoon, and the orchids were already closing, a few at a time.
+2 [small:carving Pokey:surprised] Narrator: On the trunk of the first tree, someone had carved a message with something small and sharp. The letters 
+3 [Pokey:face_happy+face_worried] Pokey: She got away from them.
+4 [Pokey:surprised Dot:yelp] Dot: She what? No. I followed that column the whole way up. She walked the whole way, Pokey, I watched her—
+6 [Pokey:happy] Dot: With a hairpin. She's so resourceful. She's the most resourceful person I know. And now she doesn't have 
+7 [Pokey:happy] Dot: If she carved one, she carved more. She never leaves just one of anything. Watch the trees.
+8 [boss5:shadow] Narrator: A little table stood in the middle of the path, set for two: china cups, a plate of tiny cakes, two soft 
+9 [boss5:shadow] Pokey: That's very polite.
+10 [boss5:shadow] Dot: That's what makes it scary.
+11 [Pokey:tired boss5:shadow] Narrator: Pokey looked at the chairs. They looked back.
+12 [boss5:shadow] Pokey: Dot. Be honest. How bad would it be if I just sat for one minute?
+13 [boss5:shadow] Dot: You'd be a chair, Pokey. You'd be, forever, a very still chair.
+## mid5
+0 [Pokey:tired] Narrator: They stopped to rest on a branch where the orchids hung in rows. Pokey stood, because the note said so. D
+4 [Pokey:worried] Dot: Somebody I'm scared of.
+7 [Pokey:worried Dot:sad] Narrator: She stopped.
+8 [Pokey:happy] Pokey: Then give it to him when you're ready. Not before.
+9 [Pokey:worried] Dot: And what if it's too late by then?
+10 [Pokey:happy] Pokey: Slow isn't stopped.
+11 [Pokey:happy] Dot: Is that true, or is that just something you say?
+12 [Pokey:happy] Pokey: I don't know yet. It hasn't been wrong.
+## boss5
+0 [boss5:calm] Tarantula: Welcome, darling. Do stay awhile. Everyone does. Eventually.
+1 [boss5:calm] Pokey: I can't stay. My friend's in a tower.
+2 [boss5:calm] Dot: There's a doily, Pokey. Nothing good has ever had a doily.
+3 [boss5:angry] Tarantula: The eagle sent word a sloth was coming, so I set the table. A week ago. I thought, he'll be along any min
+4 [boss5:calm] Pokey: Sorry I'm late.
+## beaten5
+0 [Pokey:happy boss5:beaten] Pokey: I'll send a thank-you note.
+1 [boss5:beaten] Tarantula: Don't get up. The pot's still warm.
+2 [boss5:beaten] Tarantula: The cat told you to ask how it began, didn't he?
+3 [boss5:beaten] Tarantula: I'll tell you.
+## mem_tea
+0 [boss5:calm] Narrator: The Tarantula Queen didn't bow. She laid out four cups, a plate of small cakes, and a napkin that was cle
+1 [boss5:calm] Tarantula: I know you're in a hurry. Stay anyway. I hadn't poured for anyone in nine years, and I'd like to remember
+2 [Pokey:worried boss5:calm] Dot: Pokey, it's still a trap.
+3 [boss5:calm] Pokey: It's a tea.
+4 [boss5:calm] Dot: It's a trap with cookies, which is the worst kind. I'm not drinking anything. I'm forty percent sugar alr
+5 [Pokey:happy boss5:calm] Narrator: Pokey drank the whole cup, down to the leaves. The Queen watched every sip.
+6 [Pokey:happy Dot:puzzled boss5:calm] Dot: Sip. Don't gulp. She's watching you gulp.
+7 [boss5:calm] Tarantula: You'll forgive an old queen for asking. It's a long road, and the Highlands are cold. Why do you keep goi
+8 [Pokey:face_happy] Pokey: Because she waited for me once.
+9 [boss5:calm] Tarantula: Ah.
+10 [boss5:calm] Tarantula: Mind that chair. I dust it every morning. He always put his feet up on it, and he took too much honey and
+11 [Pokey:surprised boss5:calm] Pokey: Who sat there?
+12 [Pokey:surprised boss5:calm] Tarantula: Iron-Claw. Before he was anyone's General. Then came the storm. His wife died in it, and the help came la
+13 [Pokey:surprised boss5:calm] Tarantula: We said yes. All but one of us. That's all the Pact is. I poured him a cup first. He never touched it, an
+14 [Pokey:surprised boss5:calm] Tarantula: Her flower puts our thorns to sleep, darling. The morning it opened, his whole Pact started to yawn.
+15 [Pokey:face_worried] Pokey: In a storm.
+16 [Pokey:face_worried+face_tired] Narrator: Pokey held the cup until it went cold.
+17 [boss5:calm] Tarantula: Have another cake, darling.
+18 [boss5:calm] Narrator: Dot had been quiet the whole time. Her wing rested on the little pouch at her side, and she didn't look u
+19 [Pokey:happy boss5:calm] Narrator: When Pokey stood to leave, the cup at the head of the table was still full. She'd been topping it up the 
+## open6
+1 [Pokey:worried boss6:shadow] Pokey: Water that flat has something under it.
+2 [Pokey:worried boss6:shadow] Narrator: Out of the gray, a spear rose, slowly. It turned to look at them. Then it sank again.
+3 [Pokey:worried boss6:shadow] Dot: Did the water just look at us?
+4 [Pokey:worried boss6:shadow] Pokey: Somebody's holding it.
+5 [Pokey:worried Dot:flinch boss6:shadow] Dot: That's worse, that's so much worse, I'm fine, I've backed up about nine feet, I'm going to stay over here
+7 [Pokey:worried] Pokey: What time is it?
+8 [Pokey:worried] Dot: Noon. It's noon. I can see the sun, right there, straight down through the roots. Pokey, it is directly o
+## mid6
+0 [Pokey:tired Dot:sad] Dot: Pokey. I have to tell you something. I tried to make it funny the whole way over. I got as far as a pelic
+3 [Pokey:face_worried] Pokey: We stopped for tea.
+4 [Pokey:sad Dot:sad] Dot: We stopped for tea.
+5 [Pokey:sad] Dot: I've been all the way around twice looking for another way in. I checked it with my face.
+6 [Pokey:worried] Dot: She gave me three at the end. The lunch one was the silly one. There's one I'm not supposed to give you a
+7 [Pokey:worried] Dot: She wrote it on a really bad day, and she made me swear to give it to you only when you need it.
+10 [Pokey:sad] Narrator: Dot had three tail feathers left. The rest were in the net. Pokey saw, and asked her about the pelican in
+11 [Pokey:sad] Narrator: Dot tucked the sealed note into the satchel with both feet, gently, as if it might break.
+12 [Pokey:sad] Dot: I'm going around. There's always a seam. I'll find the one that's open, and I'll be back before you've...
+13 [Pokey:happy] Pokey: We never agreed on a time.
+14 [Pokey:sad] Narrator: Dot went up through the roots. One leaf kept shivering after she was gone.
+15 [Pokey:sad] Narrator: The leaf kept shivering. Then a small light came down through the roots and sat on it.
+16 [Pokey:surprised] Flicker: You're Pokey.
+20 [Pokey:worried] Flicker: I tried. It hums when anything touches it. They come running.
+## boss6
+0 [boss6:angry] Marsh Rea: Who is walking over my water? It is NOON. It is LUNCH.
+1 [Pokey:determined boss6:angry] Pokey: I know what time it is. I'm not waiting.
+2 [boss6:angry] Marsh Rea: The sloth. I thought you would be taller.
+3 [boss6:angry] Pokey: I'm taller upside down.
+4 [boss6:angry] Marsh Rea: Hold still, please. I have not eaten yet.
+## beaten6
+0 [boss6:beaten] Marsh Rea: Nobody comes at lunch. I always eat alone.
+1 [Pokey:happy boss6:beaten] Pokey: Is it nicer?
+2 [boss6:beaten] Marsh Rea: It is quieter.
+3 [Pokey:happy boss6:beaten] Pokey: Your lunch is getting cold.
+4 [boss6:beaten] Marsh Rea: It is cold now. Hrmph. Go.
+5 [boss6:beaten] Narrator: When Pokey looked back, the Reaver had left half his lunch on a root, facing the path. He was pretending 
+## mem_sealed
+0 [Pokey:tired] Narrator: Past the Reaver's water, the ground went up in steps of root, and Pokey took them one at a time. At the f
+1 [Pokey:tired] Narrator: He'd been walking for months. Under the satchel strap, his fur had worn through to a pale stripe.
+2 [Pokey:tired small:snail] Narrator: A snail overtook him on the left. Pokey tipped his head to it. It didn't tip back. It had a schedule.
+3 [Pokey:face_tired] Pokey: I'm tired.
+4 [Pokey:face_worried+face_tired] Narrator: Flicker had gone ahead to light the next root. He said it again anyway.
+5 [Pokey:tired] Narrator: The petal on his wrist kept pointing north. He turned his wrist over so he wouldn't have to watch it.
+6 [Pokey:sad] Narrator: Then he sat down on a root and didn't look at the next one.
+7 [Pokey:sad] Narrator: He took the sealed note out of the satchel. The last word of every line was written on top of the one bef
+8 [Pokey:sad Meeca:sad] Meeca: Pokey. If you're reading this, you've stopped. Good. Take the satchel off first. It rubs your shoulder, a
+9 [Pokey:sad Meeca:think] Meeca: I'm not going to tell you to hurry. This is what I sing to the Heartbloom on its worst days.
+10 [Pokey:sad Meeca:sing] Meeca: ♪ Slow the rain, slow the thunder. Slow the thorn that holds you under. Slow the kettle, slow the stair. 
+11 [Pokey:tired Meeca:happy] Meeca: That's the whole spell. I know it isn't much. I'm not counting, Pokey. Come when you come.
+12 [PX:read_cry] Narrator: Pokey read it three times. He put it back in the satchel, took the satchel off, and sat for a long time w
+## mem_storm
+0 [Pokey:duck] Narrator: A storm, in the old nest. Pokey was small, and the nest was bigger than he was.
+1 [Pokey:duck Meeca:happy] Pokey: It's only weather.
+2 [Pokey:duck] Meeca: You're holding the nest with both hands.
+3 [Pokey:duck] Pokey: It's a very good nest. I want it to stay.
+4 [Pokey:sad] Narrator: It had been his parents' nest. He remembered a few small things about them. The sound his father's claws 
+5 [Pokey:sad] Narrator: On a night like this one they'd gone out along the far branches, and afterward the grown-ups said it was 
+6 [Pokey:duck] Meeca: Can I sit?
+7 [Pokey:duck] Pokey: It's small.
+8 [Pokey:worried Meeca:happy] Meeca: I'm small.
+9 [PA:hands_rim] Narrator: She put one hand over both of his on the rim of the nest. She didn't ask him to let go.
+10 [Pokey:worried Meeca:sing] Meeca: ♪ Slow the rain... slow the thunder... ♪
+11 [Pokey:sleep Meeca:sing] Narrator: The thunder kept coming. After a while, he could hear her over it.
+12 [Pokey:happy Meeca:happy] Pokey: Who taught you that?
+13 [Pokey:happy Meeca:think GR:box_sit] Meeca: Grandma. It was her song first. She has a music box that plays it, with a little iron key. When it runs d
+14 [Pokey:sleep Meeca:happy GR:hum_sit] Narrator: Down in the house, the music box ran down. She went on without it, and he fell asleep with both hands sti
+## mem_tally
+0 [MS:desk_write_a+desk_write_b] Narrator: There were a hundred and twelve marks on the wall behind the bed, in bundles of five. Meeca had made them
+1 [MS:desk_write_a+desk_write_b] Narrator: Her handwriting was very steady. It always was when she lied.
+2 [MS:desk_write_a+desk_write_b] Meeca: Dear Pokey. Don't hurry. I'm not counting.
+3 [MS:desk_write_a+desk_write_b] Narrator: There was no way to send it now. She wrote it anyway.
+4 [MS:desk_write_a+desk_write_b LP:peek_door] Lieutenan: Miss Meeca? It is Lieutenant Pell. I am knocking. I am sorry about the knocking.
+5 [MS:stand_wait LP:peek_door] Meeca: You don't have to knock, Pell. You're the one with the key.
+6 [MS:stand_wait LP:cap_in_hand] Lieutenan: It is the General's key, Miss. I only carry it. I have brought a pillow. I am sorry that it is only a pil
+7 [MS:stand_wait LP:cap_in_hand] Meeca: Thank you. It looks soft. Why am I here, Pell?
+8 [MS:stand_wait LP:hands_clasped] Lieutenan: For your safety, Miss. He says so every morning. I think he says it to the mirror first.
+9 [MS:stand_wait LP:cap_in_hand] Meeca: Who told him to call me that? Little bloom.
+10 [MS:stand_wait LP:cap_in_hand] Narrator: Pell looked at the pillow for a while.
+11 [MS:stand_wait LP:hands_clasped] Lieutenan: I could not say, Miss. I am sorry that I could not say. And if there is a letter, I am not permitted to c
+12 [MS:stand_wait LP:hands_clasped] Meeca: It isn't finished.
+13 [MS:stand_wait] Narrator: Pell closed the door softly and turned the key softly. Somebody had told him to lock it. Nobody had told 
+14 [MS:carve_wall] Narrator: Meeca finished the letter and put it under the new pillow. Then she picked up the spoon and turned to the
+## open7
+1 [Pokey:tired] Narrator: The vines on the old walls hung brown. When he touched one, it didn't move.
+2 [Pokey:sad] Narrator: He turned to say something to Dot. There was only Flicker, which wasn't the same.
+3 [Pokey:worried] Narrator: In the first courtyard, ten stone chairs stood in a ring around a cracked floor where a faint sigil still
+4 [Pokey:worried] Narrator: An eleventh chair stood a little apart from the ring, plain, with no carving at all. Dry leaves lay on th
+6 [boss7:shadow] Narrator: From the shadows, something very large said, "Goo..." and stopped to rest.
+## mid7
+0 [Pokey:look_up] Pokey: Excuse me. Do you know the way up?
+1 [Pokey:look_up] Narrator: The statue said nothing.
+2 [Pokey:happy] Pokey: Thanks for not interrupting.
+3 [Pokey:tired] Narrator: Further in, he stopped to listen to the quiet.
+5 [Pokey:tired] Narrator: He left a gap after it, for the answer. Flicker didn't fill it.
+6 [Pokey:determined] Narrator: He hummed to fill it, badly.
+## beaten7
+1 [Pokey:happy] Pokey: Say that again. Slower. I want to enjoy it.
+3 [Pokey:happy] Pokey: Finally. Somebody I can keep up with.
+5 [Pokey:happy] Pokey: Take your time.
+## mem_photograph
+3 [Pokey:face_surprised] Pokey: Grandpa.
+6 [PX:kneel_sad] Narrator: Pokey sat down on the stone. He took hold of the satchel strap and didn't let go of it.
+7 [Pokey:face_worried] Pokey: She thinks he walked out on her.
+8 [Pokey:face_worried+face_tired] Pokey: He came and took her himself.
+9 [Pokey:tired] Narrator: Pokey sat in the ruins until the last of the light was gone. Then he turned the photograph face-down, the
+10 [Pokey:determined] Narrator: The petal on his wrist turned north and held there. He got up.
+## open8
+0 [Pokey:tired] Narrator: Seven guardians lay behind him. No note had come since the mangrove, and he'd stopped checking the satche
+2 [Pokey:tired boss8:shadow] Narrator: Flicker went on ahead, and the fireflies came out to meet him as the light went. Pokey kept going. Meeca 
+3 [Pokey:face_tired+face_calm_closed] Narrator: He sat down on a branch to rest his eyes. He was asleep before he'd finished sitting.
+4 [Pokey:sleep Meeca:happy] Narrator: Pokey dreamed of the old nest, and the stars over it.
+5 [PB:tie_stand] Meeca: Hold out your wrist. I'm tying a petal on it. It's off the Heartbloom, so it'll point at me.
+6 [PB:tie_stand] Pokey: A petal will wilt.
+7 [PA:tie_closeup] Meeca: Not this one. Grandma says it lasts exactly as long as somebody is thinking of you, so you're stuck with 
+8 [PA:kneel_tie] Pokey: Then it'll last.
+9 [PA:reach_slump] Meeca: Keep it on. Even if I go somewhere you can't follow.
+10 [PH:nuzzle] Pokey: Especially then.
+11 [PH:heart_hands] Narrator: In the dream, the petal began to glow. It pointed out of the dark, and he went.
+12 [Pokey:tired] Dot: Wake up, wake up, wake up. You were mumbling, mostly about a petal. I've been flying for three days, and 
+13 [Pokey:tired Dot:puzzled] Narrator: Dot stopped. There was a light on Pokey's satchel strap, and it was looking at her.
+14 [Pokey:tired Dot:puzzled] Dot: Pokey. There's a bug on you. A glowing one.
+15 [Pokey:tired Dot:puzzled] Flicker: Flicker. Hello.
+16 [Pokey:tired Dot:puzzled] Dot: How long has it been glowing at you?
+17 [Pokey:tired Dot:flinch] Flicker: Since the mangrove. And I'm a he.
+18 [Pokey:tired] Dot: Since the mangrove. That's a long time to be glowing at somebody.
+19 [Pokey:tired Dot:yelp] Dot: I've been doing this his whole life. You've been doing it since a mangrove.
+20 [Pokey:tired Dot:yelp] Flicker: Then you'll know where he keeps the snacks.
+21 [Pokey:surprised] Pokey: Dot. You came back. You're bleeding.
+22 [Pokey:surprised] Dot: Never mind me, look at you, you've lost weight, have you been eating, you haven't, I can tell from here.
+23 [Pokey:surprised] Dot: And don't tell me it's the soup, I read the note, everybody's read the note, don't eat that soup, I mean 
+24 [Pokey:surprised] Dot: I found a seam in the net, behind some kind of cookhouse, that was just a little narrower than me, and I 
+26 [Pokey:worried] Pokey: She knows. Meeca knows.
+27 [Pokey:worried] Dot: She worked it out by herself, up there, in the dark. She said she tried being angry for an afternoon, and
+32 [Pokey:sad Dot:perch] Narrator: Dot landed on the branch. Pokey couldn't remember the last time he'd seen her feet touch anything.
+33 [Pokey:surprised Dot:perch] Pokey: You never said.
+34 [Pokey:surprised Dot:perch] Dot: I can't tell you half of it. Grandma gave me a letter for him that night. I was late with it, and I still
+35 [Pokey:worried Dot:perch] Pokey: She's been up there by herself with all of it.
+36 [Pokey:worried Dot:perch] Dot: Yes.
+37 [Pokey:determined] Pokey: Then we should go.
+## mid8
+1 [Dot:puzzled] Dot: I was going to say that one.
+12 [Pokey:happy] Narrator: Dot stopped vibrating somewhere around the next branch.
+## boss8
+0 [boss8:shadow] Night-Win: Good evening, little climber. They say you have met seven of us. You took the long way, through the dream
+1 [Pokey:determined boss8:shadow] Pokey: I'm going to get Meeca back.
+2 [boss8:shadow] Night-Win: I am told to stop you. I will try to do it softly. You talk in your sleep, you know. I was on the branch 
+3 [boss8:shadow] Pokey: I hope I said something nice.
+## beaten8
+0 [boss8:calm] Night-Win: Hm. I was asked to stop you softly. I am not sure that counts.
+1 [Pokey:happy boss8:calm] Pokey: You were very soft about it.
+2 [boss8:calm] Night-Win: Will you tell me how it ends? The dream. The bird woke you before the petal got anywhere.
+3 [Pokey:determined boss8:calm] Pokey: It ends with me getting there.
+4 [boss8:calm] Night-Win: Ah. A good ending. The Drake is next. He is bad at visitors. Be patient with the fire.
+## mem_seam
+0 [Pokey:tired LP:lantern_walk+lantern_look] Narrator: The Monarch was gone, and the fireflies came back one at a time. In the dark, a lantern was bobbing along
+1 [LP:peek_door] Lieutenan: I am so sorry, but would you mind not looking at me?
+2 [Pokey:worried Dot:yelp LP:peek_door] Dot: Soldier! Pokey, there's a soldier! I'll distract him. I'm extremely distracting. Look at my three feather
+3 [Pokey:surprised LP:bow] Lieutenan: I am so sorry, but please do not scream. Everyone screams. I am Lieutenant Pell. I bring Miss Meeca her b
+4 [Pokey:worried LP:cap_in_hand] Pokey: Is she okay?
+5 [Pokey:happy LP:bow] Lieutenan: She is very polite to me. I do not deserve it. I am sorry. Yes.
+6 [LP:hands_clasped] Lieutenan: I am not supposed to be here. I have come to tell you two things, and then I shall go back and say I was 
+7 [Pokey:worried LP:tray_walk] Lieutenan: The first. The General has asked the cook for the soup Miss Meeca liked as a cub. It has come out wrong f
+8 [LP:mend_coat] Lieutenan: The second. There is a seam in the net behind the cookhouse. The bird found it, and that was not an accid
+9 [LP:sew_table] Lieutenan: If I am ordered to sew it shut, I shall do it badly. I was a tailor's apprentice. I was terrible. We are 
+10 [Pokey:happy Dot:yelp LP:hopeful] Dot: On purpose? Do you know what that seam did to me?
+11 [Pokey:happy LP:cap_in_hand] Lieutenan: I am so sorry about the seam.
+12 [Pokey:happy LP:hopeful] Pokey: Thanks, Lieutenant.
+13 [Pokey:happy LP:salute_nervous] Lieutenan: Oh, I am sorry. Please do not thank me. It is embarrassing.
+14 [Pokey:happy LP:lantern_walk+lantern_look] Narrator: The lantern bobbed away into the dark. From somewhere down the slope, a quiet voice said, "Good luck." Th
+## mem_promise
+0 [Pokey:sleep Meeca:happy] Narrator: Pokey dreamed of the old nest, and the stars over it.
+1 [PB:tie_stand] Meeca: Hold out your wrist. I'm tying a petal on it. It's off the Heartbloom, so it'll point at me.
+2 [PB:tie_stand] Pokey: A petal will wilt.
+3 [PA:tie_closeup] Meeca: Not this one. Grandma says it lasts exactly as long as somebody is thinking of you, so you're stuck with 
+4 [PA:kneel_tie] Pokey: Then it'll last.
+5 [PA:reach_slump] Meeca: Keep it on. Even if I go somewhere you can't follow.
+6 [PH:nuzzle] Pokey: Especially then.
+7 [PH:heart_hands] Narrator: In the dream, the petal began to glow. It pointed out of the dark, and he went.
+## open9
+0 [boss9:shadow] Narrator: The Volcanic Jungle glowed from underneath. The air tasted like pepper. Up ahead, a voice the size of a h
+1 [boss9:shadow] Narrator: A voice boomed, "A visitor!" There was a pause. Then, much smaller, it said, "Intruder."
+2 [boss9:shadow] Dot: "It's cold. I'm fine. He sent up another blanket. Please don't tell him I said thank you." That's the las
+3 [Pokey:surprised] Pokey: She said thank you to him?
+4 [Pokey:surprised] Dot: She says thank you to everybody. She said it to a thorn once. It had been trying to snag her sleeve, and 
+## mid9
+0 [LP:lantern_walk+lantern_look] Narrator: The lantern was back, held low to the ground, which hadn't fooled anybody the first time.
+1 [LP:mend_coat] Lieutenan: I am so sorry. It is me again. I told the kitchen I was out buying thread. I have bought a great deal of 
+2 [Dot:cheer LP:cap_in_hand] Dot: Pell! I forgive you for the seam.
+3 [LP:hopeful] Lieutenan: Miss Meeca asked me to tell you one thing. She says, "Tell Pokey I'm knitting him a scarf. It's going to 
+4 [Pokey:happy LP:hopeful] Pokey: Tell her I'll wear it.
+5 [Pokey:happy LP:salute_nervous] Lieutenan: I shall. Sir. Everyone. I am so sorry. I really must go.
+6 [Pokey:tired] Dot: Pokey, you've been quiet since the lava, which is long even for you, and you're doing the thing with your
+8 [Pokey:worried] Dot: What about him?
+9 [Pokey:worried] Pokey: Do you think he sleeps?
+10 [Pokey:worried] Dot: No.
+12 [Pokey:happy] Dot: You're going to go up there and ask him, aren't you? Nicely. With your words. In front of all those spike
+13 [Pokey:determined] Pokey: I thought I'd start there.
+## beaten9
+0 [boss9:beaten] Magma Dra: Will you come back? After. Bring tea. Two cups.
+1 [Pokey:happy boss9:beaten] Pokey: Maybe. If you tidy.
+2 [boss9:beaten] Magma Dra: Go. Now. Before I say something nice.
+## mem_blessing
+0 [Pokey:worried GY:stand_b] Narrator: Ten years ago, a few weeks before the storm, Pokey knocked on a door.
+1 [Pokey:worried GR:wave_talk GY:stand_b] Grandma: Don't loom in the doorway, dear. Come in. Sit. He doesn't bite. Often.
+2 [GY:stand_b] Pokey: Sir, I'd like your blessing. I'd like to walk beside Meeca for as long as she'll have me.
+3 [Pokey:worried GY:stand_b] Grandfath: Boy. It took you fourteen minutes to come up my path. I timed it.
+4 [Pokey:happy GY:stand_b] Pokey: Yes, sir. I stopped to look at your fern.
+5 [GY:stand_b] Narrator: The old soldier looked at him for a long time. The kettle in the next room began to sing. Somewhere behin
+6 [Pokey:worried GY:turn_away] Grandfath: Come back when you can protect her.
+7 [Pokey:happy GY:stand_b] Pokey: I will. Slowly.
+8 [Pokey:happy] Narrator: Pokey went down the path with one hand on his satchel strap. The kettle was still singing when he reached
+## mem_gates
+0 [Pokey:sleep Dot:perch] Narrator: The night before the mountain, Pokey fell asleep against a warm rock with his mouth open. Dot couldn't sl
+1 [Pokey:sleep] Dot: You can turn that off, you know, I don't need it, I can see fine, I can see perfectly fine.
+2 [Pokey:sleep] Flicker: You flew into a rock an hour ago.
+3 [Pokey:sleep Dot:flinch] Dot: I was checking the rock.
+4 [Pokey:sleep] Flicker: She got out, you know. Meeca. In the orchids. She was nearly all the way out.
+5 [Pokey:sleep] Dot: I saw the carvings.
+6 [Pokey:sleep] Flicker: She didn't know the way, so I lit it for her. Every tree. I was the one showing her where to go.
+7 [Pokey:sleep] Flicker: They followed my light.
+8 [Pokey:sleep Dot:sad] Narrator: Dot didn't say anything for a while.
+9 [Pokey:sleep Dot:sad] Dot: How far did she get?
+10 [Pokey:sleep Dot:sad] Flicker: One more tree.
+11 [Pokey:sleep Dot:sad] Dot: And now you go over it. Every night. Which tree. What if you'd been somewhere else.
+12 [Pokey:sleep Dot:sad] Flicker: How do you know that?
+13 [Pokey:sleep Dot:sad] Narrator: Dot's wing went to the pouch at her side. She looked at Pokey, asleep with his mouth open.
+14 [Pokey:sleep Dot:sad] Dot: Lucky guess.
+15 [Pokey:sleep] Dot: Tomorrow, at the bottom of the mountain, I might say something to him. If I stop halfway, don't let me.
+16 [Pokey:sleep] Flicker: I won't.
+17 [Pokey:sleep Dot:perch] Narrator: She sat down on the stone next to him. She didn't take up much room. Neither did he. After a while, he tu
+24 [Dot:flinch] Soldier: Where?
+25 [Dot:flinch] Narrator: Dot was already behind Pokey's ear.
+26 [Pokey:worried boss1:calm boss2:calm boss3:calm boss4:calm boss5:calm boss6:calm boss7:calm boss8:calm boss9:calm boss10:calm] Narrator: Along the great wall, one by one, the guardians took their places. They didn't look down. Every collar wa
+27 [Pokey:worried boss1:calm boss2:calm boss3:calm boss4:calm boss5:calm boss6:calm boss7:calm boss8:calm boss9:calm boss10:calm] Narrator: Above them, the great gates of the Highland Fortress groaned on their hinges, though no hand was on them.
+28 [Pokey:worried boss1:calm boss2:calm boss3:calm boss4:calm boss5:calm boss6:calm boss7:calm boss8:calm boss9:calm boss10:calm] General I: Come up, sloth. The General has counted every step you took. There are a thousand more. The General is no
+29 [Pokey:worried boss1:calm boss2:calm boss3:calm boss4:calm boss5:calm boss6:calm boss7:calm boss8:calm boss9:calm boss10:calm] Dot: He counted your steps, Pokey. That's... I don't know what that is. That's a hobby. That's a very concerni
+30 [Pokey:determined boss1:calm boss2:calm boss3:calm boss4:calm boss5:calm boss6:calm boss7:calm boss8:calm boss9:calm boss10:calm] Narrator: Pokey looked up the thousand steps. Then he looked at the petal on his wrist. It was glowing brighter now
+## open10
+1 [Pokey:worried] Narrator: The netting was back at the foot of the mountain. Iron thorns, floor to cloud, humming faintly in the win
+2 [Pokey:worried] Dot: He measured you.
+8 [Pokey:duck] Narrator: Thunder came down the mountain, long and low. Pokey took hold of the nearest rock with both hands. Dot wa
+9 [Pokey:duck] Pokey: It's only weather.
+10 [Pokey:duck] Narrator: The thunder came again. His hands stayed where they were.
+11 [Pokey:face_worried] Pokey: I'm afraid of thunder.
+12 [Pokey:duck] Dot: I know. Everybody knows. You hold things. You held a teacup for forty minutes at Meeca's birthday because
+13 [Pokey:duck Dot:sad] Narrator: Dot waited for him to laugh. He didn't, and neither did she. She put a wing over the pouch at her side an
+14 [Pokey:duck Dot:sad] Narrator: Flicker, on the rock beside them, didn't look away.
+15 [Pokey:worried Dot:sad] Dot: Pokey. The night your parents went out. There was a warning to give. The storm had turned early, and I wa
+16 [Pokey:worried Dot:sad] Dot: They were already out on the far branches. I've never told anybody. I tell myself it wouldn't have matter
+17 [Pokey:face_worried] Narrator: Pokey didn't say anything. He looked at his hands on the rock, and then at Dot.
+18 [Pokey:worried Dot:sad] Dot: You don't have to answer. I need a minute. Don't wait for me.
+19 [Pokey:urgent] Pokey: Dot—
+20 [Pokey:sad] Narrator: Dot pushed three folded notes into the satchel with one foot, and then she was gone into the rain.
+21 [Pokey:face_worried] Pokey: Dot?
+22 [Pokey:sad] Narrator: The thorns hummed in the wind. Pokey stood in the rain. Then he went through the door that had been made 
+23 [Pokey:determined] Narrator: Flicker came and sat on his wrist, next to the petal, and lit the first step.
+## mid10
+0 [Pokey:tired] Narrator: Halfway up the mountain, the thunder stopped for a while. In the gap, from far above, Pokey heard somethi
+1 [Pokey:face_surprised] Narrator: It was a voice, singing softly, and the tune was one he knew.
+2 [MS:sing_heart] Narrator: At a window at the top of the mountain, Meeca was singing with her eyes closed. She had sung it every nig
+3 [Pokey:face_happy] Pokey: Meeca.
+4 [Pokey:determined] Narrator: He couldn't make out the words from this far away. He took the next step, and the next, and found that he
+5 [Pokey:surprised Dot:dizzy] Narrator: Something small came down out of the rain and landed on the step in front of him. It was soaked flat, and
+6 [Pokey:surprised Dot:sad] Flicker: You said not to let you stop halfway.
+7 [Dot:sad] Dot: I know what I said. I know what I said.
+9 [Dot:perch] Narrator: Flicker's light had gone dim in the rain. Dot moved over and held a wing above it, and it came back up.
+10 [Pokey:determined] Pokey: Next step.
+11 [Pokey:determined] Dot: Next step.
+## gate10
+1 [Pokey:worried] Pokey: Dot.
+2 [Pokey:worried Dot:sad] Dot: Don't. Go in the front. Flicker, stay with him.
+3 [Pokey:worried Dot:sad] Flicker: I will.
+4 [Pokey:urgent] Narrator: Then she was gone along the wall. Up above, a flash, and a clang like a pot lid going down a stair. Then 
+5 [Pokey:face_worried] Pokey: Dot?
+## boss10
+0 [boss10:angry] General I: Nine hundred and ninety-nine steps. One more. The General has broken stronger things than a sloth. Still 
+1 [Pokey:determined boss10:calm] Pokey: Still here, sir. I've come for Meeca. Where's Dot?
+2 [boss10:angry] General I: I do not know where your bird is, and I find that I mind. You stopped for tea, boy. The General counted.
+3 [Pokey:determined boss10:calm] Pokey: It was very good tea, sir.
+4 [boss10:angry] General I: Slow gets people killed.
+5 [boss10:calm] Pokey: I know it does, sir. My folks went out in a storm when I was little. The warning came late. Tonight I fou
+6 [boss10:angry] General I: Then you know what it costs. I buried her because help was late. Not again.
+7 [Pokey:determined boss10:calm] Pokey: I've had a long time to work out who to blame, sir. It was a storm.
+8 [boss10:angry] General I: The General does not lose twice.
+## beaten10
+0 [boss10:beaten] General I: You climbed every step. Why did you not turn back?
+1 [boss10:beaten Pokey:tired] Pokey: She was at the top, sir.
+2 [boss10:beaten] General I: I left the door open. I told myself it was a trap.
+3 [boss10:beaten Pokey:tired] Pokey: It was a good door, sir. It fit.
+## ending
+0 [boss10:beaten Pokey:duck] Narrator: The General lay in the rubble in the middle of the courtyard. The thunder was still coming up the mountai
+1 [boss10:beaten PN:grip_wall] Narrator: Pokey had hold of the nearest wall with both hands. He always held something when it thundered.
+2 [boss10:beaten PN:sing_reach] Narrator: He let go with one hand.
+3 [boss10:beaten PN:sing_reach] Narrator: He held it out across the wet stones. Thunder broke over the wall, and he did not take it back.
+4 [boss10:beaten PN:sing_reach Meeca:sing] Narrator: The General looked at the hand. From the lit window high in the tower, somebody began to sing.
+5 [Meeca:sing boss10:beaten] Meeca: ♪ Slow the rain, slow the thunder. Slow the thorn that holds you under. Slow the kettle, slow the stair. 
+6 [boss1:calm boss4:calm boss3:calm boss2:calm boss5:calm boss6:calm boss8:calm boss7:calm boss9:calm boss10:calm] Narrator: Along the walls, the iron thorns of the Pact went still. The guardians raised their heads.
+7 [boss1:calm boss4:calm boss3:calm boss2:calm boss5:calm boss6:calm boss8:calm boss7:calm boss9:calm boss10:calm] Venom Fan: Sso. That's the song.
+8 [boss1:calm boss4:calm boss3:calm boss2:calm boss5:calm boss6:calm boss8:calm boss7:calm boss9:calm boss10:calm] Crocus Re: Everyone look. I kept the crown.
+9 [boss1:calm boss4:calm boss3:calm boss2:calm boss5:calm boss6:calm boss8:calm boss7:calm boss9:calm boss10:calm] Shadow Pr: Again, keeper. The thorn line.
+10 [boss1:calm boss4:calm boss3:calm boss2:calm boss5:calm boss6:calm boss8:calm boss7:calm boss9:calm boss10:calm] Tarantula: Tea is at four, dears. Everyone is invited. Even you, General.
+11 [boss1:calm boss4:calm boss3:calm boss2:calm boss5:calm boss6:calm boss8:calm boss7:calm boss9:calm boss10:calm] Stone Ido: I have waited a thousand years for—
+12 [boss1:calm boss4:calm boss3:calm boss2:calm boss5:calm boss6:calm boss8:calm boss7:calm boss9:calm boss10:calm] Night-Win: Once more, please. I slept through the middle.
+13 [thornbark:freed] Narrator: Far away, down in his hollow, old Thornbark lifted his head to listen, roots and all.
+14 [boss1:calm boss4:calm boss3:calm boss2:calm boss5:calm boss6:calm boss8:calm boss7:calm boss9:calm boss10:calm] Narrator: The iron collars cracked and fell. They rang on the stones, and kept ringing.
+15 [PN:sing_reach] Narrator: In the courtyard, the General got to his feet. He did it slowly and without help, and he did not take his
+16 [PN:sing_reach] Narrator: Up in the window, Meeca began the verse again. The red in his eyes went down a little with every line, un
+17 [PN:sing_reach] Narrator: The club went first. Then the cape, and the spikes on his shoulder. None of it made a sound. What was lef
+18 [GV:sorrow+sorrow_b LP:lantern_walk+lantern_look] Lieutenan: The door is open, Miss. I am sorry it was ever shut.
+19 [GV:sorrow+sorrow_b MS:stand_wait] Narrator: Meeca came down the steps and stopped ten paces away. Her back was very straight.
+20 [GV:sorrow MS:stand_wait] Meeca: Hello, Grandpa.
+21 [GV:sorrow MS:stand_wait] Grandfath: Little bloom.
+22 [GV:sorrow+sorrow_b MS:holler] Meeca: No. You don't get to say that yet.
+23 [GV:sorrow+sorrow_b+wipe_eye MS:stomp_angry] Meeca: You left. You sat in her chair for a whole year, and I kept the kettle on, and I kept the garden, and I k
+24 [GV:sorrow+sorrow_b+wipe_eye MS:hips] Meeca: Then you put me in a room with a lock and sent me soup. I ate all of it. I said thank you every time. I w
+25 [GV:sorrow+sorrow_b+wipe_eye MS:holler] Meeca: And every night, somebody stood outside my door and never knocked. Eleven steps there, eleven back. I cou
+26 [GV:sorrow+sorrow_b MS:fume] Narrator: The General looked down at his empty hands. He had held a club in them for nine years.
+27 [GV:sorrow+sorrow_b+wipe_eye MS:bow_head] Grandfath: She waited for help, and it came late. So I put you somewhere nobody would ever be late for you.
+28 [GV:sorrow_b MS:bow_head] Grandfath: I should have knocked.
+29 [GV:sorrow+sorrow_b+wipe_eye MS:stand_wait] Narrator: Meeca didn't say it was all right. She crossed the stones and took his hand. It closed over hers complete
+30 [GV:sorrow MS:stand_wait] Grandfath: One. Two.
+31 [GV:sorrow MS:stand_wait] Meeca: Grandpa.
+32 [GV:sorrow MS:stand_wait] Grandfath: I have lost count.
+33 [GV:stand MS:stand_wait] Grandfath: Boy.
+34 [GV:stand MS:stand_wait] Pokey: Sir?
+35 [GV:stand MS:stand_wait] Grandfath: Come back when you can protect her, I said. You protected her from me. I suppose that counts.
+36 [Pokey:happy GV:stand MS:cheer_fist] Grandfath: You may. Walk. With her.
+37 [Pokey:happy GV:stand MS:cheer_fist] Grandfath: Sometimes.
+38 [Pokey:cheer GV:stand MS:cheer_fist] Meeca: Grandpa!
+39 [Pokey:cheer GV:stand MS:cheer_fist] Grandfath: Mostly.
+40 [Pokey:tired MS:startled] Narrator: Meeca turned around. Pokey was standing where he'd stopped, soaked, in the middle of the courtyard.
+41 [MS:happy_tears] Meeca: You came.
+42 [MS:happy_tears] Pokey: I was in the neighborhood. Slowly.
+43 [Pokey:happy MS:laugh] Narrator: She laughed. Then her back stopped being straight.
+44 [MS:content] Pokey: You can sit down now.
+45 [PA:lean_rest] Narrator: They sat on the wet steps. Neither of them said much. It was the best conversation of the year.
+46 [PA:lean_rest] Meeca: There you are. I wondered where my light went.
+47 [PA:lean_rest] Flicker: I'm sorry.
+48 [PA:lean_rest] Meeca: You got me a whole night out. Come here.
+49 [Pokey:surprised GV:stand MS:stand_wait] Narrator: The sun was just coming up over the wall when a small, white, very dusty shape came around the corner of 
+50 [Pokey:surprised GV:stand MS:stand_wait Dot:cheer] Dot: Hello! Everybody stay calm. I'm alive! I fell into the cookhouse. Into the flour. All of it.
+51 [Pokey:surprised GV:stand MS:stand_wait Dot:cheer] Lieutenan: She has been no trouble at all, Miss. Sir. Everyone. I apologize.
+52 [Pokey:cheer GV:stand MS:stand_wait] Pokey: Dot!
+53 [Pokey:happy GV:stand MS:stand_wait Dot:sad] Dot: I'm so sorry I'm late! I know. I know. The seam was tiny, and I went in sideways, and there was a cookhou
+54 [Pokey:happy GV:stand MS:stand_wait Dot:puzzled] Pokey: Seems to me it's still morning.
+55 [GV:stand MS:stand_wait] Narrator: Dot stopped. Then she took the pouch off her side and held it out in both feet.
+56 [GV:stand MS:stand_wait] Dot: General. I have something I should have given you a long time ago.
+57 [GV:stand MS:stand_wait] Narrator: It was a letter, yellow at the edges, sealed with one faded petal.
+58 [GV:stand MS:stand_wait] Dot: She gave it to me the night she died, in the storm. "Give him this when he can sit still," she said. I fl
+59 [GV:reach_a MS:stand_wait] Grandfath: Give it here, little courier.
+62 [Pokey:happy GV:letter MS:stand_wait] Dot: She always had the kettle on when I got there. Every time. However late I was. I thought she was just luc
+63 [GV:letter MS:stand_wait] Grandfath: Courier. Sit.
+64 [GV:sit Dot:perch] Narrator: Pokey stood very still. After a while, Dot landed on his head.
+65 [GV:sit Dot:perch] Pokey: I thought you came around because you liked me.
+66 [GV:sit Dot:perch] Dot: I did! I do! It was both. I came because I owed you, and I stayed because... I stayed. You're mine, Pokey
+67 [GV:sit Dot:perch] Pokey: You were late every time, you know.
+68 [GV:sit Dot:sad] Dot: I know.
+69 [GV:sit Dot:perch] Pokey: And you came back every time. I was counting.
+70 [GV:sit Dot:perch] Narrator: Dot's wing went to the pouch at her side, which was empty, and she left it there.
+71 [PO:offer_parcel TC:scroll] Narrator: Down at the Sunlit Riverbank, Gruntlewick the crier reached the end of his flood warning. He'd started it
+73 [LP:sew_table] Narrator: Lieutenant Pell left the army that week and opened a tailor's shop at the foot of the mountain. He hung t
+74 [Meeca:happy LP:sew_table] Flicker: I'm staying, if that's all right.
+75 [Meeca:happy LP:sew_table] Dot: He's all right. Don't tell him.
+76 [Meeca:laugh Dot:flinch LP:sew_table] Flicker: I'm right here.
+78 [Pokey:happy DR:sit] Narrator: The Drake had tidied. Everything he owned was in one corner of the cave, and a large rock had been rolled
+79 [Pokey:happy DR:sit] Magma Dra: You came.
+80 [Pokey:happy DR:sit] Pokey: You asked.
+81 [Pokey:happy DR:sit] Magma Dra: There is nothing behind the rock.
+82 [Pokey:happy DR:sit Dot:puzzled] Dot: There's a sock behind the rock, I can see it from here, it's an enormous sock, I'm not going to ask about
+83 [Pokey:happy DR:bowed] Magma Dra: It is a tea cosy. I made it. It did not go well.
+84 [Pokey:happy DR:cup] Narrator: Pokey poured. The Drake held his cup in both claws and looked at it for a long time.
+85 [Pokey:happy DR:cup] Magma Dra: It is too hot.
+86 [Pokey:happy DR:cup] Pokey: You breathe fire.
+87 [Pokey:happy DR:cup] Magma Dra: Not any more. A visitor put it out.
+88 [Pokey:happy DR:cup] Narrator: He drank it anyway, and held the cup out, very carefully, for another.
+89 [Pokey:happy DR:sit] Magma Dra: Wednesday?
+90 [Pokey:happy DR:sit] Pokey: If you tidy.
+91 [Pokey:happy DR:sit] Narrator: The Drake looked at the rock for a while.
+92 [small:queenBow GV:stand] Narrator: On the first fine afternoon, at four o'clock exactly, the Tarantula Queen poured the tea. The General loo
+93 [small:queen GV:sit] Narrator: He sat down in it, put his feet up, and finished the whole cup.
+94 [small:queen GV:sit] Dot: It's a trap with cookies. I've had four.
+95 [Pokey:happy MS:scarf_hug GV:sit] Narrator: Meeca had finished the scarf. It would go around Pokey four times and still drag on the ground.
+96 [Pokey:happy Meeca:happy GV:sit] Meeca: Was it a nice bush?
+97 [Pokey:happy Meeca:happy GV:sit] Dot: It was the best bush, it was a really excellent bush, I've been back, I sit in it sometimes, it's very ca
+98 [Pokey:happy Meeca:happy GV:sit] Narrator: She also gave him the letters from under her pillow, all of them, every one saying she was fine. He read 
+99 [Pokey:happy Meeca:happy GV:sit] Pokey: There was half a ribbon in a fern. The knot was still tied.
+100 [Pokey:happy Meeca:happy GV:sit] Grandfath: She tied it around our wrists the day we were married. When she was gone, I could not undo the knot. I ha
+101 [Pokey:happy Meeca:happy GV:sit] Narrator: He opened his paw. Inside was the other half. Pokey laid his beside it. The cut ends were a thumb's width
+102 [Pokey:happy Meeca:happy GV:sit] Pokey: There was a key in a fern, too, on a green ribbon.
+103 [Pokey:happy Meeca:happy GV:sit] Grandfath: I wore that around my neck for a year. I thought I lost it the morning I left.
+104 [Pokey:happy Meeca:happy GV:sit] Meeca: You left it on her chair. I've had it in my apron ever since. It's the key to Grandma's music box. It pla
+105 [Pokey:happy Meeca:happy GV:sit] Narrator: Meeca wound it. The little box played her grandma's song all the way through, a little out of tune. The G
+106 [Pokey:happy Meeca:happy GV:sit] Meeca: That's every one, Grandpa. Every last thing of hers.
+107 [Pokey:happy Meeca:happy GV:sit] Grandfath: In ferns. Of course.
+108 [Pokey:happy Meeca:happy GV:sit] Pokey: Sir, I think this is yours. It was in a fern.
+109 [Pokey:happy Meeca:happy GV:sit] Narrator: It was a small bronze bell, green with age. Meeca's grandma had rung it whenever someone she loved was co
+110 [Pokey:happy Meeca:happy GV:sit] Narrator: The General turned it over in his big hands. Then, very gently, he rang it. One clear note went out over 
+111 [Pokey:happy Meeca:happy GV:sit] Grandfath: Somebody is coming home.
+112 [Pokey:happy Meeca:happy GV:sit] Narrator: Far off in the east, the last of the storm said something. Pokey was holding a teacup in one hand. He wen
+113 [Pokey:happy Meeca:happy GV:sit LP:cap_in_hand] Lieutenan: Shall I tell the General, sir?
+114 [Pokey:happy Meeca:happy GV:sit LP:salute_nervous] Grandfath: Tell him he has retired.
+131 [Pokey:happy Meeca:happy GV:scout] Narrator: That evening, they climbed the hill to the old tree, where Meeca's grandma had said she'd be. The General
+132 [Meeca:sad GV:scout] Grandfath: Hello, love. I'm late. I brought the whole family.
+133 [Pokey:happy Meeca:happy GV:sit Dot:perch] Narrator: Pokey took a paper packet out of his satchel, the one he'd found in a fern in the Twilight Treetops. Meec
+134 [PH:arm_around small:snail] Narrator: Home was exactly the way they'd left it, except that the Heartbloom was open, and a snail who had set off
+135 [PH:cheek_glad small:snail] Pokey: He's gonna make it. He trained for it.
+136 [PH:sit_hug small:snail] Narrator: Meeca sat down on the garden path beside the snail. After a while, Pokey sat down too.
+137 [PH:sit_hug small:snail Dot:cheer] Narrator: Dot went to get snacks. She was back before they'd finished sitting down.
+## after
+0 [Pokey:happy Meeca:happy GV:sit] Grandfath: I always stopped the watch one second early, so you would beat your time. You never knew.
+1 [Pokey:happy Meeca:happy GV:sit] Meeca: Grandpa. I always knew.
+2 [Pokey:happy Meeca:happy GV:sit] Grandfath: You did?
+3 [Pokey:happy Meeca:happy GV:sit] Meeca: I let you.
+4 [thornbark:freed] Narrator: Far away, in his hollow, the roots that had grown over Thornbark were trembling.
+5 [thornbark:freed] Thornbark: The thorns did not come from Iron-Claw. They came from the east, with the storm. And they are growing bac
+11 [MS:scarf_hug] Meeca: Dot. How fast can you fly?
+12 [MS:scarf_hug] Dot: Faster than him.
+13 [MS:scarf_go] Meeca: Good. This time, I'm the one coming.
+## thorn_in
+0 [thornbark:angry] Thornbark: Leave my hollow, little sloth. The thorns do not like visitors. Today, neither do I.
+1 [thornbark:calm] Pokey: Meeca's grandma told me about you. The thorns did this, didn't they?
+2 [thornbark:calm] Thornbark: I would not kneel. The others did. So the thorns came to teach me how.
+3 [thornbark:angry] Thornbark: I cannot hold them much longer. Run. Please.
+## thorn_out
+0 [thornbark:freed] Thornbark: They are gone. I can hear myself think. It is very loud in here.
+1 [thornbark:freed] Thornbark: A sloth. They sent a sloth? No. Nobody sent you.
+2 [Pokey:happy thornbark:freed] Pokey: I didn't beat them. I just kept coming back until they got tired of me.
+3 [Pokey:happy thornbark:freed] Pokey: You were right, you know. Not to kneel.
+4 [thornbark:freed] Thornbark: I have not heard that since the Pact. The keeper before her sat beside me through the long afternoons, hu
+5 [thornbark:freed] Thornbark: Take this Thorn Heart. Go and bring your Meeca home.
