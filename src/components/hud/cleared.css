@@ -145,6 +145,7 @@
   .boss-card-line { font-size: 15px; }
   .boss-card-dot { padding: 8px 12px 8px 10px; }
   .clr-card.ending-card { grid-template-columns: 250px minmax(0, 1fr); }
+  .ending-card .ending-pair { align-self: center; }
   .ending-card .clr-main { justify-content: center; padding-top: 12px; }
   .ending-card .clr-praise b { font-size: 22px; }
   /* (the story's last words stay, sideways too: the win card drops its praise line on a short screen, the ending must not) */

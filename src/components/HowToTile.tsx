@@ -14,7 +14,7 @@ export const HowToTile: React.FC = () => {
         name="How to Play"
         line="Every move and control"
         onClick={() => setOpen(true)}
-        badge={fresh > 0 ? <span className="jr-new jr-new-s pm-tile-badge">{fresh} NEW</span> : undefined}
+        badge={fresh > 0 ? <span className="jr-new jr-new-s pm-tile-badge" aria-label={`${fresh} new`}>{fresh}</span> : undefined}
       />
       {open && (
         <HowToPlay

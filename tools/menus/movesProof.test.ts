@@ -78,6 +78,11 @@ test('shimmy (2-5, 3-5, 4-4): a slide down alone lets go, and so does a flick up
     let left = false; r.run(1700, () => { left ||= !r.p.hanging; }); assert.equal(left, off, `${s}: ${how}`); if (off) assert.equal(!!r.p.hanging, s === '4-4' && how === 'flick', `${s}: ${how}, a moment later`);
   }
 });
+test('shimmy, its leap (4-4): a flick up at the end of a line takes him off it for good, on to the next one or to the ground', () => {
+  const n = new Thumb('4-4').r.ropes.length; let leaps = 0;
+  for (let i = 0; i < n; i++) for (const side of [1, -1] as const) { const r = new Thumb('4-4'), q = r.r.ropes[i], x = side > 0 ? q.x1 - 14 : q.x0 + 14; r.r.hang(q, x, q.y + 60); r.p.facing = side; r.clear(); r.run(400); if (!r.p.hanging) continue; r.slide(50 * side, 0, 100, 200, 300); r.run(250); if (!r.p.hanging) continue; r.flick(0, -80, 80, 560, 330, 2); r.run(2500); const back = r.p.hanging && r.p.x > q.x0 - 4 && r.p.x < q.x1 + 4 && Math.abs(r.p.y - q.y - 60) < 30; assert.ok(!back, `line ${i}, ${side > 0 ? 'right' : 'left'} end: back on it at ${r.p.x | 0}`); leaps++; }
+  assert.ok(leaps >= 6, `${leaps} leaps`);
+});
 
 // ───────────── World 4 (and 5-7) ─────────────
 test('net (4-5, 5-7): a flick up takes the net; slid up, down, across or slantwise he climbs that way; lifted, he hangs where he is', () => {

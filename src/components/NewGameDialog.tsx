@@ -82,7 +82,7 @@ export const NewGameDialog: React.FC<Props> = ({ onClose, onStarted, onBackup })
               </div>
               <p className="ui-copy">
                 <b className="ui-warn">This erases your progress on this device</b> and starts again from Stage 1-1. Your sound settings stay.
-                Want it back later? <button type="button" className="ui-link" onClick={onBackup}>Save a backup file first</button>.
+                Want it back later? <button type="button" className="ui-link" onClick={onBackup}>Save a backup file first</button>
               </p>
             </>
           )}
