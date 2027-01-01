@@ -10,7 +10,7 @@ import { dropWhenHeld, lineIdle, lineTaken } from '../../audio/line.ts';
 import { front } from '../../front/link.ts';
 import { GROUP } from '../../front/layout.ts';
 import { lit, shadow } from '../../front/light.ts';
-import { PAIR } from '../../front/places.ts';
+import { PAIR, sceneOf } from '../../front/places.ts';
 import { frameAt, sharedMoments, timeline, type Cast, type ClipFrame, type Segment } from './clipPlayer.ts';
 import { MEECA_CAST, PAIR_LAUGH, POKEY_CAST } from './titleCast.ts';
 import { drawMeecaUnder, letMeecaUnderGo, meecaUnderIn, wantMeecaUnder } from './meecaUnder.ts';
@@ -152,6 +152,9 @@ export function playPair(calm: () => boolean): () => void {
   const page = front();
   if (!page || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return () => {};
   const api = page, cv = api.pair;
+  // (the page's own picture of the two, scene.json: its own frames if it has any, never the old clips)
+  const own = sceneOf(api.state()).pair;
+  if (own) return playLoop(api, calm);
   let raf = 0, t0 = 0, was: unknown[] = [], may = pairIn();
   // (1.3 MB that nobody waits for: whatever a level or the story is fetching goes first)
   if (!may) void lineIdle(20000).then(() => { may = true; });
@@ -188,4 +191,23 @@ export function playPair(calm: () => boolean): () => void {
   };
   draw();
   return () => { window.clearTimeout(raf); api.live(false); };
+}
+
+/** the scene's own frames of the two (scene.json pair.loop), the first of them the still itself */
+function playLoop(api: NonNullable<ReturnType<typeof front>>, calm: () => boolean): () => void {
+  let on = true, timer = 0, sheet: Pic | null = null, asked = '', t0 = 0, last = -1;
+  const draw = () => {
+    if (!on) return;
+    const q = sceneOf(api.state()).pair?.[api.layout().way]?.loop;
+    timer = window.setTimeout(draw, calm() ? 160 : q ? 500 / q.fps : 400);
+    if (!q || document.hidden) return;
+    if (asked !== q.pic) { asked = q.pic; if (sheet && 'close' in sheet) sheet.close(); sheet = null; last = -1; t0 = 0; void lineIdle(20000).then(() => api.pics(q.pic)).then((im) => (im ? createImageBitmap(im) : null)).then((b) => { if (on && asked === q.pic) sheet = b; else b?.close(); }); return; }
+    if (!sheet) return;
+    if (!t0) { t0 = performance.now(); api.live(true); }
+    const i = Math.floor(((performance.now() - t0) / 1000) * q.fps) % q.n, cv = api.pair; if (i === last) return; last = i;
+    if (cv.width !== q.w || cv.height !== q.h) { cv.width = q.w; cv.height = q.h; }
+    const c = cv.getContext('2d'); if (!c) return; c.clearRect(0, 0, q.w, q.h); c.drawImage(sheet, (i % q.cols) * q.w, Math.floor(i / q.cols) * q.h, q.w, q.h, 0, 0, q.w, q.h);
+  };
+  draw();
+  return () => { on = false; window.clearTimeout(timer); if (sheet && 'close' in sheet) sheet.close(); api.live(false); };
 }

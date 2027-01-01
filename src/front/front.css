@@ -52,3 +52,12 @@ html, body { margin: 0; height: 100%; background: #0b1a13; }
 #front .fr-flies i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle, #fdffd0, rgba(214, 255, 130, .55) 45%, transparent 72%); opacity: 0; animation: fr-fly 6.8s ease-in-out infinite; }
 @keyframes fr-fly { 0%, 100% { opacity: 0; transform: none; } 30% { opacity: .9; } 50% { opacity: .15; transform: translate(14px, -18px); } 70% { opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { #front .held::after, #front .fr-token.wait::before { animation: none; opacity: .7; } }
+/* what moves (scene.json): only ever its own layer, to and fro */
+.fr-m-drift, .fr-m-breath, .fr-m-sway, .fr-m-shaft, .fr-m-fall { will-change: transform, opacity; }
+#front .fr-soft.in.fr-m-drift { opacity: var(--o); animation: fr-drift var(--secs) ease-in-out infinite alternate; } @keyframes fr-drift { from { transform: translateX(calc(var(--by) * -1)); } to { transform: translateX(var(--by)); } }
+#front .fr-soft.in.fr-m-breath { opacity: var(--o); transform-origin: 50% 100%; animation: fr-breath var(--secs) ease-in-out infinite alternate; } @keyframes fr-breath { to { transform: scaleY(var(--by)); } }
+#front .fr-soft.in.fr-m-sway { opacity: var(--o); transform-origin: 50% 100%; animation: fr-sway var(--secs) ease-in-out infinite alternate; } @keyframes fr-sway { from { transform: rotate(calc(var(--by) * -1)); } to { transform: rotate(var(--by)); } }
+#front .fr-soft.in.fr-m-shaft { opacity: calc(var(--o) * .35); animation: fr-shaft var(--secs) ease-in-out infinite alternate; } @keyframes fr-shaft { to { opacity: var(--o); } }
+#front .fr-soft.in.fr-m-fall { opacity: 0; animation: fr-fall var(--secs) linear infinite; } @keyframes fr-fall { 0% { opacity: 0; transform: none; } 12%, 80% { opacity: var(--o); } 50% { transform: translate(calc(var(--by) * -.35), calc(var(--by) * .5)) rotate(70deg); } 100% { opacity: 0; transform: translate(calc(var(--by) * -.9), var(--by)) rotate(190deg); } }
+#front-pair.over { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { #front .fr-soft[data-live] { animation: none !important; } }

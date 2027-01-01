@@ -15,7 +15,7 @@ import CAST_ from '../assets/front/cast.json';
 import GROUNDS from '../assets/front/grounds.json';
 import { air, ink, lit, shadow } from './light.ts';
 import { FIELD, GROUP, layout, type Box, type Layout } from './layout.ts';
-import { FRIEND, GUARDIAN, PAIR, PLACES, SNAIL } from './places.ts';
+import { FRIEND, GUARDIAN, LAYERS, PAIR, PLACES, SNAIL, sceneOf, type Layer } from './places.ts';
 import { readState, type FrontState } from './state.ts';
 import type { FrontApi, FrontDoing } from './link.ts';
 
@@ -61,7 +61,7 @@ const letGo = (name: string) => { const p = cuts.get(name); cuts.delete(name); v
 const pieceOf = (k: string) => (st.world === 0 && __FRONT_PICS__[`sunrise/${k}`] ? `sunrise/${k}` : k);
 
 // ---- the page's pieces, in the order they lie on each other ----
-const ground = el('canvas', 'fr-ground'), floor = el('div', 'fr-floor'), flies = el('div', 'fr-in fr-flies'), back = el('div', 'fr-in'), near = el('canvas', 'fr-ground'), log = el('canvas', 'fr-log fr-soft'), pair = el('canvas', 'fr-soft'), fore = el('div', 'fr-in'), name = el('canvas', 'fr-name'), ui = el('div', 'fr-ui fr-soft');
+const ground = el('canvas', 'fr-ground'), floor = el('div', 'fr-floor'), airy = el('div', 'fr-in'), flies = el('div', 'fr-in fr-flies'), back = el('div', 'fr-in'), near = el('canvas', 'fr-ground'), midst = el('div', 'fr-in'), log = el('canvas', 'fr-log fr-soft'), pair = el('canvas', 'fr-soft'), fore = el('div', 'fr-in'),  name = el('canvas', 'fr-name'), ui = el('div', 'fr-ui fr-soft');
 ground.classList.add('fr-soft'); near.classList.add('fr-soft');
 name.setAttribute('role', 'img'); name.setAttribute('aria-label', 'Sloths: Rainforest Adventures');
 pair.id = 'front-pair';
@@ -74,7 +74,7 @@ const probe = el('div', 'fr-probe'), tall = el('div', 'fr-tall');
 const unit = (x: number, y: number): [number, number] => [L.cx + (x - GROUP[L.way].mid) * L.s, L.foot + (y - GROUP[L.way].foot) * L.s];
 function place(all = false): boolean {
   const cs = getComputedStyle(probe), n = (v: string) => parseFloat(v) || 0, W = root.clientWidth || window.innerWidth, H = probe.offsetHeight || window.innerHeight;
-  const now = layout(W, H, { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }, Math.max(H, tall.offsetHeight, window.innerHeight));
+  const now = layout(W, H, { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }, Math.max(H, tall.offsetHeight, window.innerHeight), sceneOf(st).row);
   if (!all && L && JSON.stringify(L) === JSON.stringify(now)) return false;
   L = now;
   const F = FIELD[L.way], s = L.s, P = PAIR[L.way];
@@ -85,13 +85,15 @@ function place(all = false): boolean {
   at(floor, { x: 0, y: up ? L.foot - 34 * s : L.H * 0.8, w: W, h: 2000 });
   const [lx, ly] = unit(P.log[1], P.log[2]), lw = P.log[0] * s, lh = (lw * 217) / 475; at(log, { x: lx - lw / 2, y: ly - lh, w: lw, h: lh });
   // (the pair's canvas: room for every frame of their clips, a wave and a cheer wider than they stand)
-  const k = 0.5 * (P.pokey[0] + P.meeca[0]) * s, mid = (P.pokey[1] + P.meeca[1]) / 2, [px, py] = unit(mid, P.pokey[2]);
-  at(pair, { x: Math.round(px - k * 1.55), y: Math.round(py - k * 1.5), w: Math.round(k * 3.1), h: Math.round(k * 1.58) });
+  const k = 0.5 * (P.pokey[0] + P.meeca[0]) * s, mid = (P.pokey[1] + P.meeca[1]) / 2, [px, py] = unit(mid, P.pokey[2]), two = sceneOf(st).pair?.[L.way];
+  pair.classList.toggle('over', !!two?.over);
+  if (two) { const j = CAST[two.still], z = (two.h * s) / j.h, [x, y] = unit(two.x, two.y); at(pair, { x: x - j.ax * z, y: y - j.ay * z, w: j.w * z, h: j.h * z }); }
+  else at(pair, { x: Math.round(px - k * 1.55), y: Math.round(py - k * 1.5), w: Math.round(k * 3.1), h: Math.round(k * 1.58) });
   at(name, { x: L.name.x - PAD, y: 0, w: L.name.w + 2 * PAD, h: L.name.y + L.name.h + PAD });
   at(ui, { x: 0, y: 0, w: W, h: H });
   ui.style.fontSize = `${L.label}px`;
   at(ub.sound, L.sound); at(ub.gear, L.gear); at(ub.start, L.sign); at(rowBox, L.row); L.doors.forEach((d, i) => at(ub.doors[i], d));
-  ub.start.style.setProperty('--b', `${L.board}px`); ub.start.style.setProperty('--f', `${Math.round(L.sign.w * 0.078)}px`); ui.style.setProperty('--ic', `${L.icon}px`); rowBox.classList.toggle('tight', L.row.w < 330);
+  ub.start.style.setProperty('--b', `${L.board}px`); ub.start.style.setProperty('--f', `${Math.round(L.sign.w * 0.078)}px`); ui.style.setProperty('--ic', `${L.icon}px`); rowBox.classList.toggle('tight', L.row.w < 330); rowBox.style.display = sceneOf(st).row ? '' : 'none';
   for (const [key, f] of figs) putFigure(key, f);
   [...flies.children].forEach((f, i) => { (f as HTMLElement).style.left = `${(((i * 37 + 9) % 97) / 97) * W}px`; (f as HTMLElement).style.top = `${L.H * (0.3 + ((i * 53) % 40) / 100)}px`; });
   if (stands) void drawPair();
@@ -134,7 +136,7 @@ const met = (k: string) => (GUARDIAN[k] ? st.done.includes(GUARDIAN[k]) : true);
 const there = (k: string) => { const f = FRIEND[k]; return !f || ((!f.from || st.done.includes(f.from)) && !(f.till && st.done.includes(f.till))); };
 /** the room round a figure for his shadow and his mist: shares of his width, units over and under him */
 const room = (key: string, wide: number): [number, number, number] => (key === 'croc' ? [wide * 0.2, 34, 16] : [wide * 0.12 + 4, 6, 18]);
-const AIRY = ['eagle', 'monarch', 'dot', 'flicker', 'sentry', 'bud', 'bloom', 'squirrel', 'snail'];
+const FLOATS = ['eagle', 'monarch', 'dot', 'flicker', 'sentry', 'bud', 'bloom', 'squirrel', 'snail'];
 function putFigure(key: string, f: Fig) {
   const p = key === 'snail' ? { k: key, x: SNAIL[L.way][(st.world || 10) - 1][0], y: SNAIL[L.way][(st.world || 10) - 1][1], h: SNAIL.high[L.way], d: 0, e: 0 } : PLACES[L.way].find((x) => x.k === key), j = CAST[key];
   if (!p || !j) { f.cv.style.display = 'none'; return; }
@@ -168,7 +170,7 @@ function paint(cv: HTMLCanvasElement, im: Piece, d: number, e: number, key: stri
     const me = document.createElement('canvas'); me.width = Math.round(j.w * k * D); me.height = Math.round(j.h * k * D); const q = me.getContext('2d')!; q.imageSmoothingQuality = 'high'; q.drawImage(im, 0, 0, me.width, me.height); q.globalCompositeOperation = 'source-atop'; q.fillStyle = ink(tone(0.34), 0.85); q.fillRect(0, 0, me.width, me.height);
     g.drawImage(me, x - 12 * s - j.ax * k, y - j.ay * k + 1 * s, j.w * k, j.h * k); return;
   }
-  const [mx, over] = room(key, j.w * k), W = j.w * k, H = j.h * k, my = over * s, foot = my + j.ay * k, mid = mx + W / 2, airy = AIRY.includes(key);
+  const [mx, over] = room(key, j.w * k), W = j.w * k, H = j.h * k, my = over * s, foot = my + j.ay * k, mid = mx + W / 2, floats = FLOATS.includes(key);
   const me = document.createElement('canvas'); me.width = cv.width; me.height = cv.height; const q = me.getContext('2d')!; q.scale(D, D); q.imageSmoothingQuality = 'high';
   const fill = (c: string, op: GlobalCompositeOperation = 'source-atop') => { q.globalCompositeOperation = op; q.fillStyle = c; q.fillRect(0, 0, w, h); };
   if (!met(key)) {
@@ -178,18 +180,18 @@ function paint(cv: HTMLCanvasElement, im: Piece, d: number, e: number, key: stri
     // (he lies before the log's dark end: a mist behind him, or he would be a stain)
     if (key === 'croc') oval(g, mid, foot - H * 0.5, W * 0.69, H * 0.95, (a) => ink(blend(A.glow, A.fog, 0.8), (0.6 + 0.25 * A.o) * a));
     g.globalAlpha = 0.97; g.drawImage(me, 0, 0, w, h); g.globalAlpha = 1;
-    if (!airy) oval(g, mid, foot - 3 * s, W * 0.6, (key === 'croc' ? 7 : 17) * s, (a) => ink(blend(A.glow, A.fog, 0.45), 0.55 * a));
+    if (!floats) oval(g, mid, foot - 3 * s, W * 0.6, (key === 'croc' ? 7 : 17) * s, (a) => ink(blend(A.glow, A.fog, 0.45), 0.55 * a));
     return;
   }
   q.drawImage(im, mx, my, W, H);
   const own = ['dot', 'squirrel', 'flicker', 'bud', 'bloom'].includes(key) ? 0.45 : 1, low = 1 - Math.min(...A.wash);
   if (low > 0.02) { q.globalCompositeOperation = 'multiply'; q.fillStyle = ink(A.wash.map((v) => 1 - (1 - v) * own)); q.fillRect(0, 0, w, h); q.globalCompositeOperation = 'destination-in'; q.drawImage(im, mx, my, W, H); }
   if (A.sink) fill(ink(A.fog, A.sink * own)); if (d) fill(ink(A.fog, 0.4 * d));
-  if (!airy || key === 'squirrel') oval(g, mid + 3 * s, foot - 1 * s, W * 0.52, 7 * s, (a) => `rgba(10,12,8,${0.42 * a})`);
+  if (!floats || key === 'squirrel') oval(g, mid + 3 * s, foot - 1 * s, W * 0.52, 7 * s, (a) => `rgba(10,12,8,${0.42 * a})`);
   g.drawImage(me, 0, 0, w, h);
 }
 function people() {
-  const want = PLACES[L.way].filter((p) => p.h && CAST[p.k] && there(p.k) && p.k !== 'pokey' && p.k !== 'meeca');
+  const want = (sceneOf(st).people ? PLACES[L.way] : []).filter((p) => p.h && CAST[p.k] && there(p.k) && p.k !== 'pokey' && p.k !== 'meeca');
   for (const [k, f] of figs) if (k !== 'snail' && !want.some((p) => p.k === k)) { f.cv.remove(); figs.delete(k); }
   let front = false;
   for (const p of PLACES[L.way]) {
@@ -200,12 +202,40 @@ function people() {
     if (!f) { const cv = document.createElement('canvas'); cv.className = 'fr-soft'; cv.dataset.front = p.k; f = { cv, met: met(p.k) }; figs.set(p.k, f); }
     (front ? fore : back).appendChild(f.cv); putFigure(p.k, f);
   }
+  layers();
+  if (!sceneOf(st).people) { figs.get('snail')?.cv.remove(); figs.delete('snail'); return; }
   let sn = figs.get('snail'); if (!sn) { const cv = document.createElement('canvas'); cv.className = 'fr-soft'; cv.dataset.front = 'snail'; figs.set('snail', (sn = { cv, met: true })); } fore.prepend(sn.cv); putFigure('snail', sn);
+}
+
+// ---- what moves: a few soft layers, each on its own, moved by the browser alone (front.css fr-m-*): nothing is drawn again ----
+const airs = new Map<string, HTMLCanvasElement>();
+function layers() {
+  const set = sceneOf(st).layers, list: Layer[] = (set && LAYERS[set]?.[L.way]) || [], seen = new Set<string>();
+  list.forEach((l, i) => {
+    const key = `${set}${i}`, to = l.z === 'front' ? fore : l.z === 'mid' ? midst : airy; seen.add(key);
+    let cv = airs.get(key); if (!cv) { cv = document.createElement('canvas'); airs.set(key, cv); }
+    const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], h = l.h * L.s, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * L.s, [x, y] = unit(l.x, l.y);
+    cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; if (cv.parentNode !== to) to.appendChild(cv);
+    at(cv, { x: x - w / 2, y: y - h, w, h }); cv.style.setProperty('--secs', `${l.secs ?? 12}s`); cv.style.setProperty('--by', l.move === 'breath' ? String(1 + (l.by ?? 0.01)) : l.move === 'sway' ? `${l.by ?? 2}deg` : `${(l.by ?? 20) * L.s}px`); cv.style.setProperty('--o', String(l.o ?? 1)); cv.style.animationDelay = `${-i * 3.7}s`;
+    const tag = `${Math.round(w)}|${Math.round(h)}|${st.world}|${l.pic}`; if (cv.dataset.t === tag) { cv.classList.add('in'); return; } cv.dataset.t = tag;
+    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return; cv!.width = im.width; cv!.height = im.height; cv!.getContext('2d')!.drawImage(im, 0, 0); cv!.classList.add('in'); letGo(l.pic); });
+  });
+  for (const [k, cv] of airs) if (!seen.has(k)) { cv.remove(); airs.delete(k); }
+}
+/** a shaft of light, or a band of mist, in the world's own glow: small (it is soft), drawn once */
+function soft(cv: HTMLCanvasElement, what: string, glow: number[]) {
+  const mist = what === '@mist', w = (cv.width = mist ? 384 : 64), h = (cv.height = mist ? 48 : 160), g = cv.getContext('2d')!;
+  if (mist) { let q = 11; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 16; i++) { const rx = 40 + rnd() * 46, x = rx + rnd() * (w - 2 * rx); oval(g, x, h / 2 + (rnd() - 0.5) * 12, rx, 11 + rnd() * 11, (a) => ink(glow, 0.3 * a)); } return; }
+  // (leaning: it comes from the upper left, wider and weaker as it falls)
+  const down = g.createLinearGradient(0, 0, 0, h); down.addColorStop(0, ink(glow, 0)); down.addColorStop(0.16, ink(glow, 0.85)); down.addColorStop(1, ink(glow, 0));
+  for (let i = 0; i < 8; i++) { const k = i / 8; g.globalAlpha = 0.16; g.fillStyle = down; g.beginPath(); g.moveTo(w * (0.05 + k * 0.08), 0); g.lineTo(w * (0.3 - k * 0.08), 0); g.lineTo(w * (1 - k * 0.22), h); g.lineTo(w * (0.35 + k * 0.22), h); g.fill(); } g.globalAlpha = 1;
 }
 
 // ---- Pokey and Meeca: a frame of their own clips each, so the living ones take over where they stand (components/title/pairLife.ts) ----
 let living = false, stands = false;
 async function drawPair() {
+  const two = sceneOf(st).pair?.[L.way];
+  if (two) { const im = await piece(two.still); if (living || !im) return; pair.width = im.width; pair.height = im.height; pair.getContext('2d')!.drawImage(im, 0, 0); pair.classList.add('in'); return; }
   const both = await Promise.all([piece('pokey'), piece('meeca')]), P = PAIR[L.way], D = sharp();
   if (living || !both[0] || !both[1]) return;
   const w = parseFloat(pair.style.width), h = parseFloat(pair.style.height), x0 = parseFloat(pair.style.left), y0 = parseFloat(pair.style.top);
@@ -310,10 +340,11 @@ function scene() {
   const n = st.world, c = world(); root.style.background = `linear-gradient(${css(c.sky)} 0%, ${css(mix(c.sky, c.shade, 0.5))} 48%, ${css(c.shade)} 75%)`;
   const way = L.way;
   // (drawn once, so that the browser does not unpack them anew whenever something small moves before them)
-  return Promise.all([`w${n}-${way}`, `w${n}-${way}-near`, 'log'].map((k) => (__FRONT_PICS__[k] ? piece(k) : null))).then((ims) => {
+  const own = sceneOf(st).ground, g = own === 'world' ? `w${n}` : own;
+  return Promise.all([`${g}-${way}`, `${g}-${way}-near`, 'log'].map((k) => (__FRONT_PICS__[k] ? piece(k) : null))).then((ims) => {
     if (st.world !== n || L.way !== way) return;
-    [ground, near, log].forEach((cv, i) => { const im = ims[i], key = `${i < 2 ? n + way : ''}`; if (!im) { if (i === 1) { cv.classList.remove('in'); cv.width = cv.height = 1; } return; } if (cv.dataset.k !== key) { cv.dataset.k = key; cv.width = im.width; cv.height = im.height; cv.getContext('2d')!.drawImage(im, 0, 0); } cv.classList.add('in'); });
-    [`w${n}-${way}`, `w${n}-${way}-near`, 'log'].forEach(letGo);
+    [ground, near, log].forEach((cv, i) => { const im = ims[i], key = `${i < 2 ? g + way : ''}`; if (!im) { if (i === 1) { cv.classList.remove('in'); cv.width = cv.height = 1; } return; } if (cv.dataset.k !== key) { cv.dataset.k = key; cv.width = im.width; cv.height = im.height; cv.getContext('2d')!.drawImage(im, 0, 0); } cv.classList.add('in'); });
+    [`${g}-${way}`, `${g}-${way}-near`, 'log'].forEach(letGo);
   });
 }
 const soonest = (p: Promise<unknown>, ms: number) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);

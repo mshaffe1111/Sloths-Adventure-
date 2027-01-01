@@ -3,6 +3,7 @@
  * front-words.md part 3, on t-w8-pitch-1; the lead, 1-1). One unit is one px on a phone 412 wide, upright; sideways the group has the left 490.
  */
 import T from '../assets/front/places.json';
+import SC from '../assets/front/scene.json';
 
 export interface Place { k: string; x: number; y: number; h: number; /** how far off: 0 near, 1 far */ d: number; /** ... as a dark shape */ e: number; w?: number }
 type Row = { name: string; x?: number; y?: number; h?: number; w?: number; far?: number; shape?: number };
@@ -24,3 +25,12 @@ export const GUARDIAN: Record<string, string> = { snake: '1-10', croc: '2-10', c
 export const FRIEND: Record<string, { from?: string; till?: string }> = { flicker: { from: '6-5' }, sentry: { from: '7-5' }, pell: { from: '10-10' }, grandpa: { from: '10-10' }, bloom: { from: '10-10' }, bud: { till: '10-10' }, general: { till: '10-10' } };
 /** the snail on the face of the log: a little further on in each world, 12 units high (11 sideways) */
 export const SNAIL = { up: T.snail.up, side: T.snail.side, high: { up: 12, side: 11 } } as const;
+
+/** WHAT THE PAGE SHOWS IS DATA (src/assets/front/scene.json, its `note` says how): another picture, another pair, other things that move need no line of code */
+export interface Layer { pic: string; x: number; y: number; h: number; w?: number; z: 'back' | 'mid' | 'front'; move?: 'drift' | 'breath' | 'sway' | 'shaft' | 'fall'; secs?: number; by?: number; o?: number }
+export interface Loop { pic: string; n: number; cols: number; w: number; h: number; fps: number }
+export interface Two { still: string; x: number; y: number; h: number; over?: boolean; loop?: Loop }
+export interface Scene { ground: string; people: boolean; row: boolean; pair: Record<'up' | 'side', Two> | null; layers: string | null }
+export const SCENES = { new: SC.new, played: SC.played, done: SC.done } as unknown as Record<'new' | 'played' | 'done', Scene>;
+export const LAYERS = SC.sets as unknown as Record<string, Record<'up' | 'side', Layer[]>>;
+export const sceneOf = (st: { stage: string; world: number }): Scene => (!st.stage ? SCENES.new : st.world ? SCENES.played : SCENES.done);

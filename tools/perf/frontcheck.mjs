@@ -34,7 +34,7 @@ async function open(w, h, who, { order = 0, hash = '', plant = '' } = {}) {
     if (n && !localStorage.getItem('sloth_lvl_1-1')) { let i = 0; for (let w = 1; w <= 10; w++) for (let j = 1; j <= 10; j++) if (i++ < n) localStorage.setItem(`sloth_lvl_${w}-${j}`, JSON.stringify({ completed: true, stars: 2, bestScore: 900, bestTime: 90 })); localStorage.setItem('sloth_difficulty', 'normal'); localStorage.setItem('sloth_howto_seen', '1'); }
     const W = (window.__w = { seen: new Map(), moved: [], early: [], names: 0, frames: 0 });
     /** everything that stands on the page, and whether it is seen (its own light and every one's above it) */
-    window.__stand = () => [...document.querySelectorAll('#front img, #front canvas, #front button, .fr-ver, .fr-lb, .fr-play-t, .fr-door-ic')].map((e, i) => { let o = 1, on = true; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); o *= +s.opacity; if (s.display === 'none' || s.visibility === 'hidden') on = false; } const r = e.getBoundingClientRect(); return { k: e.dataset.front ?? e.dataset.do ?? `${String(e.className).split(' ')[0]}${e.id}${i}`, e, on: on && o > 0.03 && r.width > 0, o, at: [r.x, r.y, r.width, r.height] }; });
+    window.__stand = () => [...document.querySelectorAll('#front img, #front canvas, #front button, .fr-ver, .fr-lb, .fr-play-t, .fr-door-ic')].map((e, i) => { let o = 1, on = true; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); o *= +s.opacity; if (s.display === 'none' || s.visibility === 'hidden') on = false; } const r = e.dataset.live ? { x: e.offsetLeft, y: e.offsetTop, width: e.offsetWidth, height: e.offsetHeight } : e.getBoundingClientRect(); /* (what drifts on purpose: the place it drifts about) */ return { k: e.dataset.front ?? e.dataset.do ?? `${String(e.className).split(' ')[0]}${e.id}${i}`, e, on: on && o > 0.03 && r.width > 0, o, at: [r.x, r.y, r.width, r.height] }; });
     const look = () => {
       W.frames++; const all = window.__stand(), ground = all.find((x) => x.k.startsWith('fr-ground')), held = document.querySelector('.held');
       for (const x of all) { if (!x.on || (held && held.contains(x.e))) continue; if (/^fr-play-t/.test(x.k)) { /* (its words change as the game names the stage; its box is the button's) */ } const was = W.seen.get(x.e); if (!was) { W.seen.set(x.e, x.at); if (x.e.dataset.front && !(ground && ground.on)) W.early.push(x.k); } else if (x.at.some((v, i) => Math.abs(v - was[i]) > 0.5)) { W.moved.push(`${x.k} from ${was.map(Math.round)} to ${x.at.map(Math.round)} at ${Math.round(performance.now())} ms`); W.seen.set(x.e, x.at); } }
@@ -101,13 +101,17 @@ async function widths(from, to, step = 1, plant) {
   }
   await p.context().close(); return plant ? bad : n;
 }
+/** the first visit has no version and no repair buttons on it (they are in Settings, About); whoever has played has them */
+async function row() {
+  for (const who of ['new', 'mid']) { const p = await open(390, 844, who); await ready(p); await p.waitForTimeout(300); const on = await p.evaluate(() => ['check', 'refresh'].map((d) => { const e = document.querySelector(`[data-do=${d}]`); return !!e && e.getClientRects().length > 0; }).concat(document.querySelector('.fr-ver-l').getClientRects().length > 0)); await p.context().close(); if (on.some((v) => v !== (who === 'mid'))) say(`row: ${who}: ${on}`); }
+}
 async function taps() {
   const p = await open(390, 844, 'mid', { order: 7 }); await p.waitForFunction(() => document.querySelector('.fr-ui.in')); const early = await p.evaluate(() => !window.__front.ready); await p.locator('[data-do=settings]').tap();
   await ready(p); await p.waitForTimeout(600); const n = await p.evaluate(() => document.querySelectorAll('.ui-scrim, .nv-scrim, .pm-scrim, [role=dialog]').length); await p.context().close(); if (!early) say('taps: the game was there before the buttons: nothing was proven'); if (!n) say('taps: a tap before the game was there was lost');
 }
 const t0 = Date.now(), J = (name, f) => ({ name, f }), jobs = [
   ...[[412, 915, 'new'], [412, 785, 'mid'], [390, 844, 'done'], [390, 664, 'new'], [375, 667, 'mid'], [360, 640, 'done'], [915, 412, 'new'], [844, 390, 'mid'], [667, 375, 'done']].map(([w, h, who], i) => J(`still ${w}x${h} ${who}`, () => still(w, h, who, i + 1))),
-  ...[['map', 412, 785], ['satchel', 412, 785], ['settings', 412, 785], ['level', 412, 785], ['map', 844, 390], ['level', 844, 390]].map(([w, x, y]) => J(`back ${w} ${x}x${y}`, () => back(x, y, w))), J('taps', taps),
+  ...[['map', 412, 785], ['satchel', 412, 785], ['settings', 412, 785], ['level', 412, 785], ['map', 844, 390], ['level', 844, 390]].map(([w, x, y]) => J(`back ${w} ${x}x${y}`, () => back(x, y, w))), J('taps', taps), J('row', row),
   J('widths 320', () => widths(320, 356)), J('widths 357', () => widths(357, 393)), J('widths 394', () => widths(394, 430)),
   J('planted still', async () => { if (!(await still(390, 664, 'mid', 3, 'move'))) say('planted: a door that moved 3 px was not seen'); }), J('planted back', async () => { if (!(await back(412, 785, 'map', true))) say('planted: a door that came back 9 px off was not seen'); }), J('planted widths', async () => { if (!(await widths(360, 360, 1, true))) say('planted: a door over the edge was not seen'); }),
 ];

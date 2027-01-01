@@ -1,0 +1,20 @@
+{
+ "note": "What the front page shows, by who looks: 'new' (nothing played yet), 'played', 'done' (10-10 behind him). ground: 'world' = w<world>-<way>.webp, or the name of a picture <name>-<way>.webp. people: the group of places.json. pair: null = Pokey and Meeca out of their title clips, where places.json has them; or {still, x, y, h, over, loop}: one picture of the two, its middle, foot and height in the group's units, over the log's edge or behind it; loop = {pic, n, cols, w, h, fps}, frames that take over from the still, the first of them equal to it. layers: {pic, x, y, h, z, move, secs, by, o}: z back (behind everybody), mid (before the group, behind the log) or front; move drift (to and fro, by units), breath (by share of its height, its foot stays), sway (by degrees, about its foot), shaft (its light comes and goes), fall (from its place down and to the left, by units). @mist and @shaft are drawn by the page in the world's own glow.",
+ "new": { "ground": "world", "people": true, "pair": null, "row": false, "layers": "air" },
+ "played": { "ground": "world", "people": true, "pair": null, "row": true, "layers": "air" },
+ "done": { "ground": "world", "people": true, "pair": null, "row": true, "layers": "air" },
+ "sets": {
+  "air": {
+   "up": [
+    { "pic": "@shaft", "x": 96, "y": 470, "h": 470, "w": 120, "z": "back", "move": "shaft", "secs": 11, "o": 0.3 },
+    { "pic": "@shaft", "x": 250, "y": 440, "h": 440, "w": 90, "z": "back", "move": "shaft", "secs": 14, "o": 0.24 },
+    { "pic": "@mist", "x": 206, "y": 486, "h": 62, "w": 620, "z": "mid", "move": "drift", "secs": 26, "by": 46, "o": 0.34 }
+   ],
+   "side": [
+    { "pic": "@shaft", "x": 120, "y": 300, "h": 330, "w": 110, "z": "back", "move": "shaft", "secs": 11, "o": 0.3 },
+    { "pic": "@shaft", "x": 330, "y": 290, "h": 320, "w": 90, "z": "back", "move": "shaft", "secs": 14, "o": 0.24 },
+    { "pic": "@mist", "x": 300, "y": 300, "h": 52, "w": 860, "z": "mid", "move": "drift", "secs": 26, "by": 46, "o": 0.34 }
+   ]
+  }
+ }
+}
