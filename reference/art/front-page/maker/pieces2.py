@@ -12,7 +12,15 @@ def save(n,p,px=2.,q=76,bx=None):
     J[n]=dict(x=round(float((x0+x1)/2/Z-OX),1),y=round(float(y1/Z),1),h=round(float((y1-y0)/Z),1),px=[c.shape[1],c.shape[0]],kb=round(os.path.getsize(OUT+n+'.webp')/1024,1)); print(n,J[n],flush=True); return x0,y0,x1,y1
 fr=lambda n,h,cx,foot,**k: shot(lambda c:friend(c,n,h,cx+OX,foot,**k))
 if __name__=='__main__' and os.environ.get('ONLY'):
-    J=json.load(open(OUT+'group.json')); d_=dict(dep=.50,low=(383,424),fly=True); G.MET=None; bx=save('g-golem',fr('golem2',300,214,514,**d_),1.5); G.MET=0; save('g-golem-far',fr('golem2',300,214,514,**d_),1.5,70,bx); json.dump(J,open(OUT+'group.json','w'),indent=1)
+    J=json.load(open(OUT+'group.json'))
+    # the spider whole; her arm, pot and tea once more, to lie before the old sloth
+    G.MET=5; q_=shot(lambda c:tea(c,(396+OX,291),76,-24,(333+OX,340),lambda:None)); q_=np.concatenate([np.repeat(q_[2:3],200*Z,0),q_],0); save('g-queen',q_); J['g-queen']['y']=round(J['g-queen']['y']-200,1); G.MET=None
+    mark=[]
+    def only_after(c): mark.append(c.copy())
+    def arm(c):
+        full=c.copy(); k=[]; tea(full,(382+OX,274),84,-24,(314+OX,334),lambda:k.append(full.copy())); d=np.abs(full-k[0]).max(2)>.004; c[:]=np.where(d[...,None],full,c)
+    a=np.zeros((CH*Z,CW*Z,3),np.float32); setup(); k=[]; b=a.copy(); tea(b,(396+OX,291),76,-24,(333+OX,340),lambda:(b.__setitem__(slice(None),0.))); w=np.ones_like(a); tea(w,(396+OX,291),76,-24,(333+OX,340),lambda:(w.__setitem__(slice(None),1.))); p=np.dstack([b.clip(0,1),(1-(w-b).mean(2)).clip(0,1)]).astype(np.float32); save('g-queen-arm',p,2.6)
+    json.dump(J,open(OUT+'group.json','w'),indent=1)
 elif __name__=='__main__':
     T_=[('golem','golem2',300,188,506,dict(dep=.50,low=(376,417),fly=True),1.5),('drake','drake-sit',262,-30,508,dict(dep=.36,deg=5,low=(388,440),fly=True),1.6),('drake-side','drake-sit',262,-30,508,dict(dep=.38,deg=5,low=(330,384),fly=True),1.5)]
     for nm,n,h,x,y,k,px in T_: G.MET=None; bx=save('g-'+nm,fr(n,h,x,y,**k),px); G.MET=0; save('g-'+nm+'-far',fr(n,h,x,y,**k),px,70,bx)

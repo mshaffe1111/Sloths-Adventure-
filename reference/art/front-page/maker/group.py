@@ -44,12 +44,25 @@ def pot_(): # her teapot, whole: 360 x 260, the handle's middle at (300,130), th
         for k in range(5): t=k*1.257; area(e(x+11*np.cos(t),y+11*np.sin(t),8,8),(.36,.52,.78))
         area(e(x,y,5.5,5.5),(.98,.78,.36))
     return p.clip(0,1)
+QN=None
+def queen_(): # the spider without her old pot: taken off along its own outline, the leg behind it drawn closed, the paw left whole
+    global QN
+    if QN is None:
+        from hands import draw
+        a=clean('queentea-bow',load(F+'queentea-bow.png')).copy(); m,put_,xx,yy=draw(a); P3=lambda q:[(380+x/3,110+y/3) for x,y in q]; ink=(.22,.09,.045)
+        pot=P3([(326,340),(350,338),(362,306),(372,300),(394,308),(412,316),(434,322),(442,298),(418,284),(412,270),(424,262),(462,266),(474,230),(500,230),(526,284),(548,346),(588,328),(612,342),(566,426),(530,436),(470,458),(430,456),(366,420),(345,372),(326,362)])
+        a[...,3]*=1-np.clip(m(pot,0,.4)*1.6,0,1); leg=P3([(322,330),(352,334),(392,312),(410,312),(421,384),(442,458),(440,474),(384,444),(336,404)]); b=np.zeros_like(a); mb,pb,_,_=draw(b); k=mb(leg); pb(k,(.36,.235,.175)); pb(k*np.clip((xx-(380+385/3))/16,0,1)*.45,(.22,.13,.09)); pb(mb(P3([(360,350),(384,345),(398,392),(380,400)]),0,2.)*.5,(.46,.31,.235)); pb(mb(two.cur(*P3([(408,300),(420,384),(442,458)])),3),ink)
+        hh=np.random.default_rng(4); [pb(mb(two.cur((x,y),(x+2,y+4),(x+1,y+8)),2)*k*.45,(.50,.35,.26) if hh.random()>.5 else (.24,.145,.10)) for x,y in zip(hh.uniform(490,522,34),hh.uniform(212,256,34))]
+        a[...,3]*=1-np.clip(m(P3([(426,284),(452,284),(452,326),(430,326)]),0,.3)*(lum(a[...,:3])>.38)*2,0,1)
+        a[...,3][(xx>548)&(yy>200)&(yy<305)]=0
+        q=pm(a); w=pm(b); QN=unpm(q+w*(1-q[...,3:])).astype(np.float32)
+    return QN.copy()
 def tea(c,at,h,deg,cup,him): # the spider on her thread leans from behind him; only the arm with the pot comes before him; the tea runs
     if not here('queentea-bow'): return him()
-    a=clean('queentea-bow',load(F+'queentea-bow.png')).copy(); yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]]; br=(lum(a[...,:3])>.40)&(xx>486)&(yy>140)&(yy<285)&(a[...,3]>.1); br=nd.binary_dilation(nd.binary_opening(br,iterations=1),iterations=4)&(xx>486); a[...,3]*=1-blur(br.astype(np.float32),.8); ys,xs=np.nonzero(a[...,3]>.3); k=h/np.ptp(ys); mid=((xs.min()+xs.max())/2,(ys.min()+ys.max())/2); t=np.radians(deg); f=lambda x,y:(at[0]+k*(-(x-mid[0])*np.cos(t)-(y-mid[1])*np.sin(t)),at[1]+k*(-(x-mid[0])*np.sin(t)+(y-mid[1])*np.cos(t)))
+    a=queen_(); ys,xs=np.nonzero(a[...,3]>.3); k=h/np.ptp(ys); mid=((xs.min()+xs.max())/2,(ys.min()+ys.max())/2); t=np.radians(deg); f=lambda x,y:(at[0]+k*(-(x-mid[0])*np.cos(t)-(y-mid[1])*np.sin(t)),at[1]+k*(-(x-mid[0])*np.sin(t)+(y-mid[1])*np.cos(t)))
     top=f(322,ys.min()+12); z=np.zeros(c.shape[:2],np.uint8); cv2.line(z,(int(top[0]*Z),0),(int(top[0]*Z),int(top[1]*Z)),255,2,cv2.LINE_AA); m=z[...,None]/255.*.8; c[:]=c*(1-m)+np.array((.96,.91,.78))*m
     L={**SUN,'body':.20,'cool':(.62,.62,.66),'amt':.2}; w=sunlit(warp(a,mid,at,k,deg,True),**L); drop(c,w,2,3,4,.25); lay_(c,w); him()
-    q=a.copy(); m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.array([(402,168),(450,140),(500,138),(590,160),(590,272),(500,272),(452,228)])],255); q[...,3]*=blur(m.astype(np.float32)/255,1.0); w=sunlit(warp(q,mid,at,k,deg,True),**L)
+    q=a.copy(); m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.array([(440,150),(470,140),(500,138),(540,150),(540,205),(528,218),(513,211),(501,225),(490,221),(462,192)])],255); q[...,3]*=blur(m.astype(np.float32)/255,1.0); w=sunlit(warp(q,mid,at,k,deg,True),**L)
     r=h/84; hx,hy=at[0]-(37.)*r,at[1]+20*r; pw=warp(pot_(),(300,130),(hx,hy),.128*r,-16); pw=sunlit(pw,**{**L,'body':.12}); tp=np.radians(-16); dx,dy=(22-300)*.128*r,(86-130)*.128*r; sp=(hx+dx*np.cos(tp)-dy*np.sin(tp),hy+dx*np.sin(tp)+dy*np.cos(tp))
     if here('gv'):
         p=two.cur(sp,(sp[0]-4.5*r,sp[1]+1*r),cup)
