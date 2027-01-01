@@ -1,11 +1,14 @@
-# ENG-W6LEAF: turnover, Fri 1-1, 11:04 AM ET
+# ENG-W6LEAF: turnover, Fri 1-1, 4:06 PM ET
 
-**Out or frozen (0.10.32 to 0.10.34):** the dead kits, the title card and its storage keys, the memory cure, the guards' one story sheet, the unused pictures out, the draw check's new hands, the flying grit, the spark (89d4e7a246).
+**In 0.10.35:** the old builders out of the script (cb7b2643e9).
 
-**For the release after 0.10.34, given to ENG-W6MUD, taken by the lead:** cb7b2643e9dc4671b16476c3db13f04519bbca85, one commit on the frozen 45b8da6b8c: the old builders of Worlds 1, 3 and 4 out of the game's script (`dead-kits/LIST.md` Q). Before it stand 53e6c8f9ac and ENG-W6A's 9e6ae2dfe8; it merges with both without a conflict.
-After any join the proven lists' stamp is written anew: `node tools/joinlists.mjs`.
+**For 0.10.36, on ENG-STEPFOOT's joint hash** (1ec915afd9 on e7d5b56912; a last one follows with Flicker and 5-10's Queen): a story asks only for who is in it, in order, one page for everybody first (my commits lie there unchanged, the last as 7bbe8a0505). Read by ENG-STEPFOOT, yes; theirs read by me, yes up to 1ec915afd9.
 
-**Open:**
-1. 9-1 comes first whenever READ-1 or REL-52 calls.
-2. A story asks only for who is in it: done, a5356b029d14b824f380c64f8c981fb8eeafee27 (two commits) on ENG-STEPFOOT's ad65e07e38 (`story-cast/REPORT.md`); ENG-STEPFOOT reads it.
-3. `tools/engine/library-check.ts` is red for `mixer/nodePieces.ts:57`, before this work too; no workflow runs it.
+**Owed by me:**
+1. On the FINAL hash, once: the 58 first pictures, upright and sideways, with seconds (`story-cast/sheet58.mjs`, need3.mts, mk58.py; FAST=1 for pictures alone). The long list, draw check and clip check run on the joined 0.10.36.
+2. The joiner has to know, when FRONT's page and mine come together: pairLife.ts playPair() and the offline store's registration in main.tsx wait for prologueIn() (nextFiles.ts) or 20 s; titleLine.test.ts holds the old wording and reminds of it.
+
+**For the speed project (after 0.10.36):** `story-cast/58/seconds.jsonl` is its "before" (a painting at 6.1 to 6.3 s in it is the limit, not a measure; the tool is right since). Seen and left: where a world is drawn from forest strips its people are asked for at the limit of 6 s though the forest is over the line sooner (World 9: 4.4 s). Flicker's sheet is 1 MB for a small bee. The title wants 32 s, 60% of it code (`story-cast/titlefall.mjs`; FRONT works on it).
+
+**Measure on HTTP/2** (the keys: first line of `story-cast/game.mjs`), and never with Playwright's route(): it turns the browser's cache off.
+9-1 comes first whenever READ-1 or REL-52 calls.
