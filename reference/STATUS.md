@@ -25,6 +25,10 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**7:57 PM, Thu 12-31: ONE MERGE FOR 0.10.33 AND 0.10.34.** No word from Matt by 7:55 on either question, so: the General's two fixes are NOT in, 45b8da6b8c3b303f46caa4d2a8cfad302490d625 is frozen, and release-0.10.20 goes on to it (REL-52, fast-forward, their papers on top); GitHub's full run starts now, green about 8:50. Matt merges once. 0.10.33's own green head 25a3da6bb8 stays as it is, should he want it alone.
+- **On 45b8da6b8c (REPORTED):** all gates PASS, 901 of 1,575 test files green, none red; shares 1, 4, 7 run. **CHECKED by me:** 6-10 upright and sideways 79 s / 5 each; 2-10 108 s / 5; 4-10 123 s / 4; 1-10 70 s / 5; 3-10 126 s / 4; 5-10 84 s / 5; 9-10 runs.
+- **Next release's first rows, tested, waiting:** 53e6c8f9ac (the General, on Matt's yes; Flicker's pause), 9e6ae2dfe8 (start-speed cut 2); tomorrow ENG-W6BASKET: Pokey still on "the one chair", the talk sideways (they need one line in the morning).
+
 **7:40 PM, Thu 12-31: 0.10.33 IS GREEN AND WAITS FOR MATT'S YES; 0.10.34 IS BEING TESTED.**
 - **0.10.33:** run 53057561349, 45 of 45, on 25a3da6bb8ed94fbce658e37c8134857560e30f1. Asked Matt at 7:32 to merge it. No pull request is open yet; its text is ready.
 - **0.10.34:** 45b8da6b8c3b303f46caa4d2a8cfad302490d625 (version, date and What's New in it) is in test in all shares since 7:25; frozen at 7:55 unless Matt says yes to the General. Lock: 102 of 103 levels unchanged, only 6-10 moved (REPORTED). Full run starts only when 0.10.33's pages build is done.
