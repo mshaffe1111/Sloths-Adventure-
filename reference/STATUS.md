@@ -25,6 +25,10 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**8:46 PM, Thu 12-31: PR #110 IS OPEN AND GREEN, WAITS FOR MATT'S MERGE** (0.10.34 with 0.10.33 in it). Run 53065588998, 45 of 45 at 8:41 PM, on 6a7236987c8e30326c0c5069b74b5628c537b7ca. For the site at midnight he merges by about 10:55. After it: publish run, pages build, APK in chat as sloths-adventure-0.10.34.apk, test link. No candidate starts before the pages build is done.
+- **All 1,575 test files and every gate green on our side (REPORTED).** Played by me on 45b8da6b8c: all seven guardians home, 4 or 5 hearts (9-10 128 s / 4). 10-10 not won by touch.
+- **Next release, row one:** the title on short screens (live already, CHECKED by me at eight sizes: 412 x 732 and less loses the words of the four buttons; 667 x 375 "Refresh game" over World Map): ENG-W5G on it. Then ENG-STEPFOOT 495d0ec1bf (cheaper world tests, guardians fought to the end), ENG-W6A 9e6ae2dfe8, 53e6c8f9ac (the General only on Matt's yes).
+
 **7:57 PM, Thu 12-31: ONE MERGE FOR 0.10.33 AND 0.10.34.** No word from Matt by 7:55 on either question, so: the General's two fixes are NOT in, 45b8da6b8c3b303f46caa4d2a8cfad302490d625 is frozen, and release-0.10.20 goes on to it (REL-52, fast-forward, their papers on top); GitHub's full run starts now, green about 8:50. Matt merges once. 0.10.33's own green head 25a3da6bb8 stays as it is, should he want it alone.
 - **On 45b8da6b8c (REPORTED):** all gates PASS, 901 of 1,575 test files green, none red; shares 1, 4, 7 run. **CHECKED by me:** 6-10 upright and sideways 79 s / 5 each; 2-10 108 s / 5; 4-10 123 s / 4; 1-10 70 s / 5; 3-10 126 s / 4; 5-10 84 s / 5; 9-10 runs.
 - **Next release's first rows, tested, waiting:** 53e6c8f9ac (the General, on Matt's yes; Flicker's pause), 9e6ae2dfe8 (start-speed cut 2); tomorrow ENG-W6BASKET: Pokey still on "the one chair", the talk sideways (they need one line in the morning).
