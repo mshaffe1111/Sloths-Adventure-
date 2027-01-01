@@ -1,5 +1,5 @@
 {
- "unit": "up: px on a phone 412 x 785, side: px in the left 490 x 390 of a phone 844 x 390; x middle, y foot, h height; order back to front; far 0 near .. 1 far; the pieces that face left are baked so, never mirror one (the light); late: has no dark shape before he comes; until end: gone after 10-10",
+ "unit": "up: px on a phone 412 x 785, side: px in the left 490 x 390 of a phone 844 x 390; x middle, y foot, h height; order back to front; far 0 near .. 1 far; the pieces that face left are baked so, never mirror one (the light); late: has no dark shape before he comes; shape: depth for the tone of his dark shape only; until end: gone after 10-10",
  "up": [
   {
    "name": "general",
@@ -145,10 +145,11 @@
   },
   {
    "name": "croc",
-   "x": 90,
-   "y": 600,
-   "h": 76,
-   "far": 0.0
+   "x": 70,
+   "y": 607,
+   "h": 70,
+   "far": 0.0,
+   "shape": 0.2
   },
   {
    "name": "snake",
@@ -303,10 +304,11 @@
   },
   {
    "name": "croc",
-   "x": 98,
-   "y": 386,
-   "h": 70,
-   "far": 0.0
+   "x": 84,
+   "y": 389,
+   "h": 64,
+   "far": 0.0,
+   "shape": 0.2
   },
   {
    "name": "snake",
@@ -315,5 +317,92 @@
    "h": 94,
    "far": 0.0
   }
- ]
+ ],
+ "snail": {
+  "note": "on the face of the log, drawn right after it, 12 high (11 sideways), standing still; the place for World 1 to 10",
+  "up": [
+   [
+    206.0,
+    555
+   ],
+   [
+    218.4,
+    556
+   ],
+   [
+    230.8,
+    556
+   ],
+   [
+    243.2,
+    555
+   ],
+   [
+    255.6,
+    554
+   ],
+   [
+    268.0,
+    554
+   ],
+   [
+    280.4,
+    555
+   ],
+   [
+    292.8,
+    556
+   ],
+   [
+    305.2,
+    556
+   ],
+   [
+    317.6,
+    555
+   ]
+  ],
+  "side": [
+   [
+    190,
+    351
+   ],
+   [
+    204,
+    352
+   ],
+   [
+    218,
+    352
+   ],
+   [
+    232,
+    351
+   ],
+   [
+    246,
+    350
+   ],
+   [
+    260,
+    350
+   ],
+   [
+    274,
+    351
+   ],
+   [
+    288,
+    352
+   ],
+   [
+    302,
+    352
+   ],
+   [
+    316,
+    351
+   ]
+  ]
+ }
 }
