@@ -25,7 +25,7 @@ NOT MINE, told to the lead
 
 ## For the lead to know
 - **Taps after the join**: `nav/menuTaps.ts` has every button inside a menu frame and in the story player (Skip, Back, Next: 24 of 24 under a lying finger), `tapLift.ts` (ENG-W6MUD) five in the game itself: the pause leaf, Skip tips, 1-1's offer. A button inside MenuPage or the story never gets useTapLift.
-- **Order of the join**: this branch, ENG-W6A's four commits on it, f33352b6a, then `after-f33352b6a.patch`; then the old front page's CSS goes (FRONT's list).
+- **Order of the join**: this branch, ENG-W6A's commits on it (they lie on main 85371ac5b already, and their `clipcheck.mjs` holds main's new step and this branch's walk: take that file), f33352b6a, then `after-f33352b6a.patch`; then the old front page's CSS goes (FRONT's list). Tried on paper at 4:36 PM: ENG-W6A's hash and the story hash 649982a87 clash in HowToPlay.tsx and journalScenes.ts; both sessions know.
 - Medal **Naturalist** counts 62 cards now (50 before). Who had it keeps it.
 - **Old Thornbark** has a card now, once met (12-30 had said none).
 - The satchel's sign "Start Screen" is gone: the X does it, and says so to a screen reader.
