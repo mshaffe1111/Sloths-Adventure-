@@ -25,6 +25,14 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 4:41 PM, Fri 1-1: the stories are closed; the home page waits for three strokes and Matt's yes
+- FINAL STORY HASH d6b41d62ca2bec2cc90acad60a2e03c5811ed6e1 (t-eng-w6basket; on it ENG-STEPFOOT's 649982a871: no flyer over a face, 312 places; nobody under SKIP; the raft at 6-10: all LOOKED AT). ENG-W6LEAF's 58 pictures at a phone's sharpness until about 5:10. The Queen under SKIP after 5-10 was the picture tool's fault, never in the game.
+- ART-W6 5d111d4ebca2c7f2cf3d56d24a95e78946b66a7b: three claws on every paw (counted by ART-W6, READ-1 and the lead, sheet 36); Pokey and Meeca are done. Left: the eagle's chest, the spider's thread, a water ring, the bottom row sideways. Then all four to Matt, and ask his yes.
+- LESSON: the lead passed a four-clawed hand on an enlarged sheet. On every new picture of the two COUNT the claws paw by paw on a sheet, never "looks right".
+- FRONT 01dfcd757f (main merged, holdSheet kept in pairLife.ts): first visit final, looked at in eight sizes; full round running until about 5:15, the group's layers come once more; chick and eagle onto the giant's head sideways.
+- MENUS 9e76282baa: cured places LOOKED AT; taps with a second finger 0 of 30 before, 72 of 72 now; final hash about 5:30. ENG-W6A ddfffc4a71 until about 5:30. ENG-W9HEAT's board: no word since 3:58.
+- Website run 53199694375: 35 of 45 green at 4:38.
+
 ## 4:16 PM, Fri 1-1: the base of 0.10.36 is main 85371ac5ba; what the join must know
 - ENG-W6A's part (small version, cut 1, two old sheets out): ddfffc4a71cc256c3d5148e3194eda2d3e90e7b4, on main + MENUS 1667e1506e; clip check, tour, draw check until about 5:30. Cut 2 is whole in main (REPORTED, compared file by file).
 - CLASHES FRONT x MENUS/main: TitleScene.tsx: FRONT's pairLife.ts has the OLD loadSheet, it needs main's holdSheet or 0.10.35's speed is lost; clipcheck.mjs: both sides; index.html: FRONT's side, and titleGo.test.ts asks for FRONT's way. ENG-W6LEAF: the two sloth clips and the offline store wait for prologueIn(), or 20 s (titleLine.test.ts).
