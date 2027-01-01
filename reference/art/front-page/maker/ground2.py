@@ -21,8 +21,14 @@ def side_field(ox=0.,oy=0.,w=844,h=390):
     FN.setup(w,h); X=lambda x:x+ox; Y=lambda y:y+oy; c=valley(w,h,X(-34),Y(-142),900,656); post(c,X(161),Y(164),.95,(.48,.33,.27))
     giant2(c,'dragon',(900,210),(X(86),Y(112)),.50,0,.50,(Y(160),Y(290)),0,0); giant2(c,'stone',(570,600),(X(244),Y(262)),.58,0,.50,(Y(284),Y(326)),0,0); fog(c,Y(345),26,.4,(.90,.88,.68),5)
     m=(np.clip((PO.XX-X(480))/150,0,1)*.42*np.clip((PO.YY-Y(170))/90,0,1))[...,None]; c[:]=c*(1-m)+np.array((.05,.09,.07))*m; go2.grad(c,Y(400),Y(470),(.05,.09,.07),.93); return c
+def smooth(c,path,pw): # a ground without squares in its sky: the finest grain, and a softer squeeze
+    i=Image.fromarray((c.clip(0,1)*255).round().astype(np.uint8)).resize((pw,round(c.shape[0]*pw/c.shape[1])),1); a=np.asarray(i).astype(np.float32); a=a+np.random.default_rng(1).normal(0,1.1,a.shape[:2])[...,None]; i=Image.fromarray(a.clip(0,255).round().astype(np.uint8))
+    for q in(90,87,84,81,78,74):
+        i.save(path,quality=q,method=6); k=os.path.getsize(path)/1024
+        if k<62: break
+    print(os.path.basename(path),i.size,'quality',q,round(k,1),'KB')
+    return i
 def bake(): # FRONT's fields, and the page's own cut of them
     import json; G=S+'fp/pieces/'
-    a=up_field(69.5,97,551,1023); i=Image.fromarray((a.clip(0,1)*255).round().astype(np.uint8)).resize((756,1404),1); i.save(G+'m-up.webp',quality=70,method=6)
-    b=side_field(362,42,1208,604); j=Image.fromarray((b.clip(0,1)*255).round().astype(np.uint8)).resize((1400,700),1); j.save(G+'m-side.webp',quality=68,method=6); print([round(os.path.getsize(G+n)/1024,1) for n in('m-up.webp','m-side.webp')]); return i,j
+    return smooth(up_field(69.5,97,551,1023),G+'m-up.webp',756),smooth(side_field(362,42,1208,604),G+'m-side.webp',1400)
 if __name__=='__main__': i,j=bake(); o=Image.new('RGB',(1900,1400)); i.thumbnail((750,1400)); o.paste(i,(0,0)); j.thumbnail((1140,700)); o.paste(j,(755,0)); o.save(S+'l.png')

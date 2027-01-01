@@ -60,8 +60,8 @@ def hill(c,v0,y,x): # the General's hill stands before the dragon
     hm=((lum(v0)<.70)&(v0[...,0]-v0[...,2]>.10)&(PO.YY>y)&(PO.YY<y+128)).astype(np.float32); hm=blur(hm,1.2)*np.clip((y+113-PO.YY)/60,0,1)*np.clip((x-PO.XX)/60,0,1); c[:]=c*(1-hm[...,None]*.92)+v0*hm[...,None]*.92
 def photo():
     import ground2 as G2; PO.W,PO.H=412,785; PO.YY,PO.XX=np.mgrid[0:785*Z,0:412*Z].astype(np.float32)/Z; c=G2.valley(412,785,-114,122,640,600); v0=c.copy()
-    friend(c,'golem2',300,214,514,dep=.50,low=(380,500),fly=True)
-    friend(c,'drake-sit',262,-24,508,dep=.44,deg=5,low=(430,508),fly=True); fog(c,478,50,.55,(.95,.88,.64),5)
+    friend(c,'golem2',300,214,514,dep=.50,low=(412,468),fly=True)
+    friend(c,'drake-sit',262,-24,508,dep=.44,deg=5,low=(388,440),fly=True); fog(c,478,50,.55,(.95,.88,.64),5)
     hill(c,v0,392,215)
     (G2.post(c,24,400,1.0,(.48,.33,.27)) if MET is not None else None)
     friend(c,'eagle3',42,232,226,dep=.28,fly=True); friend(c,'monarch2',68,66,262,dep=.22,fly=True)
@@ -97,7 +97,7 @@ def pair(c,lw,ap=(168,500),am=(292,500),s_=1.,dt=(40,292)): # the painted two, e
     d=load(T+'dotfly.png'); lay_(c,sunlit(warp(d.copy(),(d.shape[1]/2,d.shape[0]/2),dt,.24*s_,-6),**{**SUN,'body':.15}))
 def photo_side(): # 844x390: the same family, wider; the name and the board stand at the right as on FRONT's page
     import ground2 as G2; PO.W,PO.H=844,390; PO.YY,PO.XX=np.mgrid[0:390*Z,0:844*Z].astype(np.float32)/Z; c=G2.valley(844,390,-204,-186,1050,765); v0=c.copy()
-    friend(c,'golem2',228,216,306,dep=.50,low=(256,306),fly=True); friend(c,'drake-sit',232,62,318,dep=.46,deg=4,low=(205,250),fly=True); fog(c,286,34,.5,(.93,.88,.66),5)
+    friend(c,'golem2',228,216,306,dep=.50,low=(232,273),fly=True); friend(c,'drake-sit',232,62,318,dep=.46,deg=4,low=(205,250),fly=True); fog(c,286,34,.5,(.93,.88,.66),5)
     hill(c,v0,160,215); (G2.post(c,20,171,.95,(.48,.33,.27)) if MET is not None else None)
     friend(c,'eagle3',34,228,85,dep=.34,fly=True); friend(c,'monarch2',56,352,92,dep=.26,fly=True)
     friend(c,'pell2',76,24,300,dep=.14); tea(c,(474,137),70,-24,(407,187),lambda:friend(c,'gv',150,382,268,dep=.08,low=(246,268)))

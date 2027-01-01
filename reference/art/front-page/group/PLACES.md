@@ -1,0 +1,13 @@
+# The group photograph in layers, for the pages "played" and "done" (ART-W6, for FRONT). Goes into the game only on Matt's yes.
+
+How it must look: ../27 (everybody), ../28 (sideways), ../30 and ../31 (after world 5). Every place in both directions, who comes when, and the order: places.json.
+Tested: maker/compose.py puts the picture together from these files alone, by the numbers of your layout.ts, at 412x785, 360x640, 844x390, 667x375 (../32 and ../33 are such pictures). NOT tested on your page.
+
+- ground: g-up.webp (784x1456), g-side.webp (1400x700), your fields. One valley for every world.
+- g-hill-up / g-hill-side belong to the GROUND (same size gs), but lie before the dragon and the stone giant. The General stands on that hill; he goes with the group: see that his feet stay on it at your odd sizes.
+- No dark shapes. `before`: the same picture far off in the mist, until the stage in `from`; then the other one.
+- g-queen alone until 10-10. From 10-10 the old sloth stands before her, and g-queen-arm (pot, tea, paw) before him.
+- g-queen has a long thread: it runs up behind the name log and out of the picture, and must be cut by the screen, not by the group's box.
+- g-pair: the two as ONE picture; g-pair-blink (he), g-pair-blink2 (she), same size and foot. The log is mine now (g-log); yours goes.
+- the squirrel is the one of the new player's page, on the name log. Flicker and the snail: yours, as they are; they are not in my pictures.
+- moves, small: eagle, bat, Dot drift; cat, otter, old sloth, snake breathe; bloom sway.
