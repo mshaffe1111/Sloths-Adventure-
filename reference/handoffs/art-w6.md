@@ -212,3 +212,8 @@ Also pushed since the last note: c114ca14b6 (the last see-through spots in 19 sh
 2:37 PM: second rough of the moment 18 (upright), 19 (sideways, on FRONT's real log and board), 20 (small phone): the lead: "his sleepy look at us is the page". READ-1's cold look at 14 and 15 is worked in (t-read-1 6be61437e).
 The painting order is ready, NOT started: front-page/order/ORDER.md, spec-front1.json; the lead says who starts the sandbox once Matt has said yes. Nothing bought.
 The name cut into the wood for the page: front-page/name/name.webp (900x450, on FRONT's own strokes; maker/name2.py). For FRONT: he and she fasten to the name log, the crocodile and water to the board; sideways he hangs from the LEFT end, the log dips to the left.
+2:50 PM: MATT SAID YES to the painting (2:39 PM, limit $5.50); the LEAD runs the sandbox, I call no Hugging Face tool. Round 1 from my paste-up was stopped after one try: wrong hands and a stranger's face, because the paste-up's own anatomy was wrong. Matt: "Just make sure that Pokey and Mika look right and they're not deformed looking."
+New way: each of the two ALONE on white, from our REAL whole drawings (front-page/order/real-*.png, REAL.md), only the pose changed; joined here by maker/asis.py (22 upright, 23 sideways show it with the real two as they are, $0). The two on the log: order/SITTING.md. Judging: order/PICKING.md, order/check.py.
+The group photograph, second go: 21 (maker/group.py); the two in it are a stand-in.
+LESSON: search our own sheets (reference/animation-sheets/) for a whole drawing BEFORE gluing one together.
+
