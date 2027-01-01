@@ -93,3 +93,29 @@ test('moss (4-7): a flick up jumps and takes none of his speed; right at the edg
   assert.notEqual(ride(13100, 3170, 13380, 14250 - 300, false).y, 3470, 'flicked too soon: the low road'); assert.notEqual(ride(13100, 3170, 13380, null, false).y, 3470, 'never flicked: the low road');
   for (const d of [-90, -50, 0]) { assert.equal(ride(17250, 4000, 17480, 18350 + d, true).y, 4360, 'second fork, the thumb left up: the leaf carries him'); assert.notEqual(ride(17250, 4000, 17480, 18350 + d, false).y, 4360, 'second fork, only flicked: the low road'); }
 });
+
+// ───────────── World 6 ─────────────
+test('feed (6-2): a tap beside the second and the third fruit knocks it in; AT THE FIRST, WHERE IT IS LEARNED, A TAP FROM THE BANK DOES NOT REACH IT (HALF): a jump into it does, or a jump and a tap. While he eats no spear comes, 5 s and more, up to the burp', () => {
+  const V = (r: Thumb) => r.piece('bellies').now;
+  const bank = (so: (r: Thumb) => void) => { const r = new Thumb('6-2'); r.put(6300, 734); r.run(300); so(r); r.run(1300); return V(r)[2].fruit[0].state; };
+  assert.equal(bank((r) => { walks(r, 1, 3000, () => r.p.x > 6425); r.tap(); }), 'hang', 'a tap from the very edge of the bank');
+  assert.equal(bank((r) => { walks(r, 1, 3000, () => r.p.x > 6400); r.flickUp(); r.run(260); r.tap(); }), 'in', 'a hop, and a tap');
+  assert.equal(bank((r) => { runs(r, 1, 3000, () => r.p.x > 6405); r.flick(0, -80, 70, 560, 330, 2); }), 'in', 'a jump into it');
+  { const r = new Thumb('6-2'); r.put(11925, 628); r.run(300); r.slide(0, 80, 300, 400, 200); r.run(900); r.lift(); r.run(200); assert.ok(r.p.hanging, 'under the root'); r.tap(); r.run(1000); assert.equal(V(r)[4].fruit[0].state, 'in'); }
+  { const r = new Thumb('6-2'); r.put(17440, 628); r.run(300); r.p.facing = 1; r.tap(); r.run(1000); assert.equal(V(r)[6].fruit[0].state, 'in'); }
+  const low = (fed: boolean) => { const r = new Thumb('6-2'); r.put(6300, 734); r.run(300); const v = V(r)[2]; if (!fed) v.fruit[0].state = 'eaten'; runs(r, 1, 3000, () => r.p.x > 6405); r.flick(0, -80, 70, 560, 330, 2); assert.ok(r.till(3000, () => r.p.x > 6800 && r.p.grounded)); r.lift(); const t0 = r.now, hp = r.p.hp; let burp = Infinity; assert.ok(r.till(14000, () => { if (v.mode === 'burp') burp = Math.min(burp, r.now - t0); return r.p.hp < hp; })); return { bite: r.now - t0, burp }; };
+  const fed = low(true), not = low(false); assert.ok(fed.burp > 5000 && fed.bite > fed.burp, `fed: he burps after ${fed.burp | 0} ms, the spear after ${fed.bite | 0}`); assert.ok(not.bite < 4500, `not fed: after ${not.bite | 0}`);
+});
+test('basket (6-5): a slide shuffles him, either way, slowly; lifted, he sits still and every look goes by him, while one who stands there without it is caught; a flick up is out of it, AND BACK INTO IT FROM THE SPOT (HALF): out for good with a slide as well', () => {
+  const B = (r: Thumb) => r.piece('baskets'), into = () => { const r = new Thumb('6-5'); r.put(4160, 1480); r.run(300); assert.ok(runs(r, 1, 3000, () => !!B(r).worn), 'he is in it'); return r; };
+  { const r = into(); r.run(400); assert.ok(B(r).worn && r.p.vx > 90 && r.p.vx < 160, `he shuffles at ${r.p.vx}`); r.lift(); r.run(300); r.slide(-50, 0, 100, 260, 300); r.run(400); assert.ok(r.p.vx < -90); assert.ok(B(r).worn); }
+  { const r = into(), R = B(r).rows[1]; r.till(3000, () => r.p.x > 4390); r.lift(); let looks = 0, was = '', caught = false; r.run(9000, () => { if (R.phase !== was) { was = R.phase; if (was === 'look') looks++; } caught ||= !!B(r).caught; }); assert.ok(looks >= 2 && !caught, `${looks} looks, and he is only a basket`); }
+  { const r = into(), R = B(r).rows[1]; r.till(3000, () => r.p.x > 4390); r.lift(); assert.ok(r.till(9000, () => R.phase === 'look')); r.run(300); r.slide(50, 0, 100, 160, 300); assert.ok(r.till(900, () => !!B(r).caught), 'a basket that walks in a look is caught'); }
+  { const r = new Thumb('6-5'); r.put(4450, 1480); assert.ok(r.till(6000, () => !!B(r).caught), 'nobody in no basket'); }
+  { const r = into(); r.lift(); r.run(400); r.flickUp(); r.run(300); assert.ok(!B(r).worn && r.p.y < 1440, 'out of it, in the air'); r.run(900); assert.ok(B(r).worn, 'and down into it again'); r.flickUp(); r.run(150); r.slide(50, 0, 80, 160, 300); r.run(900); assert.ok(!B(r).worn && r.p.x > 4300, 'flicked, then slid: out'); }
+});
+test('wheel (6-7): pushed on against, about a second, it has turned for good; the picture goes where its water goes, and there it has changed: the ditch is full', () => {
+  const r = new Thumb('6-7'), w = r.piece('wheels').wheels[0], ditch = r.piece('tides').tides[0], c = r.r.e.camera, mid = () => c.x + c.viewportWidth / 2; r.put(3980, 1500); r.run(300); assert.ok(ditch.y > 5000, 'dry');
+  const t0 = r.now; assert.ok(runs(r, -1, 8000, () => w.done)); const took = r.now - t0; assert.ok(took > 700 && took < 2500, `${took | 0} ms`); r.lift(); let far = Infinity; r.run(6000, () => { far = Math.min(far, mid()); });
+  assert.ok(Math.abs(far - w.row.shows.x) < 40, `the picture has been at ${far | 0}`); assert.ok(Math.abs(mid() - r.p.x) < 200, 'and is back'); assert.ok(ditch.y < 1530, `water at ${ditch.y}`); assert.ok(w.done);
+});
