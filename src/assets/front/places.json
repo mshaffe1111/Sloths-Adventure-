@@ -1,0 +1,161 @@
+{
+ "unit": "px on a phone 412 wide; x middle, y foot, h height; order back to front; far 0 near .. 1 far; the pieces that face left are baked so, never mirror one (the light); late: has no dark shape before he comes; until end: gone after 10-10",
+ "up": [
+  {
+   "name": "general",
+   "x": 30,
+   "y": 203,
+   "h": 34,
+   "far": 0.0,
+   "until": "end"
+  },
+  {
+   "name": "drake",
+   "x": 14,
+   "y": 444,
+   "h": 214,
+   "far": 0.62
+  },
+  {
+   "name": "golem",
+   "x": 202,
+   "y": 442,
+   "h": 180,
+   "far": 0.62
+  },
+  {
+   "name": "eagle",
+   "x": 206,
+   "y": 271,
+   "h": 40,
+   "far": 0.5
+  },
+  {
+   "name": "otter",
+   "x": 362,
+   "y": 456,
+   "h": 206,
+   "far": 0.44
+  },
+  {
+   "name": "pell",
+   "x": 97,
+   "y": 442,
+   "h": 86,
+   "far": 0.34,
+   "late": 1
+  },
+  {
+   "name": "monarch",
+   "x": 318,
+   "y": 246,
+   "h": 84,
+   "far": 0.45
+  },
+  {
+   "name": "sentry",
+   "x": 124,
+   "y": 377,
+   "h": 48,
+   "far": 0.42,
+   "late": 1
+  },
+  {
+   "name": "grandpa",
+   "x": 292,
+   "y": 452,
+   "h": 144,
+   "far": 0.16,
+   "late": 1
+  },
+  {
+   "name": "queen",
+   "x": 44,
+   "y": 508,
+   "h": 112,
+   "far": 0.14
+  },
+  {
+   "name": "cat",
+   "x": 374,
+   "y": 524,
+   "h": 138,
+   "far": 0.12
+  },
+  {
+   "name": "GROUND"
+  },
+  {
+   "name": "LOG",
+   "x": 210,
+   "y": 616,
+   "w": 276
+  },
+  {
+   "name": "pokey",
+   "x": 164,
+   "y": 514,
+   "h": 150,
+   "far": 0.0
+  },
+  {
+   "name": "meeca",
+   "x": 258,
+   "y": 514,
+   "h": 142,
+   "far": 0.0
+  },
+  {
+   "name": "dot",
+   "x": 168,
+   "y": 376,
+   "h": 35,
+   "far": 0.0
+  },
+  {
+   "name": "bud",
+   "x": 324,
+   "y": 514,
+   "h": 58,
+   "far": 0.0,
+   "until": "end"
+  },
+  {
+   "name": "bloom",
+   "x": 324,
+   "y": 514,
+   "h": 60,
+   "far": 0.0,
+   "late": 1
+  },
+  {
+   "name": "flicker",
+   "x": 217,
+   "y": 379,
+   "h": 21,
+   "far": 0.0,
+   "late": 1
+  },
+  {
+   "name": "squirrel",
+   "x": 97,
+   "y": 512,
+   "h": 42,
+   "far": 0.0
+  },
+  {
+   "name": "croc",
+   "x": 90,
+   "y": 600,
+   "h": 76,
+   "far": 0.0
+  },
+  {
+   "name": "snake",
+   "x": 388,
+   "y": 593,
+   "h": 106,
+   "far": 0.0
+  }
+ ]
+}
