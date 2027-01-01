@@ -1,7 +1,8 @@
 /** The front page's boxes (layout.ts) at every size a phone has: whole on the screen, none on another, the ground to every edge, and unmoved by a browser's bar that goes. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FIELD, fromName, layout, shrink, slide, type Box, type Layout } from './layout.ts';
+import { readFileSync } from 'node:fs';
+import { FIELD, fromName, layout, shrink, slide, stepIn, type Box, type Layout } from './layout.ts';
 
 const NOTCH = { up: { t: 47, r: 0, b: 34, l: 0 }, side: { t: 0, r: 47, b: 21, l: 47 } }, NONE = { t: 0, r: 0, b: 0, l: 0 };
 const sizes: Array<[number, number]> = [];
@@ -35,4 +36,10 @@ test('what hangs from the name ends above the board on every phone, and is never
   const fit = { room: 435, py: -97 };
   for (const [W, H] of sizes) if (H >= W) { const L = layout(W, H, NONE, H, false, false), N = fromName(L), k = shrink(L, fit), low = N.y + (fit.py + (fit.room - fit.py) * k) * N.s, board = L.sign.y + L.sign.h - L.board; assert.ok(k <= 1 && k > 0.8, `${W}x${H}: ${k}`); assert.ok(low <= board + 0.01, `${W}x${H}: it ends at ${low}, the board begins at ${board}`); }
   assert.equal(shrink(layout(412, 785), undefined), 1);
+});
+test('on a long phone the Queen steps in from the edge, and with her exactly those who belong to her: the cup she fills, and Dot beside her thread', () => {
+  const up = (JSON.parse(readFileSync(new URL('../assets/front/scene.json', import.meta.url), 'utf8')) as { sets: { group: { up: Array<{ pic: string; step?: { room: number; by: number } }> } } }).sets.group.up, all = up.filter((l) => l.step);
+  assert.deepEqual(all.map((l) => l.pic).sort(), ['g-dot', 'g-grandpa', 'g-queen', 'g-queen-arm']); for (const l of all) assert.deepEqual(l.step, all[0].step);
+  for (const [W, H] of [[390, 844], [360, 780], [412, 915], [430, 932]]) assert.equal(stepIn(layout(W, H), all[0].step), all[0].step!.by, `${W}x${H}`);
+  for (const [W, H] of [[412, 785], [360, 640], [390, 664]]) assert.equal(stepIn(layout(W, H), all[0].step), 0, `${W}x${H}`);
 });

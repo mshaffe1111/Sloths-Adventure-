@@ -14,7 +14,7 @@ import { slabBox, strokesAt } from './name.ts';
 import CAST_ from '../assets/front/cast.json';
 import GROUNDS from '../assets/front/grounds.json';
 import { air, ink, lit, shadow } from './light.ts';
-import { FIELD, GROUP, fromName, layout, shrink, slide, type Box, type Layout } from './layout.ts';
+import { FIELD, GROUP, fromName, layout, shrink, slide, stepIn, type Box, type Layout } from './layout.ts';
 import { FRIEND, GUARDIAN, LAYERS, PAIR, PLACES, SNAIL, sceneOf, type Layer } from './places.ts';
 import { readState, type FrontState } from './state.ts';
 import type { FrontApi, FrontDoing } from './link.ts';
@@ -228,7 +228,7 @@ function layers() {
   const done = (k?: string) => !!k && st.done.includes(k), here = (l: Layer) => (!l.from || !!l.before || done(l.from)) && !done(l.till), last = new Map<Element, Element>(), coming: Promise<unknown>[] = [], fresh: HTMLCanvasElement[] = [];
   list.forEach((given, i) => {
     if (!here(given)) return;
-    let l = given; if (l.before && !done(l.from)) l = { ...l, pic: l.before }; if (l.steps) { const [x, y] = l.steps[(st.world || 10) - 1]; l = { ...l, x, y }; } if (fit && l.hang && less < 1) { const X = (v: number) => fit.px + (v - fit.px) * less, Y = (v: number) => fit.py + (v - fit.py) * less; l = { ...l, x: X(l.x), y: Y(l.y), h: l.h * less, ...(l.w ? { w: l.w * less } : {}), ...(l.px !== undefined ? { px: X(l.px) } : {}), ...(l.py !== undefined ? { py: Y(l.py) } : {}) }; }
+    let l = given; if (l.before && !done(l.from)) l = { ...l, pic: l.before }; if (l.steps) { const [x, y] = l.steps[(st.world || 10) - 1]; l = { ...l, x, y }; } if (l.step) l = { ...l, x: l.x - stepIn(L, l.step) }; if (fit && l.hang && less < 1) { const X = (v: number) => fit.px + (v - fit.px) * less, Y = (v: number) => fit.py + (v - fit.py) * less; l = { ...l, x: X(l.x), y: Y(l.y), h: l.h * less, ...(l.w ? { w: l.w * less } : {}), ...(l.px !== undefined ? { px: X(l.px) } : {}), ...(l.py !== undefined ? { py: Y(l.py) } : {}) }; }
     const key = `${set}${i}`, free = l.to === 'name' || l.to === 'screen', to = free && l.z !== 'back' ? (l.z === 'front' ? over : fore) : l.z === 'front' ? fore : l.z === 'mid' ? midst : airy; seen.add(key);
     let cv = airs.get(key); if (!cv) { cv = document.createElement('canvas'); airs.set(key, cv); }
     const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], N = fromName(L), z = l.to === 'name' ? N.s : l.to === 'screen' ? L.W / 100 : l.to === 'ground' ? L.gs : L.s, spot = (ux: number, uy: number): [number, number] => (l.to === 'screen' ? [ux * z, uy * z] : l.to === 'ground' ? [L.cx + (ux - GROUP[L.way].mid) * z, L.gy + (FIELD[L.way][2] + uy - GROUP[L.way].feet) * z] : l.to === 'name' ? [N.x + ux * z, N.y + uy * z] : unit(ux, uy)), h = l.h * z, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * z, [x, y] = spot(l.x, l.y);

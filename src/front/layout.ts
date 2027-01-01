@@ -68,3 +68,5 @@ export function slide(L: Layout, free?: { x: number; to: number; room?: number }
 }
 /** how much smaller what hangs from the name has to be here (1: not at all): `room` units under the name are what it was made for, `py` its own fixed point. Upright it ends at the board, sideways at the foot of the screen */
 export const shrink = (L: Layout, fit?: { room: number; py: number }): number => { const N = fromName(L), end = L.way === 'up' ? L.sign.y + L.sign.h - L.board : L.H; return fit ? Math.min(1, ((end - N.y) / N.s - fit.py) / (fit.room - fit.py)) : 1; };
+/** how far somebody at the right steps in where the screen ends before unit `room` (a long phone: the group is as wide as it is), `by` units at the most. Those who belong together step together */
+export const stepIn = (L: Layout, step?: { room: number; by: number }): number => (step ? clamp(0, step.room - ((L.W - L.cx) / L.s + GROUP[L.way].mid), step.by) : 0);
