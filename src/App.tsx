@@ -45,6 +45,7 @@ import { StagePanel } from './components/StagePanel.tsx';
 import { FIND_BY_ID, allFound, loadFinds, saveFinds, withFind } from './game/finds.ts';
 import { THORNBARK_LEVEL, gateFound, hasThornHeart, markGateFound, markThornHeart, maxHearts } from './game/secret.ts';
 import { warmHeroAtlas } from './game/heroSprite.ts';
+import { everyLevelAsks, everyLevelAsksDot } from './game/everyLevelAsks.ts';
 import { BADGES, award, evaluate, type BadgeDef, type BadgeStore, type StageStats, recordStage } from './game/badges.ts';
 import { anyCakeEaten, forgetCakes } from './game/w5Kit.ts';
 import { loadBadgeStore, saveBadgeStore, loadCosmetic, saveCosmetic, type CosmeticChoice } from './game/badgeStore.ts';
@@ -929,7 +930,9 @@ export default function App() {
     cardUp(lvl.id, inPlay, () => { launchSeq.current++; }); // (its end is the watch's: pictureHold.ts)
     whenPicturesIn(holdLine());
     stopAhead.current?.(); stopAhead.current = null;
-    const waited = cardWaits(), first = openFirst(lvl.id, PICTURES_MS - 8000, () => seq === launchSeq.current).then(() => waited(performance.now() - launchAt));
+    // (and first of all Pokey himself and what stands at his feet: a story before the level has stopped them on their way, and no level's list names them)
+    everyLevelAsks();
+    const waited = cardWaits(), first = openFirst(lvl.id, PICTURES_MS - 8000, () => seq === launchSeq.current).then(() => { everyLevelAsksDot(); waited(performance.now() - launchAt); });
     // (the mode this run is played on: a change in the menu applies from the next stage, so this is the one its results are kept with)
     startRun(lvl.id);
     // (the 'launch' moment, the lead 11-06: each phase from the tap to the first frame, so testers' real phones give the true split)
