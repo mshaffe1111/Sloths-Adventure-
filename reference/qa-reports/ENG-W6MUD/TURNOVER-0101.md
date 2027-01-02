@@ -1,6 +1,6 @@
 # ENG-W6MUD, the joiner: turnover, Fri 1-1-2027, evening
 
-**0.10.36 = 23a436a817718f0117bd6b6860258fa432db2855**, chosen by the lead, on main 85371ac5ba. REL-52 lays the version commit on it. It waits for Matt: the new front page yes or no, and "push". No PR from me.
+**0.10.36 = 4ae70c199a46591d01007be8c43b8ddea24e2b64**, on main 85371ac5ba (23a436a817, chosen by the lead, + three pictures, the walkers' cure, the lists). REL-52 lays the version commit on it. It waits for Matt: the new front page yes or no, and "push". No PR from me.
 What was checked, by whom, on which hash: join-0.10.36/WALK.md. Who did what: PLAN.md there. How the pieces met: join-next/ROWS.md.
 
 **If Matt says no to the front page:** tree A, 6b4f9ca49c9b477a42012cd2363b15815e0c995c, is the same without FRONT. Still to be laid on it: bf4ef873a0 (one test's stand), ART-W6's pages (c0d12a3def, then 8e68817aca pages-next: seven files). Then the whole list runs on it once; draw and paint look at levels, which are the same in both.
@@ -11,6 +11,9 @@ What was checked, by whom, on which hash: join-0.10.36/WALK.md. Who did what: PL
 - tools/testlink/padreal.mjs plays a level on the shipping build with the pad (--keys, --switch, --taps).
 
 **Left over, none of it holds the release**
+- recordfiles.mjs --check is red on 1-1 for four pictures that are the map's (WALK.md, last part): the tool should leave out what the map asks for after the tap, or enter 1-1 by the page's Start.
+- nextcheck.mjs gives no figure for a level with a talk before it (1-10): it should tap Next, as its `a>b` way does.
+- Tools run by hand that still take the page's first canvas for the game's, and find the home page's: riseplay, fallTwice, golemshoot, level74play, level76play, w5hcost, mistFoot, stackseamShoot, stepfootShoot, swoopCost, pokeyanim/rec. The cure is in recordfiles.mjs: ask every canvas.
 - padreal.mjs sometimes lifts a finger that is up already; the browser says "Must send a TouchStart first" and the tool ends with 1 though he is at the exit.
 - tools/menus/testsfor.mjs (t-menus 30c6cef4a9): names the tests a changed component reaches; to come after 0.10.36, with the rule that tests which read the source as text always run.
 - wholeLevel.ts --write leaves a picture's name in stageFiles.json when no level asks for it any more.

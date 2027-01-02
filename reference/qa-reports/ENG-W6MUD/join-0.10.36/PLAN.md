@@ -2,7 +2,7 @@
 
 The hash: **7cd17cae3d8024d696c7bad5fb748be1275e3d59**. The go: 6:17 PM ET, 1-1, on the lead's word.
 
-**THE ONE THAT SHIPS, on Matt's word: 23a436a817718f0117bd6b6860258fa432db2855** (the lead, 1-1, 8:03 PM). It is 7cd17cae3d, then the 13 mended story pages and the cure of one test (6733617fef), then seven close-up pages. REL-52 lays the version commit on it.
+**THE ONE THAT SHIPS: 4ae70c199a46591d01007be8c43b8ddea24e2b64**, once Matt says "push". It is 23a436a817 (the lead's choice of 8:03 PM) + FRONT's three pictures of Meeca's neck (7cfb0a638d) + REL-52's cure of the level walkers (38c5b2b6e5) + the picture lists. REL-52 lays the version commit on it. What was asked of it: WALK.md, last part.
 
 `bash walk/run-share.sh prepare <hash> <n>` makes the tree ready (minutes, about 6 GB); `bash walk/run-share.sh <hash> <n>` runs a share, each file on its own, the longest first: 20 to 35 minutes with nothing beside it. First the share, then the gate: together they crowd each other out (a clip check broke off so on 1-1).
 

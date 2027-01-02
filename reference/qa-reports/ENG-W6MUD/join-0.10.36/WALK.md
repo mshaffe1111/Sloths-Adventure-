@@ -44,3 +44,26 @@ Walked by ENG-W6BASKET, the stories in the built game, 46 scenes, 262 pictures u
 ## The offer on top: 23a436a817718f0117bd6b6860258fa432db2855 = 6733617fef + seven close-up pages (ART-W6, 8e68817aca)
 
 Page against page: 7 of 7 the same size in px, 0.1 % of a page changed at the most, outlines 0.01 % at the most: no new clip check, by the lead's rule. Types, build, all quick gates, frontcheck PASS; the 45 test files 45 of 45. Walked by ENG-W6BASKET, 82 pictures upright and 81 sideways, all 21 sad pages among them: GOOD, and the one they would ship. So it is all green; the lead chooses.
+
+## The final tree: 4ae70c199a46591d01007be8c43b8ddea24e2b64 = 23a436a817 + FRONT's three pictures + the walkers' cure + the lists
+
+By exit code, all by ENG-W6MUD, home Fri 1-1, 10:15 PM ET.
+
+| What | Exit |
+|---|---|
+| types, build, filelist, filelist --walk, chunks, art, known lists, green list, generality, joinlists, frontcheck (33 walks), buildcheck | 0 |
+| 55 test files, all that read the lists among them; drawcheck, filelist, knowncheck .test.mjs | 0 |
+| recordfiles --check, all 103 levels | **1**: 102 hold, 1-1 see below |
+
+Not run again on it: the seven shares, draw, paint, clip (they stand on 7cd17cae3d and 6733617fef; since then pictures, lists and tools only).
+
+**Lists: nothing left one.** New: flora/leaves-atlas in all 103; ui/token (the X on a guardian's card) in 1-10, 2-10, 3-10, 4-10, 5-10, 6-10, 8-10, 10-10; story/plates/w3-night in 3-10, w7-day in S-1. The old title had fetched the leaves and the X before any level; the new home page does not.
+
+**The one red, 1-1, is the map's.** It "misses" backdrops/w2-far, -mid, -near and flora/butterflies-atlas, alone as well, three times of three.
+- The tool enters 1-1 over the map. The map readies the next world's strips after 0.6 s (WorldMap.tsx:210); the butterflies are asked for 0.37 s after the tap by the moving forest behind the map (TitleScene; walk/whoasks.mjs prints the call stack).
+- No level can draw them: renderLifeBack runs only where the forest is not painted (scenery.ts:3247), and all ten worlds are, while loading too. 45 s in 1-2, 3-5, 5-2, 8-3: not asked once.
+- A new player's way (page, Start, tips, 1-1; walk/newplayer.mjs), twice: neither asked for.
+So they are not in the list. Told to the lead and REL-52 by name; no tool and no test was touched for it.
+
+**Slow line, Play to standing, lists before / after:** 3-5 27.8, 26.6 / 26.8, 26.8 s; 9-5 29.5, 30.6 / 29.6, 29.5 s: no later. 1-10 NOT measured: nextcheck stops at the snake's talk, whose Next it does not tap.
+Checked by nobody: a real phone, iPhone's Safari, sound by ear.
