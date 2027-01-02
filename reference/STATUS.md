@@ -46,6 +46,8 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 - Next release, first: the grave talk and grave run (code ENG-W6BASKET; drawings pokey-grave, meeca-grave lie in 8e68817aca), meeca-standard's green shorts, meeca-carve.
 - 7:30 PM: EVERY MACHINE CHECK GREEN on 6733617fef (clip both letterings, 1,586 files, draw 80/80, paint, lock, store). THE OFFER 23a436a817718f0117bd6b6860258fa432db2855 (+ round 5, seven pages) green too, no new clip needed. Out for both: ENG-W6BASKET's eyes. Then Matt: home page yes, then "push". What's New ("Say cheese!", 8 lines, REL-52) read and accepted, line 2 changed.
 - Next release, pictures, first: HOLES in Meeca's stripes (bands, trim, laces) in the close-ups, cels and meeca-grave; the hugs' bands are light blue instead of gray green. ART-W6 808611c515: carving and level sheet done.
+- 7:45 PM: ENG-W6BASKET's walk on 6733617fef: GOOD (46 scenes, both ways up; sheets 425d3bf5d2, faces sheet and light pages looked at by the lead). The release hangs only on Matt now: home page yes, then "push". The sad page on 23a436a817 is being looked at. REL-52's papers ready: release-0.10.20 aa99c9b7da (PR text, What's New, tools/release/lay36.sh <hash> <day>, hour list).
+- Next release, faces: Pokey's "scared" is too strong on about ten light pages (watered fern, Grandma's doorway): a milder worried for those.
 - Next release's list: t-eng-w6basket 76cf33794b3ce9dec212e6e8fb45cd317cfc708b, reference/qa-reports/6-10/edges/ (who is cut at a side edge, upright-rule.patch).
 - B = A + FRONT, kept apart until Matt's yes to the home page.
 - Asked of the joiner: the 18 kept lists may differ from the old ones in the stamp only (4-4's words move it); storyCast.test.ts must not get weaker.
