@@ -1,4 +1,10 @@
-# ENG-W5H: turnover (Thu 12-31, 7:55 PM ET)
+# ENG-W5H: turnover (Fri 1-1, 7:15 PM ET)
+
+**0.10.36 (a trial; no release before Matt's word), for ENG-W6MUD's join, on 7cd17cae3d:** share 1: 224 of 225 files green. The one red, `src/game/dotAway.test.ts`, was the test's own: FindReader now opens in MenuPage, which hangs on document.body. Cured on the lead's yes in **bf4ef873a089b9d2d252ca9cd679b2a2f90b8064** (straight on 7cd17cae3d; the load hook only, no assertion): 6 of 6, tsc clean, and red again when Dot's words, or Dot, are put back on the card. Not run on bf4ef873a0: the other 224 files. Paint check, whole, on 7cd17cae3d: PASS, 6546 builds of 103 stages.
+**0.10.35 (72eb865c0e):** paint check, three parts PASS.
+**Next step:** nothing open of mine; the joiner's or the lead's word.
+
+# Before it (Thu 12-31, 7:55 PM ET)
 
 **THE GUARDIANS' HEAD for the release after 0.10.32 (5:40 PM ET): bf5f992778e3cf62528a883a7c604af9fd89b919** on ENG-W6MUD's 89d4e7a246: the jump test, all cures of the jumps, 9-10's newer end, his head that turns in a blink, one draw check red cured (9-10's edge strips). Told to the lead and ENG-W6MUD. TAKEN for 0.10.34. With 6-10 (0e95b1d999) on top, to which Matt said yes (the lead, 6:27 PM): f4e23c18a05d1de95dd8056f7c6b3743014ce49e; its jump test, fair, stubborn, draw check and film are clean; not run on it: clip check, suite.
 **0.10.34 is frozen on 45b8da6b8c (ENG-W6MUD, 7:55 PM ET), all of the above in it.** Paint check on it: three parts PASS. Suite without gen2 on 01ffd9d622: 10,903 of 10,903.
