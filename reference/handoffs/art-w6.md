@@ -247,3 +247,5 @@ To make the pages again: maker/r4.py, copy its hdnew/ to hd0136/, then r5.py and
 - Then: thumb claws of the level sheet and the blanket, Pell's film, mailman's hand on the card, the plates and live pictures, Pokey's play sheets (look only: never touch the sheet he is played with).
 - Waiting: Matt's word on the front page's four pictures; ENG-W6BASKET's walk of the built game.
 - The working folder is the container's scratchpad (cels/); all makers are copied to story-paws/maker/, their inputs are main's files and pages-hd/.
+- 8:02 PM: ENG-W6BASKET walked both rounds in the built game, both good: 6733617fef (the 13 files) and 23a436a817 (the seven story/hd pages of pages-next/, round 5). Sheets: t-eng-w6basket f30eac0499, reference/qa-reports/story-faces/0.10.36/. Not on a real phone.
+- NEW for the next release: a GRAVE RUN for Pokey (run_0 to run_7 smile while running after the soldiers, The Chase), beside the grave talk. And the lead's idea: a machine check that lays every cut-out on red and sand and counts holes inside the outline (start from maker/holes.py).
