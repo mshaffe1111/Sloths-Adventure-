@@ -15,7 +15,7 @@
 | share 3 | ENG-W6HERD | 227 of 227 |
 | draw check 2/3 | ENG-W6HERD | PASS, 28 of 28 |
 | lock against 0.10.35, 3,296 builds | ENG-W6MUD | 102 of 103 unchanged; 4-4 in its hint lines alone (the new rope line) |
-| picture lists walked | ENG-W6MUD | PASS |
+| picture lists walked | ENG-W6MUD | **WRONGLY WRITTEN HERE AS PASS; it was NOT CHECKED** (put right 1-1, 8:45 PM). No level was recorded: recordfiles.mjs looks for the game on the page's first canvas, and the new front page has 16 before it. The tool said NOT RECORDED and ended red; I had printed only its last three lines ("the lists of 11 levels hold all they ask for", said though nothing had been recorded) and not its exit code. GitHub's run 53226836526 found it, REL-52 the cause. |
 | share 2 | ENG-W5T | 227 of 227 (two old to-dos inside green files, both on main: chaseBots, w1Arc19 R-165.312) |
 | share 4 | ENG-W5G | 227 of 227 |
 | share 5 | ENG-STEPFOOT | 225 of 225 |

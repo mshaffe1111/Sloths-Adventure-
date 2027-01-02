@@ -17,3 +17,5 @@ What was checked, by whom, on which hash: join-0.10.36/WALK.md. Who did what: PL
 - The stamp carries Dot's words: a changed line in dotLinesData.ts writes the 18 kept lists of Worlds 1 to 3 anew (about 10 minutes, letter for letter the same but for the stamp).
 - To-dos inside green tests, both on main: chaseBots.test.ts (passes now), w1Arc19.test.ts (R-165.312).
 - Checked by nobody: a real phone, iPhone's Safari, sound by ear.
+
+**My miss of the evening, and what follows from it:** "picture lists walked: PASS" on 7cd17cae3d was no pass (WALK.md). A gate's result is its exit code; piped into `tail` the code is lost, so: `set -o pipefail`, or the code printed beside it. And recordfiles.mjs --check must not say "hold all they ask for" when a level was not recorded.
