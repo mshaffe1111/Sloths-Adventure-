@@ -174,10 +174,17 @@ Made by `maker/r5.py` and `maker/lv.py` on top of the closed pages of 0.10.36 (`
 - Level sheet `meeca-standard.webp`: green shorts in scared, shiver, look_l, sad, dwalk_a, dwalk_b; three white rests of paper cleared (between the legs, hand and shorts).
 - meeca.knock_b's far eye, dwalk_b's pupil.
 
+## Meeca carving, all 12 (`18-carving-before-after.jpg`, on sand)
+The black scribble was her hairpin, smeared when the trunk was cut away: nose back (from carve_14), a clean pin, three claws, the far hand whole inside the old box. Names, boxes, anchors the same. Frames 18 to 23 keep a dark shadow between chin and arm.
+
+## HOLES: the background shows through Meeca's stripes (found 7:25 PM)
+An old cut-out took the gray-green stripe of her bands, shirt trim and laces for paper. On a light blue backdrop it looked like a blue stripe, so nobody saw it, I neither. Filled (`maker/fillholes.py`): meeca-standard (19 spots) and meeca-carve (35). Left on the level sheet: a small spot at jump_up's raised wrist.
+NOT YET FILLED, the same fault, live today: the large close-ups `story/hd/meeca-0, -1, -2` (on most of her drawings: bands, trim, laces, in `scared` a little in the eyes), meeca-grave, and some Meeca cels (`maker/holes.py` lists candidates; it also counts real air between arm and body, so look before filling). `python3 holes.py`.
+My own bands in the eight hugs (round 1) have light blue edges, copied from that false blue: the true stripe is gray green (.45,.50,.45).
+
 ## Looked at, not mended
-- `meeca-carve.webp` (all 12): black scribble round the carving claw (rests of the cut-out tool), the far hand cut off at the edge with white crumbs.
 - `meeca-blanket.webp`: clean; each hand has three claws and a thumb claw.
-- `meeca-standard.webp`, the other frames: the same thumb claws, very small; light blue patches on some bands.
+- `meeca-standard.webp`, the other frames: the same thumb claws, very small.
 - Smiling or glad, never shown (ENG-W6BASKET's count): meeca.hurt_a, knock_a, knock_b.
 
 ## Not looked at

@@ -239,3 +239,11 @@ NEVER `git fetch origin` without a branch here: the clone is shallow, it pulls g
 LESSON: a repainted face must be read against its LINE in the story, not only for broken parts: I had looked at all faces and let happy ones pass where he should be afraid.
 7:18 PM: 0.10.36's pages are CLOSED (c0d12a3def, accepted by the lead). For the release after it: story-paws/pages-next/ (ten files), sheets 16 and 17; needs code for the two grave pages (ENG-W6BASKET). Left: meeca-carve's scribble and cut hand, the level sheet's and blanket's thumb claws, Pell's film, the plates and live pictures.
 To make the pages again: maker/r4.py, copy its hdnew/ to hd0136/, then r5.py and lv.py.
+
+## TURNOVER, 7:26 PM, Fri 1-1: stopped for tonight on the lead's word
+- In 0.10.36: story-paws/pages-hd/ (six) and pages/ (seven), c0d12a3def. CLOSED. The seven story/hd pages of pages-next/ (pokey-0 to -3, meeca-0 to -2) may still go on top; the lead and ENG-W6MUD decide.
+- For the next release, in story-paws/pages-next/: the two grave pages (code: ENG-W6BASKET, pages of their own), meeca-standard (326 KB), meeca-carve (82 KB). Sheets 16, 17, 18.
+- FIRST next time: fill the see-through stripes in story/hd/meeca-0 to -2, meeca-grave and the cels (LIST.md "HOLES"; fillholes.py does the work, look at each on red), and the blue edges of my bands in the hugs.
+- Then: thumb claws of the level sheet and the blanket, Pell's film, mailman's hand on the card, the plates and live pictures, Pokey's play sheets (look only: never touch the sheet he is played with).
+- Waiting: Matt's word on the front page's four pictures; ENG-W6BASKET's walk of the built game.
+- The working folder is the container's scratchpad (cels/); all makers are copied to story-paws/maker/, their inputs are main's files and pages-hd/.
