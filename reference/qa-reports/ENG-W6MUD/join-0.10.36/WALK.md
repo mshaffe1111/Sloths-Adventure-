@@ -16,5 +16,23 @@
 | draw check 2/3 | ENG-W6HERD | PASS, 28 of 28 |
 | lock against 0.10.35, 3,296 builds | ENG-W6MUD | 102 of 103 unchanged; 4-4 in its hint lines alone (the new rope line) |
 | picture lists walked | ENG-W6MUD | PASS |
+| share 2 | ENG-W5T | 227 of 227 (two old to-dos inside green files, both on main: chaseBots, w1Arc19 R-165.312) |
+| share 4 | ENG-W5G | 227 of 227 |
+| share 5 | ENG-STEPFOOT | 225 of 225 |
+| share 6 | ENG-W6LEAF | 227 of 227 |
+| draw check 1/3, 3/3 | ENG-W5T, ENG-W5G | PASS, 22 of 22 and 30 of 30: with HERD's 28, all 80 |
+| clip check, our letters, and GitHub's | ENG-W6LEAF, ENG-STEPFOOT | PASS, PASS |
+| keyboard check, the five .test.mjs | ENG-STEPFOOT | PASS |
 
-Still out: shares 2, 4, 5, 6, paint, draw 1/3 and 3/3, clip in both letterings, keyboard. Then ART-W6's five story pages and the cure above, on a new hash, and only what can see them.
+All seven shares: 1,586 test files, 1,585 green, the one red cured.
+
+## On 6733617fef9bde3b1f40a4d77c24d8b872b1a198 = the above + 13 mended story pages (ART-W6, c0d12a3def) + the cure (bf4ef873a0)
+
+Page against page: 13 of 13 the same size in px, outlines moved by 0.3 % at the most. Who can see them was measured, 168 candidates under a watch on the two folders: one test reads the picture, one its size on the disk, 18 its name.
+
+| What | Who | Result |
+|---|---|---|
+| types, build, all quick gates, frontcheck | ENG-W6MUD | PASS |
+| the 45 test files that can see it | ENG-W6MUD | 45 of 45 |
+
+Still out: paint (ENG-W5H, on 7cd17cae3d), the whole clip check in both letterings, ENG-W6BASKET's walk through the scenes, a real phone.
