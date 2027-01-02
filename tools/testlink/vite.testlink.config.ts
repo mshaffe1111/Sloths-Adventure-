@@ -10,6 +10,7 @@ import type { Plugin } from 'vite';
 // @ts-ignore (a plain .mjs tool, the live build's own plan: vite.config.ts)
 import { chunkOf, LAYERS } from '../perf/chunkplan.mjs';
 import { stageFiles } from '../perf/stagefilesplugin.ts';
+import { frontPage } from '../perf/frontplugin.ts';
 
 // The test-link build: the same game as the GitHub Pages deploy, but with relative paths and no service worker, so it runs as
 // Matt's private Claude artifact (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb). Run it from the repo root with
@@ -140,9 +141,9 @@ const toyApp: Plugin = {
     const gone = [...toyAsks(TOY_APP[TOY])].filter(([pic]) => swapped.has(pic)).map(([pic, by]) => `${path.basename(pic)} (${by})`);
     console.log(gone.length ? `toy ${TOY}: NOT ON THIS PAGE, a clear pixel in its place, though the toy's own files ask for it: ${gone.join(', ')}. Meant to be seen? TOY_PAINTED in vite.testlink.config.ts` : `toy ${TOY}: every picture its own files ask for is on the page`);
   },
-  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '')
-    // (and it is nobody's game yet: no game's name in its tab, its shared card or its splash)
-    .replace(/<title>[^<]*<\/title>/, `<title>${TOY_TITLE[TOY] ?? 'Pokey'}</title>`).replace(/\s*<meta (?:name|property)="(?:description|apple-mobile-web-app-title|og:[a-z]+|twitter:[a-z]+)"[^>]*>/g, '').replace(/<svg class="boot-slab"[\s\S]*?<\/svg>/, '') : html) },
+  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html
+    // (it is nobody's game yet: no game's name in its tab or its shared card; the front page, and its name, is not there: frontPage off)
+    .replace(/<title>[^<]*<\/title>/, `<title>${TOY_TITLE[TOY] ?? 'Pokey'}</title>`).replace(/\s*<meta (?:name|property)="(?:description|apple-mobile-web-app-title|og:[a-z]+|twitter:[a-z]+)"[^>]*>/g, '') : html) },
 };
 
 export default defineConfig({
@@ -150,7 +151,7 @@ export default defineConfig({
   // the new HUD and Dot (beta) is on by default here, off on the real game (src/game/newLook.ts)
   // (a QA build: the control test, #ctest, opens here and not in the shipped game: src/game/playRecorder.ts qaBuild, UI-15)
   define: { __GEN_STAMP__: JSON.stringify(genStamp()), __TOY_FIRST__: JSON.stringify(TOY_FIRST), __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
-  plugins: [...(TOY ? [toyApp] : [stageFiles()]), artImports, react(), tailwindcss()],
+  plugins: [...(TOY ? [toyApp] : [stageFiles()]), artImports, react(), tailwindcss(), frontPage({ version: JSON.parse(readFileSync('package.json', 'utf8')).version, buildTime: t, off: !!TOY, packs: true })],
   // (small pictures, under 96 KB since 11-20 LINK-ROOM (R-165.252: 479 files at 64 KB, one under build.py's 480 cap, with index.js at
   // 14.6 MB of the artifact's 16 MB a file), are inlined as data: urls, and every picture module goes in the art packs (artpack-*.js,
   // each at most ART_PACK bytes) instead of the script that imports it: 408 files, index.js 4.6 MB, the largest pack about 10 MB.

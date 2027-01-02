@@ -1,0 +1,7 @@
+// shots.mjs <out> [WxH,...] [who,...] [extra query]: the mock as stills
+import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';import http from 'http';import fs from 'fs';import path from 'path';
+const [,,O,sz='412x785,844x390',who='new,mid,done',x='']=process.argv,R='/home/user/Sloths-Adventure-',M='/reference/qa-reports/FRONT/mock/';fs.mkdirSync(O,{recursive:true});
+const T={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.json':'application/json','.woff2':'font/woff2'};
+const s=http.createServer((q,r)=>{const f=path.join(R,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(f)){console.log('404',q.url);r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(+(process.env.PORT||8897));
+const b=await chromium.launch();for(const z of sz.split(',')){const [w,h]=z.split('x').map(Number),c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));for(const k of who.split(',')){await p.goto(`http://127.0.0.1:${process.env.PORT||8897}${M}mock.html?who=${k}${x}`);await p.waitForFunction(()=>document.title==='ok',null,{timeout:15000});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(150);await p.screenshot({path:`${O}/${k}-${z}${x.replace(/\W/g,'')}.png`});}await c.close();}
+await b.close();s.close();

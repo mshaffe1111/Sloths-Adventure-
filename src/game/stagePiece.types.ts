@@ -418,6 +418,8 @@ export interface StagePiece {
   windows?(): PageCount | null;
   /** the card over the last picture (PieceCard), or null. Asked every step (DIRECT-64) */
   endCard?(): PieceCard | null;
+  /** it is about to show him something at the level's start: the level's board waits till that is over (hud/GoalCard.tsx) */
+  showsFirst?(): boolean;
   /** nobody says a word now: every card goes, up or waiting (GuideView.hushAll; ENG-SWIM: 8-6, in the air) */
   hushes?(): boolean;
   soundsLike?(): { tune: number; air?: 'wind_only' };

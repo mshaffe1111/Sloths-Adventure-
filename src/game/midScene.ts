@@ -7,3 +7,7 @@ export function midSceneAfter(lvl: { id: string; worldIndex: number; miniIndex: 
   if (lvl.id === o.dotStageId) return true;
   return lvl.miniIndex === 5 && !(lvl.worldIndex === 4 && o.newStages);
 }
+/** the first level: Dot comes with Meeca's first note (WORLD_STORIES[1]) */
+export const noteAfter = (lvl: { worldIndex: number; miniIndex: number }): boolean => lvl.worldIndex === 1 && lvl.miniIndex === 1;
+/** the ninth of a world that has a scene at its guardian's gate (WORLD_GATE) */
+export const gateAfter = (lvl: { worldIndex: number; miniIndex: number }): boolean => lvl.miniIndex === 9;

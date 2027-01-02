@@ -27,7 +27,7 @@ for (const save of (process.env.SAVES || 'old,fresh').split(',')) for (const [ta
     localStorage.setItem('sloth_badges', JSON.stringify({ v: 1, earned: {}, kills: { snake: 14, boa: 3, turtle: 6 }, seen: ['snake', 'boa', 'eagle', 'turtle', 'ocelot', 'jaguar'], counters: {}, quiet: [] }));
   }, save);
   await p.goto('http://127.0.0.1:8816/?lessons=off'); await p.waitForTimeout(6000);
-  await p.click('.ttl-leaf-satchel'); await p.waitForTimeout(1200);
+  await p.click('[data-do=satchel]'); await p.waitForTimeout(1200);
   for (const t of tabs) {
     await p.click(`.sh-tab:has-text("${t}")`); await p.waitForTimeout(500);
     await p.screenshot({ path: `${out}/${t.toLowerCase()}-${save}-${tag}.png` });

@@ -92,6 +92,9 @@ jobs:
       # a toy's page that lacks a picture ends red (tools/testlink/toyblank.mjs), on a page of its own; it needs the browser, so it runs here and not with the rolled job's tests
       - run: npx tsx --test tools/testlink/toyblank.test.ts
         if: ${{ !cancelled() }}
+      # every line of How to Play's pages for Worlds 4 to 9, done by a thumb, the pad and the keys on the running stage (MENUS, 1-1)
+      - run: npx tsx --test tools/menus/*.test.ts
+        if: ${{ !cancelled() }}
       # no painted picture ships with green screen left in it (greencheck.mjs; real green paint is named in greenknown.json)
       - run: node tools/perf/greencheck.mjs
         if: ${{ !cancelled() }}
@@ -101,6 +104,9 @@ jobs:
         shell: bash
         env:
           CLIPCHECK_OUT: clipcheck-out
+        if: ${{ !cancelled() }}
+      # the front page, which is also the loading picture, stands still while it fills, is whole for who comes back, fits every width and lost no button (about a minute, its faults planted)
+      - run: node tools/perf/frontcheck.mjs
         if: ${{ !cancelled() }}
       # the testers' text boxes stay above a phone keyboard (30-60% of the screen), with a planted failure (kbdcheck.mjs)
       - run: node tools/perf/kbdcheck.mjs | tee kbdcheck.log

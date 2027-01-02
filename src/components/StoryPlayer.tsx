@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { StoryPanel } from '../game/story.ts';
+import { useMenuTaps } from './nav/menuTaps.ts';
 import { isEasy } from '../game/difficulty.ts';
 import { holdStep, LETGO, thunderShake, type HoldPhase, keepTouchFromPage } from './storyHold.ts';
 import { noticed } from '../game/storyNotice.ts';
@@ -8,6 +9,7 @@ import { loadBadgeStore } from '../game/badgeStore.ts';
 import { withWorldPlate } from '../game/plateData.ts';
 import { drawStoryScene, releaseStoryArt, SCENE_H, warmStoryCast } from '../game/storyArt.ts';
 import { askPictures } from '../game/storyAsk.ts';
+import { openStory, sameStory } from '../game/storyOpening.ts';
 import { sound } from '../game/audio.ts';
 import { buzz } from '../game/haptics.ts';
 import { stingDue } from '../audio/scenes.ts';
@@ -60,6 +62,9 @@ function lyrics(text: string): React.ReactNode {
   return text.split('♪').flatMap((part, i, all) => (i < all.length - 1 ? [part, <TextGlyph key={i} name="note" size="0.95em" className="sp-note" />] : [part]));
 }
 
+/** the phone lies on its side (the plates are chosen by it: plateData.ts) */
+const onItsSide = (): boolean => typeof window !== 'undefined' && window.innerWidth / Math.max(1, window.innerHeight) >= 1.3;
+
 /** "WORLD 3 · MOSSY GROTTO" -> the small line and the big line of the title card */
 function splitChapter(chapter: string): { kicker: string; title: string } {
   const i = chapter.indexOf(' · ');
@@ -86,10 +91,14 @@ const UPRIGHT_WORDS = 250;
 /** (how much closer the camera comes upright than sideways: storyDirect.ts UPRIGHT_ZOOM) */
 const uprightFeet = (v: { w: number; h: number }) => Math.max(0.5, Math.min(0.95, (v.h - UPRIGHT_WORDS) / v.h - 0.02));
 
-export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFinish, finishLabel = 'Continue', finishIcon = 'arrow', skipLabel = 'Skip' }) => {
+export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: given, onFinish, finishLabel = 'Continue', finishIcon = 'arrow', skipLabel = 'Skip' }) => {
   // a picture the player plays with their thumbs needs a touch screen; without one it reads as a picture, with the narration that says
   // what the thumbs would have done
   const touchy = useMemo(() => typeof window !== 'undefined' && ('ontouchstart' in window || (navigator.maxTouchPoints ?? 0) > 0), []);
+  // (the list this story began with, however often the page hands it in anew)
+  const kept = useRef(given);
+  if (!sameStory(kept.current, given)) kept.current = given;
+  const script = kept.current;
   const panels = useMemo(() => {
     // (and the world notices what this player did: the lines for what they found, the falls the General counted: storyNotice.ts)
     const heard = noticed(script, loadFinds(), loadBadgeStore().counters.falls);
@@ -103,18 +112,17 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
   });
   // the photographs and backdrops of the next panels: start loading them now (only a few ahead: holding every picture of a story at
   // once came to about 300 MB, memory audit 2026-10-25)
-  useEffect(() => {
-    askPictures(panels, idx, typeof window !== 'undefined' && window.innerWidth / Math.max(1, window.innerHeight) >= 1.3);
-  }, [panels, idx]);
+  // (at the opening the painting goes first, alone: storyOpening.ts)
+  const opened = useRef(false), onIdx = useRef(idx);
+  onIdx.current = idx;
+  // (a page is turned: whoever is on it comes next)
+  useEffect(() => { if (opened.current) { askPictures(panels, idx, onItsSide()); warmStoryCast(panels.slice(idx)); } }, [panels, idx]);
   // the cast's paintings load as the story opens, and a closed story lets its pictures go
   useEffect(() => {
-    warmStoryCast();
-    return () => releaseStoryArt();
-  }, []);
-  // and the voices of everyone who speaks in it
-  useEffect(() => {
-    sound.warmVoices(new Set(panels.map((p) => p.speaker)));
+    opened.current = false;
+    return openStory(panels.slice(onIdx.current, onIdx.current + 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, onItsSide()) })), () => { opened.current = true; askPictures(panels, onIdx.current, onItsSide()); warmStoryCast(panels); sound.warmVoices(new Set(panels.map((p) => p.speaker))); });
   }, [panels]);
+  useEffect(() => () => releaseStoryArt(), []);
   const panel = panels[idx];
   // how each picture is delivered: its entrance, the beat before the words, the pace, pages, camera, voice and music (storyDirect.ts)
   const dirs = useMemo(() => directScene(panels), [panels]);
@@ -199,8 +207,11 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
 
   // ── the picture: full screen on landscape, a 16:9 window above the text on tall screens
   const rootRef = useRef<HTMLDivElement | null>(null);
+  // (Skip, Back and Next answer under a thumb that still lies on the glass: he walked into the exit with it down; nav/menuTaps.ts, MENUS 1-1)
+  const taps = useMenuTaps();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [view, setView] = useState({ w: 844, h: 390 });
+  // (as the phone is held from the first picture on: taken for lying on its side, an upright one drew the world's own forest for one picture, where its painting is for upright phones only, and that forest's four files shared the line with the painting: 2-10's came after 15 s, 1-1)
+  const [view, setView] = useState(() => (typeof window === 'undefined' ? { w: 844, h: 390 } : { w: window.innerWidth, h: Math.max(1, window.innerHeight) }));
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
@@ -473,7 +484,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
   );
 
   return (
-    <div ref={rootRef} className="fixed inset-0 z-50 bg-[#070d09] text-white select-none font-game overflow-hidden flex flex-col">
+    <div ref={rootRef} className="fixed inset-0 z-50 bg-[#070d09] text-white select-none font-game overflow-hidden flex flex-col" {...taps}>
       <canvas ref={canvasRef} onClick={next} className="absolute inset-0 w-full h-full cursor-pointer" />
       {/* (upright the fade is deeper and nearly solid behind the box: the painting's bottom edge, raised clear of the words, melts away) */}
       <div

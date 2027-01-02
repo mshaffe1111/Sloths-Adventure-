@@ -11,9 +11,9 @@ import { STD_FRAMES, STD_STAND_H } from './heroStandardData.ts';
 import { stdAlias } from './heroStandard.ts';
 import { heroCoatSheet, HERO_UNITS, HERO_SPRITE_SCALE } from './heroSprite.ts';
 import { STORY_FRAMES, STD_HEAD, STD_FOOT } from './heroStoryData.ts';
-import { hdPage, hdReady, warmHd, type HdSet } from './storyHd.ts';
-import { HD_POKEY, HD_POKEY_FRAMES, HD_POKEY_PAGES } from './storyHdData_pokey.ts';
-import { HD_POKEYFACE, HD_POKEYFACE_FRAMES, HD_POKEYFACE_PAGES } from './storyHdData_pokeyface.ts';
+import { hdKey, hdPage } from './storyHd.ts';
+import { HD_POKEY, HD_POKEY_FRAMES } from './storyHdData_pokey.ts';
+import { HD_POKEYFACE, HD_POKEYFACE_FRAMES } from './storyHdData_pokeyface.ts';
 import { gaitAt, gaitNaturalSpeed, moodAt, type GaitSpec, type MoodSpec, type StoryCharacter } from './storyActors.ts';
 
 export type PokeyMood =
@@ -75,19 +75,10 @@ export const POKEY_GAITS: Record<string, GaitSpec> = {
   walkaway: { frames: [{ name: 'away' }, { name: 'away_a' }, { name: 'away' }, { name: 'away_b' }, { name: 'away_c' }], stride: 130, minCadence: 0.4, maxCadence: 1.4, bob: 0.01 },
 };
 
-/** his story paintings (storyHd.ts): every frame below repainted at HD times its old size; until they have loaded he is not drawn */
-const HD_SET: HdSet = { hd: HD_POKEY, pages: HD_POKEY_PAGES, frames: HD_POKEY_FRAMES };
-/** his face close-ups again at 3x (2026-10-30 cutscene audit: at 2x a close-up was drawn at up to 2.1 screen px per painted px) */
-const FACE_SET: HdSet = { hd: HD_POKEYFACE, pages: HD_POKEYFACE_PAGES, frames: HD_POKEYFACE_FRAMES };
-/** start fetching his story paintings */
-export function warmStoryHero() {
-  warmHd('pokey', HD_SET);
-  warmHd('pokeyface', FACE_SET);
-}
-
-/** his story paintings have loaded: Pokey can be painted in a cutscene */
-export function storyHeroReady(): boolean {
-  return hdReady('pokey', HD_SET) && hdReady('pokeyface', FACE_SET);
+/** the page of his story paintings a frame is on (storyHd.ts): every frame below repainted at HD times its old size, his face close-ups at 3x (2026-10-30 cutscene audit: at 2x a close-up was drawn at up to 2.1 screen px per painted px). Until it has loaded he is not drawn */
+export function pokeyPage(name: string): string | undefined {
+  const real = pokeyResolve(name), face = real ? HD_POKEYFACE_FRAMES[real] : undefined, f = real ? HD_POKEY_FRAMES[real] : undefined;
+  return face ? hdKey('pokeyface', face) : f ? hdKey('pokey', f) : undefined;
 }
 
 /** the frame a name stands for in the story hero: one of the cutscene poses, a standard frame, or an old name that stands in for one; undefined when there is none */
@@ -148,7 +139,7 @@ export const VISEMES = ['face_neutral', 'face_oh', 'face_ah', 'face_oh'];
 
 /** Pokey as the story engine's character (storyActors.ts showActor) */
 export const POKEY: StoryCharacter = {
-  ready: () => storyHeroReady(),
+  page: pokeyPage,
   moods: POKEY_MOODS,
   gaits: POKEY_GAITS,
   resolve: pokeyResolve,

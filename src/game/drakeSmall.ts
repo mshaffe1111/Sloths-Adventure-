@@ -4,15 +4,18 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSheet } from './sheetBake.ts';
+import { cardHead, type Heads } from './cardHead.ts';
 
 export const DRAKE_SITS_URL = new URL('../assets/story/drake/drake-sit.webp', import.meta.url).href;
 export const DRAKE_CUP_URL = new URL('../assets/story/drake/drake-cup.webp', import.meta.url).href;
 /** each picture (px), and in it the middle of what he sits on; `face`: his head, for the round window beside his name */
 export const DRAKE_SMALL = {
-  sits: { w: 636, h: 626, footX: 370, footY: 566 }, cup: { w: 657, h: 572, footX: 400, footY: 526 }, face: { x: 400, y: 0, w: 236, h: 200 },
+  sits: { w: 636, h: 626, footX: 370, footY: 566, head: [430, 636, 0, 122] }, cup: { w: 657, h: 572, footX: 400, footY: 526, head: [470, 650, 0, 244] }, face: { x: 400, y: 0, w: 236, h: 200 },
 } as const;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 330 scene units high at scale 1, sitting, as the Golem */
 const K = 330 / 566 / (3 * 0.62 * 1.3);
+/** his head on his card: before, as he threatens, after (storyFaces.ts) */
+export const DRAKE_HEADS: Heads = [cardHead(DRAKE_SMALL.sits, K), cardHead(DRAKE_SMALL.sits, K), cardHead(DRAKE_SMALL.cup, K)];
 
 const PIC: Record<'sits' | 'cup', { url: string; im: HTMLImageElement | null; ready: boolean }> = { sits: { url: DRAKE_SITS_URL, im: null, ready: false }, cup: { url: DRAKE_CUP_URL, im: null, ready: false } };
 /** asked for, and there */

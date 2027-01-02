@@ -1,6 +1,6 @@
 import React from 'react';
 import { PaintedIcon, paint, type AnyIcon } from '../icons/PaintedIcon.tsx';
-import { Plaque } from '../KitParts.tsx';
+import { MenuPage } from './MenuPage.tsx';
 import { useBack } from './useBack.ts';
 import './nav.css';
 
@@ -31,16 +31,10 @@ export const BackButton: React.FC<{ to: string; onBack: () => void; className?: 
   );
 };
 
-/** the round painted X at a pop-up's top-right corner (also usable alone, e.g. on a full-screen card) */
-export const CloseX: React.FC<{ onClose: () => void; className?: string; label?: string }> = ({ onClose, className, label = 'Close' }) => (
-  <button type="button" className={`nv-x${className ? ` ${className}` : ''}`} onClick={onClose} aria-label={label}>
-    <PaintedIcon name="close" size={24} />
-  </button>
-);
-
 /**
- * A pop-up: the dimmed screen, the painted card with its plaque, and the X. It closes the three same ways: the X, a tap outside the
- * card, and Android's Back. `wide` lets the card take more of a sideways phone (a list, a grid).
+ * A pop-up: the same frame as every menu (MenuPage.tsx), only as high as what is in it, or the whole height for a list (`wide`). It closes the three same ways: the X, a tap beside
+ * the card, and Android's Back. It always hangs on <body>: inside another card (Settings) that card's filter made itself the screen for it, so "Start a new game?" was squeezed into
+ * the Settings card, its title cut and its second answer hidden (1-1-2027).
  */
 export const Popup: React.FC<{
   title: React.ReactNode;
@@ -48,28 +42,20 @@ export const Popup: React.FC<{
   label: string;
   onClose: () => void;
   children: React.ReactNode;
-  /** a small line over the card's content (above the body, under the plaque) */
+  /** a small line over the card's content */
   kicker?: React.ReactNode;
   /** buttons at the foot of the card */
   footer?: React.ReactNode;
+  /** a list or a grid: the whole height */
   wide?: boolean;
   className?: string;
   /** above another pop-up (a confirm over Settings) */
   top?: boolean;
-}> = ({ title, label, onClose, children, kicker, footer, wide, className, top }) => {
-  useBack(onClose);
-  return (
-    <div className={`nv-scrim select-none${top ? ' nv-top' : ''}`} role="dialog" aria-modal="true" aria-label={label} onClick={onClose}>
-      <div className={`nv-card${wide ? ' nv-wide' : ''}${className ? ` ${className}` : ''}`} onClick={(e) => e.stopPropagation()}>
-        <Plaque className="nv-plaque">{title}</Plaque>
-        <CloseX onClose={onClose} />
-        {kicker && <div className="nv-kicker">{kicker}</div>}
-        <div className="nv-body">{children}</div>
-        {footer && <div className="nv-foot">{footer}</div>}
-      </div>
-    </div>
-  );
-};
+}> = ({ title, label, onClose, children, kicker, footer, wide, className, top }) => (
+  <MenuPage title={title} label={label} onClose={onClose} top={kicker && <div className="mf-kicker">{kicker}</div>} foot={footer} small={!wide} className={className} over={top}>
+    {children}
+  </MenuPage>
+);
 
 /**
  * "Are you sure?" The safe answer (stay) is the big green board and has the focus; the answer that loses something is the smaller

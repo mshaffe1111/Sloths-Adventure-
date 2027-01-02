@@ -18,10 +18,11 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { CLAW_CLIMB_TOY, clawClimbLayout } from './direct/clawRootHarness.ts';
 import { setDifficulty } from './difficulty.ts';
 
-// (the page's own files as the bundler gives them: a style sheet is nothing here, and no picture is found)
+// (the page's own files as the bundler gives them: a style sheet is nothing here, and no picture is found; the menus' page is laid where it stands, for a page drawn to words has no screen to hang it on)
 registerHooks({ load: (url, ctx, next) => {
   if (/\.css(\?|$)/.test(url)) return { format: 'module', source: '', shortCircuit: true };
   const r = next(url, ctx), code = typeof r.source === 'string' ? r.source : r.source ? Buffer.from(r.source as Uint8Array).toString() : '';
+  if (/components\/nav\/MenuPage\.tsx/.test(url)) return { ...r, source: code.replace(/import\s*\{\s*createPortal\s*\}\s*from\s*['"]react-dom['"]/, 'const createPortal = (page) => page') };
   return code.includes('import.meta.glob(') ? { ...r, source: code.replaceAll('import.meta.glob(', '(() => ({}))(') } : r;
 } });
 const { FindReader } = await import('../components/FindReader.tsx');

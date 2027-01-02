@@ -12,7 +12,7 @@ test('the road: plain over a half, from the half at or under it, the <img> itsel
   assert.equal(roadOf(3520, 1736, 1761, 868), 'whole');
   assert.equal(roadOf(3520, 1736, 1760, 868), 'half');
   assert.equal(roadOf(3520, 1736, 1654, 816), 'half');
-  assert.equal(roadOf(2113, 1302, 993, 612), 'img');
+  assert.equal(roadOf(2113, 1302, 993, 612), 'half', 'an odd side: its half rounds up');
   assert.equal(roadOf(3520, 1736, 880, 434), 'img');
   assert.equal(roadOf(2113, 1302, 2747, 1693), 'whole');
 });

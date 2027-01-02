@@ -54,6 +54,9 @@
   "src/assets/backdrops/w5twi2-near.webp": {"blocks": 0, "owed": "a dark green gap between a white flower and its stem (about 3419-3452, 1258-1306): tinted too dark for the count, it reads as a leaf; not cleared"},
   "src/assets/backdrops/w9noon-far.webp": {"blocks": 330, "paint": "grass and crowns at noon, 9-2 (ART-W6 2026-12-28)"},
   "src/assets/backdrops/w9noon-mid.webp": {"blocks": 200, "paint": "grass and crowns at noon, 9-2 (ART-W6 2026-12-28)"},
-  "src/assets/w3-310/cat-small.webp": {"blocks": 17, "paint": "the cat's green eyes, 3-10 (looked at by eye, REL-52 and ENG-W6MUD, 2026-12-31)"}
+  "src/assets/w3-310/cat-small.webp": {"blocks": 17, "paint": "the cat's green eyes, 3-10 (looked at by eye, REL-52 and ENG-W6MUD, 2026-12-31)"},
+  "src/assets/front/cat.webp": {"blocks": 12, "paint": "the cat's green eyes (FRONT, looked at by ENG-W6MUD and the lead, 2027-01-01)"},
+  "src/assets/front/m-dot.webp": {"blocks": 2, "paint": "Dot's green feathers (FRONT, looked at by ENG-W6MUD and the lead, 2027-01-01)"},
+  "src/assets/front/g-dot.webp": {"blocks": 1, "paint": "Dot's green feathers (FRONT, looked at by ENG-W6MUD and the lead, 2027-01-01)"}
  }
 }

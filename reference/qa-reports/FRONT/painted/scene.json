@@ -1,0 +1,111 @@
+{
+ "note": "What the front page shows, by who looks: 'new' (nothing played yet), 'played', 'done' (10-10 behind him). ground: 'world' = w<world>-<way>.webp, or the name of a picture <name>-<way>.webp. people: the group of places.json. pair: null = Pokey and Meeca out of their title clips, where places.json has them; false = nobody (the two are in the layers); or {still, x, y, h, over, loop}: one picture of the two, its middle, foot and height in the group's units, over the log's edge or behind it; loop = {pic, n, cols, w, h, fps}, frames that take over from the still, the first of them equal to it. layers: {pic, x, y, h, z, move, secs, by, o}: z back (behind everybody), mid (before the group, behind the log) or front (fastened to the name: front lies before the name itself, as claws over its edge, mid behind it and before everybody else); move drift (to and fro, by units), breath (by share of its height, its foot stays), sway (by degrees, about its foot), shaft (its light comes and goes), swing (by degrees about the point px, py; two with the same point, secs and at swing as one), fall (from its place down and to the left, by units). other: [stills of the same size and foot], every, hold: now and then one of them stands for a moment (eyes shut). to: 'board' (as everything) or 'name': fastened to the name log, x from its middle, y from its lower edge, a unit growing with the log; or 'screen': from its upper left corner in hundredths of its width, mid behind the log. flip: mirrored. sunk: its foot fades (it stands in water). lean: the angle it sways or swings about. hang: it hangs from the name, and gets smaller with the scene's fit where there is less room. ropes: false = the board stands by itself, its vines cut at its edge. log: the log they stand on. name: its bare log and its letters as pictures (1100 x 515, and 900 x 450 on nothing), tilt in degrees (or {up, side}), whether the page's own two vines hold it, and swing: {up, side}, each {by, secs, at, px, py} or null, if it gives with somebody who hangs from it. @mist and @shaft are drawn by the page in the world's own glow.",
+ "new": {"ground": "m", "fit": {"up": {"room": 435, "px": 64, "py": -97}, "side": {"room": 226, "px": -73, "py": -100}}, "free": {"side": {"x": 46, "to": -310, "room": 240}}, "people": false, "log": false, "ropes": false, "name": {"log": "m-namelog", "letters": "m-name", "tilt": {"up": 3, "side": -3}, "vines": false}, "pair": false, "row": false, "layers": "moment", "light": {"sky": [239, 190, 160], "shade": [20, 30, 22]}},
+ "played": {"ground": "g", "light": {"sky": [239, 190, 160], "shade": [20, 30, 22]}, "people": false, "log": false, "ropes": false, "name": {"log": "m-namelog", "letters": "m-name", "tilt": 0, "vines": false}, "pair": false, "row": true, "layers": "group"},
+ "done": {"ground": "g", "light": {"sky": [239, 190, 160], "shade": [20, 30, 22]}, "people": false, "log": false, "ropes": false, "name": {"log": "m-namelog", "letters": "m-name", "tilt": 0, "vines": false}, "pair": false, "row": true, "layers": "group"},
+ "sets": {
+  "air": {
+   "up": [
+    {"pic": "@shaft", "x": 96, "y": 470, "h": 470, "w": 120, "z": "back", "move": "shaft", "secs": 11, "o": 0.3},
+    {"pic": "@shaft", "x": 250, "y": 440, "h": 440, "w": 90, "z": "back", "move": "shaft", "secs": 14, "o": 0.24},
+    {"pic": "@mist", "x": 206, "y": 486, "h": 62, "w": 620, "z": "mid", "move": "drift", "secs": 26, "by": 46, "o": 0.34}
+   ],
+   "side": [
+    {"pic": "@shaft", "x": 120, "y": 300, "h": 330, "w": 110, "z": "back", "move": "shaft", "secs": 11, "o": 0.3},
+    {"pic": "@shaft", "x": 330, "y": 290, "h": 320, "w": 90, "z": "back", "move": "shaft", "secs": 14, "o": 0.24},
+    {"pic": "@mist", "x": 300, "y": 300, "h": 52, "w": 860, "z": "mid", "move": "drift", "secs": 26, "by": 46, "o": 0.34}
+   ]
+  },
+  "moment": {
+   "up": [
+    {"pic": "m-two-up", "x": 50.6, "y": 418.1, "h": 485.1, "w": 249.6, "z": "mid", "to": "name", "hang": true, "move": "swing", "by": 1.6, "secs": 3.4, "at": 0, "every": 7, "hold": 0.9, "px": 64, "py": -97, "other": ["m-two-up-peek", "m-two-up-blink"]},
+    {"pic": "m-king", "x": 133, "y": 516, "h": 153, "w": 125.0, "other": ["m-king-blink"], "z": "mid", "to": "name", "hang": true, "move": "breath", "by": 0.012, "secs": 2.6, "every": 6, "hold": 0.16},
+    {"pic": "m-fern", "x": 93, "y": 526, "h": 76, "w": 84.4, "z": "mid", "to": "name", "hang": true, "sunk": true, "move": "sway", "by": 0.8, "secs": 4.6, "flip": true},
+    {"pic": "m-fern", "x": 171, "y": 530, "h": 92, "w": 102.2, "z": "mid", "to": "name", "hang": true, "sunk": true, "move": "sway", "by": 0.8, "secs": 5.3},
+    {"pic": "m-claws-up", "x": 63.7, "y": -88.1, "h": 31.2, "w": 35.5, "z": "front", "to": "name", "hang": true},
+    {"pic": "m-squirrel", "x": -108.3, "y": -99.8, "z": "front", "to": "name", "move": "breath", "by": 0.02, "secs": 1.7, "h": 38.9, "w": 34.9},
+    {"pic": "m-dot", "x": 143.8, "y": 122.7, "z": "front", "to": "name", "move": "drift", "by": 3, "secs": 2.2, "h": 62.4, "w": 63.7},
+    {"pic": "m-leaves", "x": 50, "y": 29.4, "w": 100, "h": 29.4, "z": "mid", "to": "screen"},
+    {"pic": "m-petal", "x": 238.6, "y": 460.5, "z": "mid", "move": "drift", "secs": 9, "by": 5, "h": 9.7, "w": 13.7},
+    {"pic": "m-petal", "x": 214.1, "y": 395.4, "z": "mid", "move": "drift", "secs": 10, "by": 5, "h": 9.7, "w": 13.7},
+    {"pic": "m-petal", "x": 94.1, "y": 409.6, "z": "mid", "move": "drift", "secs": 11, "by": 5, "h": 9.7, "w": 13.7},
+    {"pic": "m-petal", "x": 77.8, "y": 389.3, "z": "mid", "move": "drift", "secs": 12, "by": 5, "h": 9.7, "w": 13.7},
+    {"pic": "m-petal", "x": 67.6, "y": 401.5, "z": "mid", "move": "drift", "secs": 13, "by": 5, "h": 9.7, "w": 13.7},
+    {"pic": "m-petal", "x": 114.4, "y": 383.2, "z": "mid", "move": "drift", "secs": 14, "by": 5, "h": 9.7, "w": 13.7},
+    {"pic": "m-fern", "x": -49, "y": 786, "h": 259, "z": "front", "move": "sway", "by": 1, "secs": 5, "w": 287.7},
+    {"pic": "m-fern", "x": 485, "y": 805, "h": 226, "z": "front", "move": "sway", "by": 1, "secs": 5.6, "flip": true, "w": 251}
+   ],
+   "side": [
+    {"pic": "m-two-side", "x": -187.0, "y": 179.2, "h": 225.2, "w": 193.0, "lean": 4, "z": "mid", "to": "name", "hang": true, "move": "swing", "by": 1.6, "secs": 3.4, "at": 0, "every": 7, "hold": 0.9, "px": -73, "py": -100, "other": ["m-two-side-peek", "m-two-side-blink"]},
+    {"pic": "m-king-side", "x": -207, "y": 274, "h": 100, "w": 95.2, "sunk": true, "other": ["m-king-side-blink"], "z": "mid", "to": "name", "hang": true, "move": "breath", "by": 0.012, "secs": 2.6, "every": 6, "hold": 0.16},
+    {"pic": "m-fern", "x": -240, "y": 288, "h": 60, "w": 66.6, "z": "mid", "to": "name", "hang": true, "sunk": true, "move": "sway", "by": 0.8, "secs": 4.6, "flip": true},
+    {"pic": "m-fern", "x": -184, "y": 292, "h": 70, "w": 77.8, "z": "mid", "to": "name", "hang": true, "sunk": true, "move": "sway", "by": 0.8, "secs": 5.3},
+    {"pic": "m-claws-side", "x": -73.0, "y": -90.9, "h": 27.7, "w": 27.4, "z": "front", "to": "name", "hang": true},
+    {"pic": "m-squirrel", "x": 29, "y": -101, "h": 34.5, "z": "front", "to": "name", "flip": true, "move": "breath", "by": 0.02, "secs": 1.7, "w": 31},
+    {"pic": "m-dot", "x": -425, "y": -5, "h": 72, "z": "front", "to": "name", "flip": true, "move": "drift", "by": 3, "secs": 2.2, "w": 73.5},
+    {"pic": "m-leaves-side", "x": 50, "y": 10.8, "w": 100, "h": 10.8, "z": "mid", "to": "screen"},
+    {"pic": "m-petal", "x": 295.6, "y": 170.3, "z": "mid", "move": "drift", "secs": 9, "by": 5, "h": 9.7, "w": 13.7},
+    {"pic": "m-petal", "x": 249.1, "y": 160.2, "z": "mid", "move": "drift", "secs": 10, "by": 5, "h": 9.7, "w": 13.7},
+    {"pic": "m-petal", "x": 216.7, "y": 172.3, "z": "mid", "move": "drift", "secs": 11, "by": 5, "h": 9.7, "w": 13.7},
+    {"pic": "m-fern", "x": 10.1, "y": 400.1, "h": 182.2, "z": "front", "move": "sway", "by": 1, "secs": 5, "w": 202.4},
+    {"pic": "m-fern", "x": 111.4, "y": 410.2, "h": 111.4, "z": "front", "move": "sway", "by": 1, "secs": 5, "w": 123.7},
+    {"pic": "m-fern", "x": 848.5, "y": 400.1, "h": 177.2, "z": "front", "move": "sway", "by": 1, "secs": 5, "flip": true, "w": 196.8},
+    {"pic": "m-fern", "x": 562.9, "y": 420.4, "h": 111.4, "z": "front", "move": "sway", "by": 1, "secs": 5, "w": 123.7}
+   ]
+  },
+  "group": {
+   "up": [
+    {"pic": "g-eagle", "x": 205.2, "y": 227.3, "h": 44.3, "w": 134.4, "z": "mid", "from": "4-10", "move": "drift", "by": 3, "secs": 6.5},
+    {"pic": "g-golem", "x": 188.5, "y": 417.0, "h": 212.3, "w": 303.1, "z": "mid", "from": "7-10", "before": "g-golem-far"},
+    {"pic": "g-drake", "x": -11.7, "y": 439.7, "h": 188.3, "w": 273.4, "z": "mid", "from": "9-10", "before": "g-drake-far"},
+    {"pic": "g-hill-up", "x": 69.5, "y": 504.7, "h": 106.0, "w": 286.7, "z": "mid", "to": "ground"},
+    {"pic": "g-general", "x": 46.8, "y": 411.7, "h": 43.0, "w": 37.7, "z": "mid", "to": "ground", "till": "10-10"},
+    {"pic": "g-chick", "x": 143.2, "y": 234.3, "h": 36.3, "w": 22.4, "z": "mid", "from": "4-10", "move": "drift", "by": 1.5, "secs": 3.3},
+    {"pic": "g-monarch", "x": 58.2, "y": 263.0, "h": 69.7, "w": 107.8, "z": "mid", "from": "8-10", "move": "drift", "by": 2.5, "secs": 4.2},
+    {"pic": "g-pell", "x": 24.2, "y": 437.0, "h": 93.7, "w": 61.1, "z": "mid", "from": "10-10"},
+    {"pic": "g-queen", "x": 395.2, "y": 346.7, "h": 546.7, "w": 129.5, "z": "mid", "from": "5-10", "step": {"room": 432, "by": 18}},
+    {"pic": "g-grandpa", "x": 300.2, "y": 432.3, "h": 163.3, "w": 116.9, "z": "mid", "from": "10-10", "move": "breath", "by": 0.006, "secs": 3.8, "step": {"room": 432, "by": 18}},
+    {"pic": "g-queen-arm", "x": 350.7, "y": 336.3, "h": 40.3, "w": 51.8, "z": "mid", "from": "10-10", "step": {"room": 432, "by": 18}},
+    {"pic": "g-otter", "x": 65.7, "y": 550.0, "h": 153.0, "w": 86.0, "z": "mid", "from": "6-10", "move": "breath", "by": 0.008, "secs": 3.4},
+    {"pic": "g-cat", "x": 418.3, "y": 550.7, "h": 144.7, "w": 162.7, "z": "mid", "from": "3-10", "move": "breath", "by": 0.012, "secs": 2.8},
+    {"pic": "g-log", "x": 206.5, "y": 666.3, "h": 195.7, "w": 397.3, "z": "mid"},
+    {"pic": "g-pair", "x": 199.0, "y": 596.3, "h": 281.7, "w": 299.8, "z": "mid", "move": "breath", "by": 0.006, "secs": 2.9, "other": ["g-pair-blink", "g-pair-blink2"], "every": 5, "hold": 0.16},
+    {"pic": "g-dot", "x": 334.3, "y": 252.0, "h": 49.3, "w": 56.2, "z": "mid", "move": "drift", "by": 2, "secs": 2.2, "step": {"room": 432, "by": 18}},
+    {"pic": "g-bloom", "x": 345.2, "y": 519.7, "h": 36.3, "w": 32.8, "z": "mid", "from": "10-10", "move": "sway", "by": 1.5, "secs": 4},
+    {"pic": "g-bud", "x": 345.2, "y": 519.7, "h": 36.3, "w": 29.3, "z": "mid", "till": "10-10", "move": "sway", "by": 1, "secs": 4.6},
+    {"pic": "g-sentry", "x": 43.2, "y": 515.0, "h": 45.7, "w": 29.6, "z": "mid", "from": "7-5"},
+    {"pic": "g-snake", "x": 383.5, "y": 618.0, "h": 86.7, "w": 77.7, "z": "mid", "from": "1-10", "move": "breath", "by": 0.015, "secs": 3},
+    {"pic": "g-croc", "x": 44.8, "y": 659.0, "h": 131.7, "w": 128.7, "z": "mid", "from": "2-10", "move": "breath", "by": 0.01, "secs": 2.7},
+    {"pic": "snail", "x": 0, "y": 0, "h": 12, "w": 22.5, "z": "mid", "steps": [[320.0, 573], [322.6, 573], [325.2, 573], [327.8, 573], [330.4, 573], [333.0, 573], [335.6, 573], [338.2, 573], [340.8, 573], [343.4, 573]]},
+    {"pic": "m-squirrel", "x": -108.3, "y": -99.8, "z": "front", "to": "name", "move": "breath", "by": 0.02, "secs": 1.7, "h": 38.9, "w": 34.9},
+    {"pic": "m-leaves", "x": 50, "y": 29.4, "w": 100, "h": 29.4, "z": "mid", "to": "screen"}
+   ],
+   "side": [
+    {"pic": "g-eagle", "x": 243.2, "y": 94.1, "h": 35.9, "w": 108.9, "z": "mid", "from": "4-10", "move": "drift", "by": 3, "secs": 6.5},
+    {"pic": "g-golem", "x": 232.4, "y": 238.4, "h": 161.3, "w": 230.3, "z": "mid", "from": "7-10", "before": "g-golem-far"},
+    {"pic": "g-drake-side", "x": 87.5, "y": 208.0, "h": 117.1, "w": 163.8, "z": "mid", "from": "9-10", "before": "g-drake-side-far"},
+    {"pic": "g-hill-side", "x": -50.3, "y": 272.7, "h": 105.3, "w": 529.2, "z": "mid", "to": "ground"},
+    {"pic": "g-general", "x": 62.9, "y": 186.4, "h": 40.9, "w": 35.8, "z": "mid", "to": "ground", "till": "10-10"},
+    {"pic": "g-chick", "x": 186.2, "y": 100.0, "h": 27.8, "w": 17.1, "z": "mid", "from": "4-10", "move": "drift", "by": 1.5, "secs": 3.3},
+    {"pic": "g-monarch", "x": 352.2, "y": 92.8, "h": 57.2, "w": 88.5, "z": "mid", "from": "8-10", "move": "drift", "by": 2.5, "secs": 4.2},
+    {"pic": "g-pell", "x": 24.2, "y": 300.8, "h": 77.4, "w": 50.5, "z": "mid", "from": "10-10"},
+    {"pic": "g-queen", "x": 470.2, "y": 189.0, "h": 506.2, "w": 120.0, "z": "mid", "from": "5-10"},
+    {"pic": "g-grandpa", "x": 382.2, "y": 268.3, "h": 151.2, "w": 108.2, "z": "mid", "from": "10-10", "move": "breath", "by": 0.006, "secs": 3.8},
+    {"pic": "g-queen-arm", "x": 428.9, "y": 179.4, "h": 37.3, "w": 48.0, "z": "mid", "from": "10-10"},
+    {"pic": "g-otter", "x": 69.2, "y": 354.6, "h": 131.4, "w": 73.9, "z": "mid", "from": "6-10", "move": "breath", "by": 0.008, "secs": 3.4},
+    {"pic": "g-cat", "x": 432.0, "y": 351.0, "h": 133.8, "w": 150.5, "z": "mid", "from": "3-10", "move": "breath", "by": 0.012, "secs": 2.8},
+    {"pic": "g-log", "x": 240.2, "y": 456.9, "h": 173.6, "w": 352.4, "z": "mid"},
+    {"pic": "g-pair", "x": 232.5, "y": 388.7, "h": 236.6, "w": 251.8, "z": "mid", "move": "breath", "by": 0.006, "secs": 2.9, "other": ["g-pair-blink", "g-pair-blink2"], "every": 5, "hold": 0.16},
+    {"pic": "g-dot", "x": 320.6, "y": 139.8, "h": 41.4, "w": 47.2, "z": "mid", "move": "drift", "by": 2, "secs": 2.2},
+    {"pic": "g-bloom", "x": 361.2, "y": 321.7, "h": 36.3, "w": 32.8, "z": "mid", "from": "10-10", "move": "sway", "by": 1.5, "secs": 4},
+    {"pic": "g-bud", "x": 361.2, "y": 321.7, "h": 36.3, "w": 29.3, "z": "mid", "till": "10-10", "move": "sway", "by": 1, "secs": 4.6},
+    {"pic": "g-sentry", "x": 122.8, "y": 315.1, "h": 39.7, "w": 25.7, "z": "mid", "from": "7-5"},
+    {"pic": "g-snake", "x": 431.0, "y": 390.8, "h": 73.3, "w": 65.7, "z": "mid", "from": "1-10", "move": "breath", "by": 0.015, "secs": 3},
+    {"pic": "g-croc-side", "x": 40.5, "y": 464.0, "h": 134.0, "w": 126.3, "z": "mid", "from": "2-10", "move": "breath", "by": 0.01, "secs": 2.7},
+    {"pic": "snail", "x": 0, "y": 0, "h": 11, "w": 20.6, "z": "mid", "steps": [[336, 377], [341, 377], [346, 377], [351, 377], [356, 377], [361, 377], [366, 377], [371, 377], [376, 377], [381, 377]]},
+    {"pic": "m-squirrel", "x": -24, "y": -98, "h": 34.5, "z": "front", "to": "name", "flip": true, "move": "breath", "by": 0.02, "secs": 1.7, "w": 31},
+    {"pic": "m-leaves-side", "x": 50, "y": 10.8, "w": 100, "h": 10.8, "z": "mid", "to": "screen"}
+   ]
+  }
+ }
+}

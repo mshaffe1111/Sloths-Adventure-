@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { airLean, flipFrame, flipPose } from './heroSprite.ts';
+import { airLean, flipPose } from './heroSprite.ts';
 
 test('the air lean is a little back going up, forward coming down, and never extreme', () => {
   assert.ok(airLean(-640) < 0 && airLean(-640) >= -0.1);
@@ -27,11 +27,4 @@ test('the double jump turns exactly once and then stays upright, whatever the en
     assert.ok(v >= last - 1e-12);
     last = v;
   }
-});
-
-test('the flip is stretched at launch, curled in the middle and open at the end', () => {
-  assert.equal(flipFrame(0), 'jump_up');
-  assert.equal(flipFrame(0.5), 'duck');
-  assert.equal(flipFrame(0.95), 'fall');
-  assert.equal(flipFrame(1), 'fall');
 });

@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cardTrail } from '../game/dotCardHit.ts';
 import { InputEngine } from '../game/inputEngine.ts';
+import { PadGlass, ownsGlass } from '../game/padGlass.ts';
 import { PAD, PadFingers, PadInput, clampKnob, pickButton, BUTTON_REACH, type PadButtonSpot } from '../game/padControl.ts';
 import type { PadSide } from '../game/controlPrefs.ts';
 import { TextGlyph } from './icons/TextGlyph.tsx';
@@ -17,7 +18,7 @@ import { TextGlyph } from './icons/TextGlyph.tsx';
  *
  * In a carved picture (thumbs.ts `four`) the pad goes four ways and shows it, there is no Punch and no Kick, and a tap anywhere else on the
  * buttons' side is the picture's tap (READ-2, 12-23: it showed left and right only, though he digs down too).
- * Where the whole glass is one question (thumbs.ts `touched`; 8-6: hold to fly) there is no pad and no button: any finger anywhere is the answer (ENG-SWIM).
+ * Where somebody else owns the thumbs (thumbs.ts: 8-6's flight, 9-5's steps, 9-7's bent trees) there is no pad and no button: every finger anywhere is his (padGlass.ts).
  */
 interface Props {
   inputEngine: InputEngine;
@@ -49,8 +50,11 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
   }, [shown]);
   const [down, setDown] = useState<Set<Btn>>(new Set());
   const [four, setFour] = useState(!!inputEngine.thumbs?.four);
-  /** the whole glass is one question (thumbs.ts `touched`): nothing of the pad is to be seen, and every finger goes to whoever asks */
-  const [whole, setWhole] = useState(!!inputEngine.thumbs?.touched);
+  /** the whole glass is somebody's (padGlass.ts): nothing of the pad is to be seen, and every finger goes to him */
+  const [whole, setWhole] = useState(ownsGlass(inputEngine.thumbs));
+  const glass = useRef<PadGlass | null>(null);
+  if (!glass.current) glass.current = new PadGlass(() => inputEngine.thumbs);
+  const GL = glass.current;
 
   // what the pad and the Jump button mean (padControl.ts PadInput)
   const drive = useRef<PadInput | null>(null);
@@ -83,22 +87,21 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
 
   // nothing may stay held when the pad goes away (pause, stage over) or the page loses focus
   useEffect(() => {
-    inputEngine.onFocusLost = releaseAll;
+    inputEngine.onFocusLost = () => { GL.clear(performance.now()); releaseAll(); };
     // (a new stage dropped every held input: the pad says its push again on its next report, padControl.ts restate)
     inputEngine.onCleared = () => P.restate();
     // (off a climb's top to its one ledge: the thumb's lean from the climb is no push, padControl.ts bareTop)
     inputEngine.onBareTop = (bare) => P.bareTop(bare);
     inputEngine.onThumbs = (r) => {
       setFour(!!r?.four);
-      setWhole(!!r?.touched);
-      asked.current.clear();
-      if (!r?.touched) return;
-      releaseAll();
-      if (r.wantsOld) for (const id of glass.current) { asked.current.add(id); r.down(id, 0, 0, performance.now(), true); }
+      setWhole(ownsGlass(r));
+      if (ownsGlass(r)) releaseAll();
+      GL.changed(performance.now());
     };
     setFour(!!inputEngine.thumbs?.four);
-    setWhole(!!inputEngine.thumbs?.touched);
+    setWhole(ownsGlass(inputEngine.thumbs));
     return () => {
+      GL.clear(performance.now());
       inputEngine.onFocusLost = null;
       inputEngine.onCleared = null;
       inputEngine.onBareTop = null;
@@ -129,20 +132,8 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
       return n;
     });
 
-  // ---- the whole glass (thumbs.ts `touched`): every finger, before the pad or a button hears of it ----
-  /** the fingers down now, and those the reader has been told of */
-  const glass = useRef(new Set<number>()), asked = useRef(new Set<number>());
-  const told = (what: 'down' | 'move' | 'up', id: number, x: number, y: number, t: number): boolean => {
-    if (what === 'down') glass.current.add(id); else if (what === 'up') glass.current.delete(id);
-    const r = inputEngine.thumbs;
-    if (!r?.touched) return false;
-    if (what === 'up') { asked.current.delete(id); r.up(id, t); return true; }
-    const old = what === 'move' && !asked.current.has(id);
-    if (what === 'down' || old) { asked.current.add(id); r.down(id, x, y, t, old ? true : undefined); }
-    if (what === 'move') r.move(id, x, y, t);
-    return true;
-  };
-  const first = (what: 'down' | 'move' | 'up') => (e: React.TouchEvent) => { let own = false; each(e, (id, x, y) => { own = told(what, id, x, y, e.timeStamp) || own; }); if (own) e.stopPropagation(); };
+  // ---- the whole glass (padGlass.ts): every finger, before the pad or a button hears of it ----
+  const first = (what: 'down' | 'move' | 'up') => (e: React.TouchEvent) => { let own = false; each(e, (id, x, y) => { own = GL.hear(what, id, x, y, e.timeStamp) || own; }); if (own) e.stopPropagation(); };
 
   // ---- the pad ----
   const each = (e: React.TouchEvent, f: (id: number, x: number, y: number) => void) => {
@@ -207,13 +198,13 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
     cardTrail.setGame({
       down: (id, x, y) => {
         inputEngine.source = 'pad';
-        if (told('down', id, x, y, performance.now())) return;
+        if (GL.hear('down', id, x, y, performance.now())) return;
         if (inside(areas.current.pad, x, y)) F.padDown(id, x, y);
         else if (inside(areas.current.btns, x, y)) btnFinger(id, x, y);
       },
-      move: (id, x, y) => void (told('move', id, x, y, performance.now()) || F.padMove(id, x, y)),
-      up: (id) => void (told('up', id, 0, 0, performance.now()) || btnOff(id)),
-      cancel: (id) => void (told('up', id, 0, 0, performance.now()) || btnOff(id)),
+      move: (id, x, y) => void (GL.hear('move', id, x, y, performance.now()) || F.padMove(id, x, y)),
+      up: (id) => void (GL.hear('up', id, 0, 0, performance.now()) || btnOff(id)),
+      cancel: (id) => void (GL.hear('up', id, 0, 0, performance.now()) || btnOff(id)),
     });
     return () => cardTrail.setGame(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -226,6 +217,9 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
   const edge = (v: string) => ({ [btnSide]: v }) as React.CSSProperties;
   const pos = (rx: string, by: string): React.CSSProperties => ({ ...edge(`calc(${rx} + max(10px, env(safe-area-inset-${btnSide})))`), bottom: `calc(${by} + max(10px, env(safe-area-inset-bottom)))` });
 
+  // (the two halves leave the top of the screen to the game's own buttons and words; whoever owns the whole glass has it from edge to edge, as with the Screen style)
+  const top = whole ? 'top-0' : 'top-[16%]';
+
   return (
     <div
       className="fixed inset-0 z-30 pointer-events-none select-none touch-none"
@@ -233,7 +227,9 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
       onTouchStartCapture={(e) => {
         inputEngine.source = 'pad';
         // (a finger whose lift was never reported is let go: it must not hold the pad, as in TouchController.tsx, CT-16)
-        F.keepOnly(Array.from(e.touches, (t) => t.identifier));
+        const there = Array.from(e.touches, (t) => t.identifier);
+        GL.keepOnly(there, e.timeStamp);
+        F.keepOnly(there);
         first('down')(e);
       }}
       onTouchMoveCapture={first('move')}
@@ -243,7 +239,7 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
       {/* the pad's half of the screen */}
       <div
         ref={(d) => { areas.current.pad = d; }}
-        className="absolute top-[16%] bottom-0 w-1/2 pointer-events-auto"
+        className={`absolute ${top} bottom-0 w-1/2 pointer-events-auto`}
         style={{ [side]: 0, touchAction: 'none', WebkitTouchCallout: 'none' }}
         onTouchStart={padStart}
         onTouchMove={padMove}
@@ -281,7 +277,7 @@ export const PadController: React.FC<Props> = ({ inputEngine, side }) => {
       {/* the buttons' half of the screen: any touch there presses the nearest button */}
       <div
         ref={(d) => { areas.current.btns = d; }}
-        className="absolute top-[16%] bottom-0 w-1/2 pointer-events-auto"
+        className={`absolute ${top} bottom-0 w-1/2 pointer-events-auto`}
         style={{ [btnSide]: 0, touchAction: 'none', WebkitTouchCallout: 'none' }}
         onTouchStart={btnsStart}
         onTouchEnd={btnsEnd}

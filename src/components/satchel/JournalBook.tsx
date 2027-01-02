@@ -24,6 +24,8 @@ export interface JournalWorldExtra {
   found: string[];
 }
 
+/** two leaves side by side: sideways, where each has room for a line of words (667 px wide they had 170 px, and a world's name was cut) */
+const twoLeaves = (): boolean => window.innerWidth > window.innerHeight && window.innerWidth >= 740;
 /**
  * Pokey's journal as a real book (Matt, 2026-10-31): one page-turn per world. Upright, a world is two pages turned one at a time (its
  * entries, then its review); sideways, the two lie open side by side. Turn with the arrows or a swipe.
@@ -40,9 +42,9 @@ export const JournalBook: React.FC<{
     for (let w = 2; w <= 10; w++) if (stages.some((l) => l.worldIndex === w && l.completed)) out.push(w);
     return out;
   }, [stages]);
-  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.innerWidth > window.innerHeight);
+  const [wide, setWide] = useState(() => typeof window !== 'undefined' && twoLeaves());
   useEffect(() => {
-    const f = () => setWide(window.innerWidth > window.innerHeight);
+    const f = () => setWide(twoLeaves());
     window.addEventListener('resize', f);
     return () => window.removeEventListener('resize', f);
   }, []);
