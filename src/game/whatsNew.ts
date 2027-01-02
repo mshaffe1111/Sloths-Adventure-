@@ -21,7 +21,7 @@ export interface Release {
 export const WHATS_NEW: Release[] = [
   {
     version: '0.10.36',
-    date: '2027-01-01',
+    date: '2027-01-02',
     title: 'Say cheese!',
     items: [
       'The home page is our picture now. After every guardian, one more friend hops in!',
