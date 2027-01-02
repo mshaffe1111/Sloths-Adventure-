@@ -20,6 +20,21 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.36',
+    date: '2027-01-01',
+    title: 'Say cheese!',
+    items: [
+      'The home page is our picture now. After every guardian, one more friend hops in!',
+      'Stories: scared looks scared, sad looks sad, and slow internet gets whole pictures.',
+      'All the menus are new, big and clear, with a card for everybody. Friends first!',
+      'Games we love: all the old games we learned from, and the stages to find them in.',
+      'How to Play has 24 new pages for the moves of Worlds 4 to 9, each with a picture.',
+      'Pause and every button answer at once, even when my other thumb is still down.',
+      'Playing with the pad or the keys? Now 9-5 and 9-7 listen to them too.',
+      'A loaded save opens all its How to Play pages. "Yes, start over" is whole again.',
+    ],
+  },
+  {
     version: '0.10.35',
     date: '2027-01-01',
     title: 'Quick feet',
