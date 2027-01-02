@@ -2,7 +2,7 @@
 
 The hash: **7cd17cae3d8024d696c7bad5fb748be1275e3d59**. The go: 6:17 PM ET, 1-1, on the lead's word.
 
-**THE ONE THAT SHIPS: 4ae70c199a46591d01007be8c43b8ddea24e2b64**, once Matt says "push". It is 23a436a817 (the lead's choice of 8:03 PM) + FRONT's three pictures of Meeca's neck (7cfb0a638d) + REL-52's cure of the level walkers (38c5b2b6e5) + the picture lists. REL-52 lays the version commit on it. What was asked of it: WALK.md, last part.
+**THE ONE THAT SHIPS: b01f144c9428c105e680f1b3b0fd4850fcc9aaaa**, once Matt says "push" (REL-52's head with the version: 26ed777c62). It is 4ae70c199a + the cure of the stand-in Pokey; and that is 23a436a817 (the lead's choice of 8:03 PM) + FRONT's three pictures of Meeca's neck (7cfb0a638d) + REL-52's cure of the level walkers (38c5b2b6e5) + the picture lists. REL-52 lays the version commit on it. What was asked of it: WALK.md, last part.
 
 `bash walk/run-share.sh prepare <hash> <n>` makes the tree ready (minutes, about 6 GB); `bash walk/run-share.sh <hash> <n>` runs a share, each file on its own, the longest first: 20 to 35 minutes with nothing beside it. First the share, then the gate: together they crowd each other out (a clip check broke off so on 1-1).
 

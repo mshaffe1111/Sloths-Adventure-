@@ -67,3 +67,30 @@ So they are not in the list. Told to the lead and REL-52 by name; no tool and no
 
 **Slow line, Play to standing, lists before / after:** 3-5 27.8, 26.6 / 26.8, 26.8 s; 9-5 29.5, 30.6 / 29.6, 29.5 s: no later. 1-10 NOT measured: nextcheck stops at the snake's talk, whose Next it does not tap.
 Checked by nobody: a real phone, iPhone's Safari, sound by ear.
+
+## THE ONE THAT SHIPS: b01f144c9428c105e680f1b3b0fd4850fcc9aaaa = the above + the cure of the stand-in Pokey
+
+**The fault, on 4ae70c199a:** on a slow line (1.6 Mbit/s) a new player stood in 1-1 as the code-drawn Pokey, 12 s and longer (standin/once-in-three.jpg, above; below it 0.10.35). Caught by me in 1 of 3 walks, then in none of 43; by REL-52 in 1 of 4. And in every walk the plants and flowers at his feet were drawn blades. My GREEN of 10:15 PM had been given and was taken back at 10:35.
+
+**The cause (REL-52, with standin/nc-step.mjs):** a story's opening stops every sheet on its way that is not its own (storyOpening.ts putOff, new in 0.10.36). Nobody asked again before the level's first frame under the card, 3 s before he stands; there his sheet, long on the phone, waited behind the pictures still on their way, 15 s once. No level's list names these sheets: the walk that makes the lists leaves out what was in before the tap.
+
+**The cure:** src/game/everyLevelAsks.ts. At the tap, before the level's own files, Pokey, the plants and the flowers are asked for again; Dot after openFirst, which stops the scenery once more. Test: the real story and modules; red for each of six planted faults.
+
+| What | Who | Result |
+|---|---|---|
+| types, build, chunks, filelist, filelist --walk, art, known, green, generality, joinlists, frontcheck, buildcheck | ENG-W6MUD | each exit 0 |
+| 150 test files that can see it | ENG-W6MUD | 150 of 150 |
+| new player in 1-1, slow line | REL-52, ENG-W6MUD | 18 of 18, 2 of 2 |
+| 2-1 after its world's story, slow line | REL-52 | 6 of 6 |
+| full speed; 1-10's story into 2-1 | REL-52 | good |
+
+Slow line, empty phone, in s:
+
+| | from opening the page: 0.10.35 | now | from START or Play: 0.10.35 | now |
+|---|---|---|---|---|
+| 1-1, new player | 79 | 48 to 49 | 41.3 to 42.2 | 42.3 to 44.8 |
+| 1-10 | 58.7 | 54.5 | 17 | 31 to 32 |
+| 3-5 | 68.2 | 51.5 | 26.6 | 27.3 |
+| 9-5 | 65.8 | 54.7 | 24.2 | 30.6 |
+
+(1-10, 3-5 and 9-5 on 4ae70c199a, 1-10 through its talk: standin/nc-talk.mjs.) The new page shows after 3 s, the old one after 35: so Play is tapped with less of it in. Not run again: shares, draw, paint, clip.
