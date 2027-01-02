@@ -174,7 +174,10 @@ Made by `maker/r4.py` from story/hd as on main and in 0.10.36's tree B 7cd17cae3
 
 ### The prologue (`13-prologue-before-after.jpg`), for 0.10.36, in the same `pages-hd/`
 meeca.scared frightened (brows, mouth, two tears, as on meeca-standard), lament and slump no smile, sad's mouth down, prone_a's mouth and far eye closed, shiver's brows; fur thumbs in look_l, leap, jump_up, and lament's left paw drawn new with three claws.
-Made but NOT in those pages, not ordered: meeca.alarm (frightened mouth, a tear, the paw with three claws) and pokey.worried (one clean eye, mouth down): `14-for-later-alarm-worried.jpg`, `python3 maker/r4.py later`.
 
-### Every face looked at (141 drawings, enlarged once), still to mend
-pokey.blink (a pale square over the closed eye), pokey.scared (one eyeball gray), pokey.point_b (the far eye a scribble), pokey.tired (a smeared drop in the air beside the head), pokey.face_tired (the mouth torn at one corner), pokey.stance and hurt_a (eye a little muddled), meeca.knock_b (the far eye a scribble), meeca.wipe (a stray hook at the mouth), meeca.dwalk_b (an eye without a pupil). The others sit right.
+### The wrong moods (`15-wrong-moods-before-after.jpg`), for 0.10.36
+ENG-W6BASKET read every face against its line (t-eng-w6basket 9dfef70257): the repaint had turned frowns into smiles. Mended after the small sheets from before: pokey.worried, scared, duck, tired (dry), look_down, hurt_a, hurt_b; meeca.alarm, panic_up; also pokey.blink, point_b, stance, face_tired, meeca.wipe; Pell hopeful and at the sewing table (in `pages/`, maker/r4.py pell()).
+Made but never shown, so NOT in the pages: meeca.knock_b (far eye), meeca.dwalk_b (pupil): `python3 maker/r4.py later`, sheet 14.
+
+### Copy for 0.10.36
+`pages-hd/` (pokey-0, pokey-1, pokey-2, meeca-0, meeca-1, meeca-2) over `src/assets/story/hd/`; `pages/` (cels-0 to cels-6) over `src/assets/characters/`. Tables unchanged. Made from files that are the same on main 85371ac5ba and in tree B 7cd17cae3d.
