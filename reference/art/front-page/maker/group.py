@@ -124,7 +124,7 @@ def king2(c,to,k,deg=0,low=None):
 def pair(c,lw,ap=(158,508),am=(303,510),s_=1.,dt=(336,226)): # the painted two, each on the log, feet over its edge
     global SITP,SITM
     if SITP is None:
-        import sit; SITP,SITM=sit.sitp(),sit.sitm()
+        import sit,neck; SITP,SITM=sit.sitp(),neck.neck(sit.sitm())[0]
     L={**SUN,'body':.16,'cool':(.62,.60,.64),'amt':0.,'wash':(1.03,.97,.87)}; kp,km=.258,.226
     me=warp(SITM,(600,820),am,km*s_); hm=warp(SITP,(620,806),ap,kp*s_)
     for w in(me,hm): d=blur(np.roll(np.roll(w[...,3],12,1),16,0),12)*lw[...,3]*.5; c*=(1-d)[...,None]

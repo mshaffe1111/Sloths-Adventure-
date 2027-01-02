@@ -36,13 +36,13 @@ elif __name__=='__main__':
         full=c.copy(); k=[]; tea(full,(382+OX,274),84,-24,(314+OX,334),lambda:k.append(full.copy())); d=np.abs(full-k[0]).max(2)>.004; c[:]=np.where(d[...,None],full,c)
     a=np.zeros((CH*Z,CW*Z,3),np.float32); setup(); k=[]; b=a.copy(); tea(b,(400+OX,296),76,-24,(326.5+OX,333.6),lambda:(b.__setitem__(slice(None),0.))); w=np.ones_like(a); tea(w,(400+OX,296),76,-24,(326.5+OX,333.6),lambda:(w.__setitem__(slice(None),1.))); p=np.dstack([b.clip(0,1),(1-(w-b).mean(2)).clip(0,1)]).astype(np.float32); save('g-queen-arm',p,2.6)
     l=load(F+'log.png'); kk=372/l.shape[1]; setup(); lw=sunlit(warp(l,(l.shape[1]/2,0),(204+OX,477),kk),**{**SUN,'body':.30}); save('g-log',shot(lambda c:(drop(c,lw,3,6,8,.45),lay_(c,lw))),1.7,72)
-    P0,M0=sit.sitp(),sit.sitm(); pr=lambda c:pair(c,lw,(158+OX,508),(303+OX,510),1.,None)
+    import neck; P0,M0=sit.sitp(),neck.neck(sit.sitm())[0]; pr=lambda c:pair(c,lw,(158+OX,508),(303+OX,510),1.,None)
     def shut(a,E,col=(.28,.10,.05)):
         a=a.copy()
         for x,y,rx,ry,bx,by,up in E: b=med(a,bx,by,4); cover(a,x,y,rx+6,ry+6,b); arc(a,(x-rx*.75,y+up),(x,y+ry*.62+up),(x+rx*.75,y+up),8,col)
         return a
     G.SITP,G.SITM=P0,M0; bx=save('g-pair',shot(pr),2.1,80); G.SITP=shut(P0,[(618,331,33,34,560,372,-2),(744,336,24,33,770,352,-2)]); save('g-pair-blink',shot(pr),2.1,80,bx)
-    G.SITP,G.SITM=P0,shut(M0,[(338,249,20,22,318,262,0),(466,271,33,28,520,318,0)]); save('g-pair-blink2',shot(pr),2.1,80,bx); G.SITM=M0
+    G.SITP,G.SITM=P0,neck.neck(shut(sit.sitm(),[(338,249,20,22,318,262,0),(466,271,33,28,520,318,0)]))[0]; save('g-pair-blink2',shot(pr),2.1,80,bx); G.SITM=M0
     def dt(c): d=load(T+'dotfly.png'); lay_(c,sunlit(warp(d.copy(),(d.shape[1]/2,d.shape[0]/2),(336+OX,226),.24,-6),**{**SUN,'body':.15}))
     save('g-dot',shot(dt),2.6)
     import ground2 as G2
