@@ -18,11 +18,12 @@ Candidates: `6733617fef9bde3b1f40a4d77c24d8b872b1a198` (can ship); `23a436a81771
 | Store build, its check, its test | `npm run build:store`; `checkStoreBuild` | pass; 222 MB unpacked |
 | A finished 0.10.35 save in it, and its save back in 0.10.35 | `tools/release/save36.mjs.txt` (the old tool knows only the old home page) | 120 keys, none lost or changed, both ways |
 | **A player with the website's offline store gets the new page** | `tools/release/swmove.mjs.txt` | new page at the next opening, nothing missing, save kept |
+| **The picture lists walked, by exit code** | RECORD=1 build; `node tools/perf/filelist.mjs dist --walk` | red on the first head, cured |
 | The home page for five saves, both ways up, by eye | `tools/release/home36.mjs.txt` | good |
 | Eight guardians turned, sent away, brought back | `guardaway.mjs` | not yet |
 
 ## 4. GitHub's full run (push to release-0.10.20 without [skip ci])
-- 45 jobs, 45 to 50 minutes; the slowest: seed list 2 (26 min), a test part (28), gates (30 to 39 min, limit 65).
+- 45 jobs, 40 to 50 minutes; the slowest: seed list 2 (26 min), a test part (28), gates (30 to 39 min, limit 65).
 - **New in the gates job:** the 24 pages of How to Play (53 tests, 17 s here), the home page (65 s here), the clip check's new walk (15 minutes here; GitHub needs about 1.4 times that). All in all some 35 to 45 minutes: inside the limit of 65 also on a slow machine.
 - New in the test list: `src/front/*.test.ts`; 1,519 files in 12 parts, by the plan 75 minutes of work in each.
 - Nothing else of ours may be pushed to GitHub's machines meanwhile.
