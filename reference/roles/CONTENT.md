@@ -67,5 +67,7 @@ with the story keeper. You judge your own work the way the creative director wil
 - Stills: tools/art/kitaudit/shoot.mjs, upright and sideways (STAGE-RULES §5b; its trap is art-director.md §7).
 
 ## Traps
+- **Read every face against its line.** A repaint can be clean and still say the wrong thing: in 0.10.35 Meeca smiled while the soldiers came for her. Put each painted face over the words it stands beside (who shows it, on which page), and beside the older drawing it was made from. "Nothing is broken" is not a check. (ART-W6, 1-1)
+- **Count claws on the enlarged original, every figure, every paw: three; a thumb is fur without a claw.** (ART-W6, 1-1)
 - Magenta #FF00FF is the cut key (blue #0000FF for W5 and W8). The de-pink step greys pink petals (the flowering vine).
 - A section that passes a check by rerolling the same pieces fails Matt's variety rule. Add pieces instead.

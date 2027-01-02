@@ -166,18 +166,19 @@ mailman: the hand on the parcel has four. pell: the hand at the sewing machine i
 ## Pell's walking film (`pell-anim.webp`, 122 frames): a sample, counted only
 20 hands and a foot enlarged on 17 frames out of six of the seven movements. catch_12 and catch_16: four (a gray one below). offer: four fingers and no claws on the hand that holds the blanket. lookHold: a muddle. The others three or fewer. The other 105 frames are not counted.
 
+## Round 5, for the release AFTER 0.10.36 (`16-closeup-paws-before-after.jpg`, `17-grave-sad-and-level-shorts.jpg`, pages in `pages-next/`)
+Made by `maker/r5.py` and `maker/lv.py` on top of the closed pages of 0.10.36 (`pages-hd/`).
+- The close-ups' paws: of the 115 on the list (92 with more than three, 23 not to be said) 90 or so are mended; none of the 115 shows more than three claws now. Then all 125 whole figures looked at once more, hands enlarged: no further paw with four found. Left as they are, not to be counted: pokey.sleep (the heap of paws), pokey.resolve, pokey.land (far hand), pokey.tired (far hand blurred), meeca.slump (paws between the knees).
+- pokey.sad_a smiled, meeca.sob smiled (and had five claws on one paw): both sad now.
+- New: Pokey and Meeca talking gravely, two each, `pokey-grave.webp` (562x446) and `meeca-grave.webp` (630x454). Same box, feet and m (12) as idle. Boxes: pokey grave_a x 2 y 2 w 278 h 442, grave_b x 282 y 2 w 278 h 442; meeca grave_a x 2 y 2 w 312 h 450, grave_b x 316 y 2 w 312 h 450. a = mouth shut, b = a little open.
+- Level sheet `meeca-standard.webp`: green shorts in scared, shiver, look_l, sad, dwalk_a, dwalk_b; three white rests of paper cleared (between the legs, hand and shorts).
+- meeca.knock_b's far eye, dwalk_b's pupil.
+
+## Looked at, not mended
+- `meeca-carve.webp` (all 12): black scribble round the carving claw (rests of the cut-out tool), the far hand cut off at the edge with white crumbs.
+- `meeca-blanket.webp`: clean; each hand has three claws and a thumb claw.
+- `meeca-standard.webp`, the other frames: the same thumb claws, very small; light blue patches on some bands.
+- Smiling or glad, never shown (ENG-W6BASKET's count): meeca.hurt_a, knock_a, knock_b.
+
 ## Not looked at
-The painted plates, the live pictures (`src/assets/story/live/`), the play sheets, `meeca-blanket`, `meeca-carve`, `meeca-standard`.
-
-## Round 4, the close-ups' faces, shorts and cut edges (`12-round4-before-after.jpg`, pages in `pages-hd/`)
-Made by `maker/r4.py` from story/hd as on main and in 0.10.36's tree B 7cd17cae3d (the same files). Mended: pokey.face_shout, face_sleep, face_stars, slump (head from pokey.sad_a), think; meeca.hurt_a; green shorts in meeca.sad, scared, shiver, dwalk_a, dwalk_b, look_l; whole again: meeca.jump_up (hand, shoe), leap (hand), knock_b (head, far hand), lie (head, hand), prone_a (shoe). Names, boxes and sizes the same. Not in src/.
-
-### The prologue (`13-prologue-before-after.jpg`), for 0.10.36, in the same `pages-hd/`
-meeca.scared frightened (brows, mouth, two tears, as on meeca-standard), lament and slump no smile, sad's mouth down, prone_a's mouth and far eye closed, shiver's brows; fur thumbs in look_l, leap, jump_up, and lament's left paw drawn new with three claws.
-
-### The wrong moods (`15-wrong-moods-before-after.jpg`), for 0.10.36
-ENG-W6BASKET read every face against its line (t-eng-w6basket 9dfef70257): the repaint had turned frowns into smiles. Mended after the small sheets from before: pokey.worried, scared, duck, tired (dry), look_down, hurt_a, hurt_b; meeca.alarm, panic_up; also pokey.blink, point_b, stance, face_tired, meeca.wipe; Pell hopeful and at the sewing table (in `pages/`, maker/r4.py pell()).
-Made but never shown, so NOT in the pages: meeca.knock_b (far eye), meeca.dwalk_b (pupil): `python3 maker/r4.py later`, sheet 14.
-
-### Copy for 0.10.36
-`pages-hd/` (pokey-0, pokey-1, pokey-2, meeca-0, meeca-1, meeca-2) over `src/assets/story/hd/`; `pages/` (cels-0 to cels-6) over `src/assets/characters/`. Tables unchanged. Made from files that are the same on main 85371ac5ba and in tree B 7cd17cae3d.
+The painted plates, the live pictures (`src/assets/story/live/`), Pokey's play sheets, 105 of the 122 frames of Pell's film.
