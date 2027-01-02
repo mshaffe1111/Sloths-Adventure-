@@ -37,4 +37,10 @@ Page against page: 13 of 13 the same size in px, outlines moved by 0.3 % at the 
 
 Paint check, whole, ENG-W5H, on 7cd17cae3d: PASS, 6,546 builds of 103 stages. Walked by the lead: the prologue as a new player, 9-3 to its exit sideways: good.
 
-Still out: the whole clip check in both letterings, ENG-W6BASKET's walk through the scenes, a real phone.
+Clip check, whole, on 6733617fef: our letters (ENG-W6LEAF) PASS, GitHub's (ENG-STEPFOOT) PASS; the tops of 45 story paintings, 180 looks, none with a straight edge.
+
+Still out on it: ENG-W6BASKET's walk through the scenes; a real phone.
+
+## The offer on top: 23a436a817718f0117bd6b6860258fa432db2855 = 6733617fef + seven close-up pages (ART-W6, 8e68817aca)
+
+Page against page: 7 of 7 the same size in px, 0.1 % of a page changed at the most, outlines 0.01 % at the most: no new clip check, by the lead's rule. Types, build, all quick gates, frontcheck PASS; the 45 test files 45 of 45. Out: ENG-W6BASKET's look at the sad and sob pages. The lead takes it only if it is all green.
