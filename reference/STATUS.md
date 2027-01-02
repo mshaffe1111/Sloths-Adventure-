@@ -59,6 +59,7 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 - 9:02 PM: first run ended 44 of 45 green (the one: the tool). Meeca's neck mended (ART-W6 4e02db54e8, FRONT 7cfb0a638d, accepted by the lead, shown to Matt 8:50, answer open). ENG-W6MUD joins: + tool cure + lists (leaves-atlas missing in 102 of 103 levels; ui/token.webp in eight guardians' levels being explained); hash about 10:00 PM, then REL-52's head and GitHub's run of 45 min.
 - 10:02 PM: MATT on Meeca's mended picture on the home page: "Much better". Word for the merge itself: asked, open.
 - FINAL TREE: 4ae70c199a46591d01007be8c43b8ddea24e2b64 (t-eng-w6mud), lists complete in all 103 levels; waits for ENG-W6MUD's GREEN; then REL-52 lays January 2 on release-0.10.20 and GitHub runs overnight. No PR before Matt's word. Then the test link from the final head.
+- 10:03 PM: MATT'S WORD FOR THE MERGE: "We can merge as soon as it ready" (stays up tonight). The lead opens the PR (release-0.10.20 to main, not a draft) when GitHub's full run on the final head is all green. January 2 on the card.
 - Next release's list: t-eng-w6basket 76cf33794b3ce9dec212e6e8fb45cd317cfc708b, reference/qa-reports/6-10/edges/ (who is cut at a side edge, upright-rule.patch).
 - B = A + FRONT, kept apart until Matt's yes to the home page.
 - Asked of the joiner: the 18 kept lists may differ from the old ones in the stamp only (4-4's words move it); storyCast.test.ts must not get weaker.
