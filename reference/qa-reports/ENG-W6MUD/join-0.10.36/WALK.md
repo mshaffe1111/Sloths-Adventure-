@@ -35,4 +35,6 @@ Page against page: 13 of 13 the same size in px, outlines moved by 0.3 % at the 
 | types, build, all quick gates, frontcheck | ENG-W6MUD | PASS |
 | the 45 test files that can see it | ENG-W6MUD | 45 of 45 |
 
-Still out: paint (ENG-W5H, on 7cd17cae3d), the whole clip check in both letterings, ENG-W6BASKET's walk through the scenes, a real phone.
+Paint check, whole, ENG-W5H, on 7cd17cae3d: PASS, 6,546 builds of 103 stages. Walked by the lead: the prologue as a new player, 9-3 to its exit sideways: good.
+
+Still out: the whole clip check in both letterings, ENG-W6BASKET's walk through the scenes, a real phone.
