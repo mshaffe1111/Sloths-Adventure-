@@ -31,7 +31,7 @@ The most that is cut, css px at 360 / 390 / 412 wide; "-" is nothing nearer than
 | the ending 0-5 | the same | | | | the same painting |
 | the ending 6-14 | the ten in a row | 38 | 19 | 36 | the General's cape, the snake's back; the row fills the width |
 | the ending 15-18, 83-92 | the General, Pell, Grandpa, the Drake | 2-8 | 2-9 | 4-9 | cape, side, arm, tail |
-Sideways (844x390, 667x375) the story pages cut nobody but: the General's and the Drake's dark shapes in the prologue and World 9 arrival, Crocus Rex's tail at 667 (17), the General lying at 667 (21), Pell at 667 (5), and up to 10 to 40 px of three other dark shapes.
+Sideways (844x390, 667x375) the story pages cut nobody but: the General's and the Drake's dark shapes in the prologue and World 9 arrival, Crocus Rex's tail at 667 (17), the General lying at 667 (21), Pell at 667 (5), and 8 to 40 px of four other dark shapes (World 2, 3, 5 and 7 arrivals).
 NO FACE is over a side edge on any page at any of the five sizes (the boxes of storyFaces.ts).
 
 ## Why a narrow phone cuts more, and the rule for the next release (upright-rule.patch, NOT in the game)
