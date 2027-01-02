@@ -19,6 +19,7 @@ Candidates: `6733617fef9bde3b1f40a4d77c24d8b872b1a198` (can ship); `23a436a81771
 | A finished 0.10.35 save in it, and its save back in 0.10.35 | `tools/release/save36.mjs.txt` (the old tool knows only the old home page) | 120 keys, none lost or changed, both ways |
 | **A player with the website's offline store gets the new page** | `tools/release/swmove.mjs.txt` | new page at the next opening, nothing missing, save kept |
 | **The picture lists walked, by exit code** | RECORD=1 build; `node tools/perf/filelist.mjs dist --walk` | red on the first head, cured |
+| **A slow line, every picture followed:** a new player into 1-1, Continue at 2-1 after its story, then at full speed; the stills beside 0.10.35 | `tools/release/nc-all.mjs.txt <dist, RECORD=1> '1-1!' --shot <folder>`; `'=2-1' --stay 12` (from `tools/perf/` of a checkout) | found on the second head, by then green |
 | The home page for five saves, both ways up, by eye | `tools/release/home36.mjs.txt` | good |
 | Eight guardians turned, sent away, brought back | `guardaway.mjs` | not yet |
 
