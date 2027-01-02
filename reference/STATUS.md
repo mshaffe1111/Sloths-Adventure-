@@ -51,6 +51,8 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 - 8:05 PM: THE SHIPPING HASH IS CHOSEN: 23a436a817718f0117bd6b6860258fa432db2855 (ENG-W6BASKET good, clip with GitHub's letters PASS, eight guardians PASS). REL-52 lays the version commit on it on release-0.10.20 and runs its list; NO PR before Matt's word.
 - 8:10 PM: HEAD OF 0.10.36 LAID: b0dbc99639287478dae0819aa5bc65f2900727b9 on release-0.10.20 (23a436a817 + version commit, January 1). GitHub's run 53226836526 asks it, end about 9:00 PM. No PR. Test link = 23a436a817; lead: home page new player 0 shifts, 9-3 upright won, 5 hearts.
 - Turnover for the next release: reference/qa-reports/story-faces/TURNOVER.md on t-eng-w6basket 0fb7893214.
+- 8:45 PM: ONE RED in run 53226836526 (gates / gates, filelist --walk): THE TOOL'S fault, CHECKED: it asks the first canvas on the page which level this is, and the new home page's hidden canvases stand before the game's. Levels open (lead saw 7-5, REL-52 1-6). REL-52 cures the tool on the head, then a NEW HEAD and a full new run (~50 min). NO MERGE before that is green.
+- Speed project: the home page keeps 22 hidden canvases, 14.5 MB, while a level runs (lead measured at 390x844, sharpness 3; the game's own is 5.3 MB): let them go when a level opens.
 - Next release's list: t-eng-w6basket 76cf33794b3ce9dec212e6e8fb45cd317cfc708b, reference/qa-reports/6-10/edges/ (who is cut at a side edge, upright-rule.patch).
 - B = A + FRONT, kept apart until Matt's yes to the home page.
 - Asked of the joiner: the 18 kept lists may differ from the old ones in the stamp only (4-4's words move it); storyCast.test.ts must not get weaker.
