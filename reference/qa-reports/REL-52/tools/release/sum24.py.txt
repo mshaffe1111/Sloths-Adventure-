@@ -1,0 +1,17 @@
+import sys,re,glob,os
+d=sys.argv[1]; want={'hero/hero-standard.webp':'Pokey','flora/plants-atlas.webp':'plants','flora/flowers-atlas.webp':'flowers','characters/dot-atlas.webp':'Dot'}
+worst={}; n=0
+for f in sorted(glob.glob(d+'/*.txt')):
+    t=open(f).read(); m=re.search(r'^ALL (.*): stood at ([\d.]+)',t,re.M)
+    if not m: continue
+    n+=1; out=[]
+    for k,name in want.items():
+        l=re.search(r'^  '+re.escape(k)+r': (.*)$',t,re.M)
+        if not l: out.append(f'{name} -'); continue
+        ev=re.findall(r'(asked|STOPPED|in) (-?[\d.]+)',l[1]); last=ev[-1]; v=float(last[1])
+        out.append(f'{name} {"in" if last[0]=="in" else "NOT IN, last "+last[0]} {v}'); 
+        if last[0]=='in': worst[name]=max(worst.get(name,-99),v)
+        else: worst[name]=999
+    vine=re.search(r'hero/hero-vine\.webp 200 asked (-?[\d.]+) in (-?[\d.]+|-)',t); st=re.search(r'from Start to standing ([\d.]+)|: ([\d.]+) s from Play to standing',t)
+    print(os.path.basename(f)[:-4], m[1], '|', '; '.join(out), '| vine in', vine[2] if vine else '?', '| stands after', (st[1] or st[2]) if st else '?')
+print(n,'walks; the latest of each, s beside his standing:',worst)
