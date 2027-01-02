@@ -1,0 +1,42 @@
+A glad face on a grave page: 40
+  prologue 29 (war): Meeca talk | It's a garden. There's no door.
+  prologue 31 (war): Meeca talk | Excuse me? You're blocking my flower.
+  prologue 35 (war): Pokey talk | Excuse me, sir? I think there's been some kind of misunderstanding here.
+  prologue 36 (war): Pokey talk | Are you feeling okay? You seem a little grumpy.
+  open1 12 (sorrow): Pokey talk | You said you'd be straight back.
+  open1 15 (sorrow): Pokey happy | Not very fast.
+  open2 9 (sorrow): Pokey talk | Any day now.
+  mid2 11 (dread): Pokey talk | Snakes don't get fleas, Pokey.
+  mid2 15 (sorrow): Pokey talk | What's in the pouch?
+  open3 9 (dread): Pokey talk | That doesn't make them smaller.
+  mid4 4 (sorrow): Pokey talk | Dot. Turn around.
+  mid4 7 (sorrow): Pokey talk | Why do you keep bringing them?
+  open5 13 (dread): Pokey talk | You'd be a chair, Pokey. You'd be, forever, a very still chair.
+  mid5 2 (sorrow): Pokey talk | It's a thing. It isn't for you.
+  mid5 3 (sorrow): Pokey talk | Who's it for?
+  mid5 5 (sorrow): Pokey talk | The General?
+  mid5 6 (sorrow): Pokey talk | Not of him. Of what it says, and what he does when he reads it, and that I... th
+  mid5 8 (sorrow): Pokey happy | Then give it to him when you're ready. Not before.
+  mid6 1 (sorrow): Pokey talk | Go on.
+  mid6 2 (dread): Pokey talk | That was the last note I can get out. They sewed the gap shut the night before I
+  mid6 8 (dread): Pokey talk | How will I know when I need it?
+  mid6 9 (sorrow): Pokey talk | She said, "He'll know. He'll have stopped."
+  mem_storm 1 (dread): Meeca happy | It's only weather.
+  mem_storm 2 (dread): Meeca talk | You're holding the nest with both hands.
+  mem_storm 3 (dread): Meeca talk | It's a very good nest. I want it to stay.
+  mem_storm 6 (sorrow): Meeca talk | Can I sit?
+  mem_storm 7 (sorrow): Meeca talk | It's small.
+  open7 5 (sorrow): Pokey talk | Ten, and him.
+  open8 1 (sorrow): Pokey talk | Seven. Two more, and then him.
+  open8 31 (sorrow): Pokey talk | I know. I've known since the morning he left. I saw which way he went. And I was
+  mid9 7 (sorrow): Pokey talk | I'm thinking about Meeca's grandfather.
+  mid9 11 (sorrow): Pokey talk | He ate four bowls of the wrong soup. Somebody who does that isn't sleeping.
+  mem_blessing 8 (sorrow): Pokey happy | Pokey went down the path with one hand on his satchel strap. The kettle was stil
+  mem_gates 20 (dread): Pokey talk | Is that bad?
+  mem_gates 21 (dread): Pokey talk | Pokey. The last thing that was this nice to us had a doily.
+  open10 3 (sorrow): Pokey talk | Dot. This is where you go home.
+  boss10 5 (hush): Pokey talk | I know it does, sir. My folks went out in a storm when I was little. The warning
+  ending 62 (sorrow): Pokey happy | She always had the kettle on when I got there. Every time. However late I was. I
+  ending 99 (sorrow): Pokey happy | There was half a ribbon in a fern. The knot was still tied.
+  ending 99 (sorrow): Meeca happy | There was half a ribbon in a fern. The knot was still tied.
+

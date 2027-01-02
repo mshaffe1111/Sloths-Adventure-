@@ -1,0 +1,10 @@
+# For the release after 0.10.36 (the lead, 1-1, 7:08 PM ET: "write it down so that it does not get lost")
+Owner: ENG-W6BASKET. The lead gives them their numbers on the roadmap.
+1. **The mirrored number.** A `bib` box for Meeca's lament, slump, shiver (meecaStandardData.ts; an arm over the number stays out of the box), and the few lines of drawMeecaStoryFrame in drawCel (storyCels.ts) with a box for desk_write_a, desk_write_b, cheer_fist, scarf_go. 16 pages, 41 s. README.md, C.
+2. **Meeca idle_b** (a calm smile) in the mood `surprised`: prologue 19-22, 32, 33 ("Come, little bloom"). Another painting for the mood, or a new one.
+3. **Meeca stand_wait** smiles at "Hello, Grandpa": the ending 19-21, 29-32.
+4. **Meeca and Pokey beam** while the Grandfather tells of the knot: the ending 98-101, 103.
+5. **He talks glad on grave pages.** The mood `talk` has one smiling mouth (talk_b; Meeca: glad), and it is the only way they talk. On 39 pages whose music is sorrow, dread, war, chase or hush a beaming face speaks or listens. The worst: 10-10 before 5 ("My folks went out in a storm when I was little", 3.9 s), World 6 halfway 2, 6, 8 and 9 (the last note), World 8 arrival 31 (the night her grandma died), World 5 halfway 2-8 (the pouch), World 9 halfway 7, 11, World 10 arrival 3 ("This is where you go home"). The cure is small: a second way to talk, grave, out of paintings there are (idle, look_down, talk_a once its face is checked; Meeca: idle, tilt, look_a), taken when the page's cue is one of those five. The list: glad-on-grave-pages.txt.
+6. **Idle on grave pages:** 49 pages, his calm small smile. To be judged by eye, page by page.
+7. **The check itself:** face-words.draft.ts here. For each painting one word for what the face says, signed by eye with the page file it was signed on; for each mood the words that fit; for each grave cue the words that do not. Red when a page file changes and nobody has looked again, when a mood shows a painting whose word does not fit, when a grave page shows a glad face, and when a story shows a painting nobody has signed.
+8. **The framing of narrow phones:** ../6-10/edges/upright-rule.patch and its list.
