@@ -1,4 +1,5 @@
 # For the release after 0.10.36 (the lead, 1-1, 7:08 PM ET: "write it down so that it does not get lost")
+THE FIRST ITEM is number 5, the grave way to talk, with the check (7) beside it, so that the one proves the other (the lead, 1-1, 7:04 PM). ART-W6 has drawn the faces: t-art-w6 8e68817acaed93bd4c323174b97d626c1bc14fe5, reference/art/story-paws/pages-next/, pokey-grave.webp and meeca-grave.webp (grave_a mouth shut, grave_b a little open; idle's box size and anchors).
 Owner: ENG-W6BASKET. The lead gives them their numbers on the roadmap.
 1. **The mirrored number.** A `bib` box for Meeca's lament, slump, shiver (meecaStandardData.ts; an arm over the number stays out of the box), and the few lines of drawMeecaStoryFrame in drawCel (storyCels.ts) with a box for desk_write_a, desk_write_b, cheer_fist, scarf_go. 16 pages, 41 s. README.md, C.
 2. **Meeca idle_b** (a calm smile) in the mood `surprised`: prologue 19-22, 32, 33 ("Come, little bloom"). Another painting for the mood, or a new one.
@@ -8,3 +9,5 @@ Owner: ENG-W6BASKET. The lead gives them their numbers on the roadmap.
 6. **Idle on grave pages:** 49 pages, his calm small smile. To be judged by eye, page by page.
 7. **The check itself:** face-words.draft.ts here. For each painting one word for what the face says, signed by eye with the page file it was signed on; for each mood the words that fit; for each grave cue the words that do not. Red when a page file changes and nobody has looked again, when a mood shows a painting whose word does not fit, when a grave page shows a glad face, and when a story shows a painting nobody has signed.
 8. **The framing of narrow phones:** ../6-10/edges/upright-rule.patch and its list.
+9. **A grave run** (the lead, 7:20 PM): in The Chase ("Pokey ran", "they pulled away from him anyway") he runs with a contented smile (run_0 to run_7). Beside the grave talk.
+10. **Pokey scared is now real terror, too strong on light pages.** The mood `worried` shows it 0.9 s at a time. Grandma's Garden 5-7 (the fern), The Blessing 0, 1, 3, Tea with the Queen 2, World 3 arrival 8, World 9 halfway 9, The Singing Storm 10. The cure: the mood without `scared` where the page's cue is light. Picture: 0.10.36/scared-on-light-pages.webp.
