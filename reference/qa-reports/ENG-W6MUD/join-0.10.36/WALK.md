@@ -39,8 +39,8 @@ Paint check, whole, ENG-W5H, on 7cd17cae3d: PASS, 6,546 builds of 103 stages. Wa
 
 Clip check, whole, on 6733617fef: our letters (ENG-W6LEAF) PASS, GitHub's (ENG-STEPFOOT) PASS; the tops of 45 story paintings, 180 looks, none with a straight edge.
 
-Still out on it: ENG-W6BASKET's walk through the scenes; a real phone.
+Walked by ENG-W6BASKET, the stories in the built game, 46 scenes, 262 pictures upright and 262 sideways: GOOD. Checked by nobody: a real phone, iPhone's Safari, sound by ear.
 
 ## The offer on top: 23a436a817718f0117bd6b6860258fa432db2855 = 6733617fef + seven close-up pages (ART-W6, 8e68817aca)
 
-Page against page: 7 of 7 the same size in px, 0.1 % of a page changed at the most, outlines 0.01 % at the most: no new clip check, by the lead's rule. Types, build, all quick gates, frontcheck PASS; the 45 test files 45 of 45. Out: ENG-W6BASKET's look at the sad and sob pages. The lead takes it only if it is all green.
+Page against page: 7 of 7 the same size in px, 0.1 % of a page changed at the most, outlines 0.01 % at the most: no new clip check, by the lead's rule. Types, build, all quick gates, frontcheck PASS; the 45 test files 45 of 45. Walked by ENG-W6BASKET, 82 pictures upright and 81 sideways, all 21 sad pages among them: GOOD, and the one they would ship. So it is all green; the lead chooses.
