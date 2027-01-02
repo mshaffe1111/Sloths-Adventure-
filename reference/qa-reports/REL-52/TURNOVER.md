@@ -1,4 +1,4 @@
-# REL-52, the release lane: turnover note (1-1-2027, 4:59 PM ET)
+# REL-52, the release lane: turnover note (1-1-2027, 7:32 PM ET)
 
 ## Where things stand
 - **0.10.27, "Everybody to bed (8-7 and 8-8)"**, PR #104, merged 12-26 4:47 PM, main `b0cafde91458c9e906c05f05bcfc17f74ac251ad` (its tree is the tested `59f8dc8d1`). APK `sloths-adventure-0.10.27-72.apk` out 4:52 PM, checked. Website: publish run 52013451198 green, gh-pages `af55e195a` 5:55 PM holds 0.10.27 and every file its stage list names; the last step, "pages build and deployment", success 6:17 PM: LIVE. Text: `next/PR-0.10.27.md`.
@@ -13,8 +13,8 @@
 - Before it: 0.10.26 PR #103 (`b1670be5fa1bc4610ffd698127ad79426233b890`), 0.10.25 PR #102, both 12-25.
 - For later, seen on 0.10.27 and 0.10.28: 8-8 fetches four sunrise pictures it never shows (417 KB); the clip check opens no World 8 stage by itself: 12-26 I put its judge on the end cards of 8-1, 8-2, 8-3, 8-4 and 8-6 on `7f130bdda`, no breach (`tools/release/cards.sh`; the same for 8-5, 8-9, 8-10 in 0.10.29); the lives sign's leaf stands slightly off the left edge upright at 390 px where a goal bar hangs (old).
 
-## NEXT STEP (1-1-2027, 4:59 PM ET)
-1. **Nothing is waiting to go out.** main and the website are 0.10.35; release-0.10.20 is main's tree and these papers on it. The next freeze is the lead's to call.
+## NEXT STEP (1-1-2027, 7:32 PM ET)
+1. **0.10.36 "Say cheese!" (the new home page, every menu new, 24 pages of How to Play) waits for Matt's word.** Nothing of it goes out before. main and the website are 0.10.35. The list for the hour: `next/HOUR-0.10.36.md`; the release text with its open places: `next/PR-0.10.36.draft.md`; What's New, read by the lead: `next/whatsnew-0.10.36.txt`; the version commit for either day: `next/version-0.10.36-*.patch`, laid by `tools/release/lay36.sh <shipping hash> <day>`. Candidates: `6733617fef9bde3b1f40a4d77c24d8b872b1a198`, or `23a436a817718f0117bd6b6860258fa432db2855` if all green.
 2. **The generator's stamp.** The 18 lists in `src/game/gen2/proven/` carry a hash of the generator and all it reaches (`node tools/engine/genStamp.mjs`). The version and What's New are not in it. Whatever does move it: `node tools/joinlists.mjs` (6 minutes), or CI is red and the levels start the slow way. `node tools/joinlists.mjs --check` says it in seconds: ask it on the final tree.
 3. Publish runs: nobody re-runs one; a red goes to the lead, who asks Matt.
 4. **The next release** (ENG-W6MUD's ROWS.md has the list): 0.10.36: the General (10-10), ENG-W6LEAF's story cast, ENG-STEPFOOT's halfway scenes, ENG-W6A's cut 1, the new front page and menus (`join-next/ROWS.md`).
