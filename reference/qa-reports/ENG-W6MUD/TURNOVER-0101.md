@@ -1,0 +1,19 @@
+# ENG-W6MUD, the joiner: turnover, Fri 1-1-2027, evening
+
+**0.10.36 = 23a436a817718f0117bd6b6860258fa432db2855**, chosen by the lead, on main 85371ac5ba. REL-52 lays the version commit on it. It waits for Matt: the new front page yes or no, and "push". No PR from me.
+What was checked, by whom, on which hash: join-0.10.36/WALK.md. Who did what: PLAN.md there. How the pieces met: join-next/ROWS.md.
+
+**If Matt says no to the front page:** tree A, 6b4f9ca49c9b477a42012cd2363b15815e0c995c, is the same without FRONT. Still to be laid on it: bf4ef873a0 (one test's stand), ART-W6's pages (c0d12a3def, then 8e68817aca pages-next: seven files). Then the whole list runs on it once; draw and paint look at levels, which are the same in both.
+
+**Mine in this release**
+- 9-5 and 9-7 with the pad and the keys: src/game/padGlass.ts, ThumbReader.keys (thumbs.ts); held by src/game/padOwners.test.ts on every level. A new piece that takes the thumbs is red there until it says how it is played.
+- The pause leaf, Skip tips and 1-1's offer hear the finger: src/components/tapLift.ts. Inside menus and stories MENUS' menuTaps.ts does it: never both on one button.
+- tools/testlink/padreal.mjs plays a level on the shipping build with the pad (--keys, --switch, --taps).
+
+**Left over, none of it holds the release**
+- padreal.mjs sometimes lifts a finger that is up already; the browser says "Must send a TouchStart first" and the tool ends with 1 though he is at the exit.
+- tools/menus/testsfor.mjs (t-menus 30c6cef4a9): names the tests a changed component reaches; to come after 0.10.36, with the rule that tests which read the source as text always run.
+- wholeLevel.ts --write leaves a picture's name in stageFiles.json when no level asks for it any more.
+- The stamp carries Dot's words: a changed line in dotLinesData.ts writes the 18 kept lists of Worlds 1 to 3 anew (about 10 minutes, letter for letter the same but for the stamp).
+- To-dos inside green tests, both on main: chaseBots.test.ts (passes now), w1Arc19.test.ts (R-165.312).
+- Checked by nobody: a real phone, iPhone's Safari, sound by ear.
