@@ -1,0 +1,20 @@
+old 360x640 1-1 stands | comes 0 ms after the level's start, can be read 3948 ms  | over him 233 pictures
+old 360x640 1-1 runs at once | comes 0 ms after the level's start, can be read 3957 ms | he is 0 px on as it comes, 584 as it goes, hearts 5 | over him 234 pictures
+old 360x640 3-1 stands | comes 0 ms after the level's start, can be read 3949 ms  | over him 229 pictures
+old 360x640 3-1 runs at once | comes 0 ms after the level's start, can be read 3939 ms | he is 0 px on as it comes, 957 as it goes, hearts 5 | over him 230 pictures
+old 360x640 5-1 stands | comes 0 ms after the level's start, can be read 3914 ms  | over him 100 pictures
+old 360x640 5-1 runs at once | comes 0 ms after the level's start, can be read 3914 ms | he is 0 px on as it comes, 1009 as it goes, hearts 5 | over him 204 pictures
+old 360x640 6-4 stands | comes 0 ms after the level's start, can be read 3861 ms  | over him 117 pictures
+old 360x640 6-4 runs at once | comes 0 ms after the level's start, can be read 3896 ms | he is 0 px on as it comes, 286 as it goes, hearts 5 | over him 217 pictures
+old 360x640 2-10 stands | comes 0 ms after the level's start, can be read 4454 ms  | over him 0 pictures
+old 360x640 2-10 runs at once | comes 0 ms after the level's start, can be read 4459 ms | he is 0 px on as it comes, 432 as it goes, hearts 5 | over him 0 pictures
+old 844x390 1-1 stands | comes 0 ms after the level's start, can be read 3926 ms  | over him 0 pictures
+old 844x390 1-1 runs at once | comes 0 ms after the level's start, can be read 3885 ms | he is 0 px on as it comes, 584 as it goes, hearts 5 | over him 159 pictures
+old 844x390 3-1 stands | comes 0 ms after the level's start, can be read 3940 ms  | over him 0 pictures
+old 844x390 3-1 runs at once | comes 0 ms after the level's start, can be read 3949 ms | he is 0 px on as it comes, 957 as it goes, hearts 5 | over him 140 pictures
+old 844x390 5-1 stands | comes 0 ms after the level's start, can be read 3927 ms  | over him 0 pictures
+old 844x390 5-1 runs at once | comes 0 ms after the level's start, can be read 3858 ms | he is 0 px on as it comes, 1009 as it goes, hearts 5 | over him 149 pictures
+old 844x390 6-4 stands | comes 0 ms after the level's start, can be read 3916 ms  | over him 121 pictures
+old 844x390 6-4 runs at once | comes 0 ms after the level's start, can be read 3805 ms | he is 0 px on as it comes, 286 as it goes, hearts 5 | over him 217 pictures
+old 844x390 2-10 stands | comes 0 ms after the level's start, can be read 4438 ms  | over him 0 pictures
+old 844x390 2-10 runs at once | comes 0 ms after the level's start, can be read 4437 ms | he is 0 px on as it comes, 730 as it goes, hearts 5 | over him 178 pictures

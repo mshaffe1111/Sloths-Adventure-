@@ -19,8 +19,8 @@ for (const [how, width, height] of SIZES) {
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await page.addInitScript(() => { for (let w = 1; w <= 10; w++) { for (let m = 1; m <= 10; m++) localStorage.setItem(`sloth_lvl_${w}-${m}`, JSON.stringify({ completed: true, stars: 2, highScore: 12340, bestTime: 143 })); for (const k of ['w', 'm', 'g', 'n']) localStorage.setItem(`sloth_story_${k}${w}`, '1'); } });
   await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 200000 });
-  await page.waitForSelector('.ttl-leaf', { timeout: 200000 }); await page.waitForTimeout(1500);
-  await page.locator('.ttl-leaf').first().evaluate((e) => e.click()); await page.waitForTimeout(900);
+  await page.waitForSelector('.fr-door', { timeout: 200000 }); await page.waitForTimeout(1500);
+  await page.locator('.fr-door').first().evaluate((e) => e.click()); await page.waitForTimeout(900);
   if (await page.locator('.mp-card').count()) await page.locator('.mp-row button').nth(1).evaluate((e) => e.click());
   await page.waitForSelector('.wm-card', { timeout: 30000 }); await page.waitForTimeout(1500); await page.evaluate(() => document.fonts.ready);
   // (the stills first: the measuring writes over the card's own words, and React then no longer finds them)

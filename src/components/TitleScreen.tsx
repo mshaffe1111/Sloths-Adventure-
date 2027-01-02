@@ -1,41 +1,19 @@
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { TITLE_WORLDS, TitleScene, type TitleSceneHandle } from './title/TitleScene.tsx';
-import { CarvedLogo, carvedLogoReady } from './title/CarvedLogo.tsx';
+import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { playPair } from './title/pairLife.ts';
+import { front, type FrontDoing } from '../front/link.ts';
 import { homeScreenTipDue, markHomeScreenTip } from '../game/fullscreen.ts';
 import { SaveLoadDialog } from './SaveLoadDialog.tsx';
 import { NewGameDialog } from './NewGameDialog.tsx';
 import { TitleSettings } from './TitleSettings.tsx';
-import { TitleUpdate } from './UpdateControls.tsx';
+import { useTitleUpdate } from './UpdateControls.tsx';
 import { HowToPlay, howToSeen, markHowToSeen } from './HowToPlay.tsx';
 import { ModePick } from './ModePick.tsx';
 import { nextStartStep } from './startFlow.ts';
 import { modeChosen } from '../game/difficulty.ts';
-import { APP_VERSION, BUILD_TIME, formatBuildDay, formatBuildTime } from '../game/version.ts';
+import { BUILD_TIME, formatBuildTime } from '../game/version.ts';
 import { sound } from '../game/audio.ts';
-import { UI_KIT_URL } from './icons/index.tsx';
-import { PaintedIcon, paintedUrl } from './icons/PaintedIcon.tsx';
 import type { SkillId } from '../game/skills.ts';
 import { testUnlockOn, setTestUnlock, nextTapRun, UNLOCK_TAPS } from '../game/testUnlock.ts';
-import { bootDone, bootProgress, bootShowing, fontsReady, waitForAll } from '../game/boot.ts';
-
-/** the painted pieces the title draws (layout B): decoded before it shows, so nothing pops in after the logo */
-/** the painted satchel on its leaf (HF, 2026-11-01: tools/art/satchelcut.py) */
-const SATCHEL_ART = new URL('../assets/ui/satchel.webp', import.meta.url).href;
-const TITLE_ART = [
-  UI_KIT_URL,
-  new URL('../assets/ui/sign-big.webp', import.meta.url).href,
-  new URL('../assets/ui/leaf-token.webp', import.meta.url).href,
-  new URL('../assets/ui/satchel.webp', import.meta.url).href,
-  // the painted objects on the leaves, the corner and the sign (icons-painted, 2026-11-01)
-  ...(['map', 'story', 'howto', 'sound', 'gear', 'play', 'star', 'close', 'restart'] as const).map((n) => paintedUrl(n) ?? ''),
-].filter(Boolean);
-const decodeArt = (url: string): Promise<void> => {
-  if (typeof Image === 'undefined') return Promise.resolve();
-  const im = new Image();
-  im.src = url;
-  return im.decode().catch(() => undefined);
-};
-
 
 export interface ResumeInfo {
   /** "World 2 · Sunlit Riverbank" */
@@ -75,13 +53,9 @@ interface TitleScreenProps {
 }
 
 /**
- * How the title comes on (2026-10-28). The first time, the splash (index.html) stays up until the fonts, the first painting and both
- * sloths are all here, then fades as the whole title arrives together: the painting settles in, the letters of the logo drop one by
- * one, the ribbon unfurls, the two of them hop onto their log and the buttons come up in turn. Coming back to it later, the same
- * entrance plays, quicker. Leaving it, the buttons and the logo step away before the next screen comes on.
+ * The front page's doings. The page itself (its picture, its name, its buttons) is src/front/front.ts, which stood there before any of
+ * this was loaded and stays behind it: here is what its buttons do, the pop-ups over it, and the living pair.
  */
-type Phase = 'wait' | 'arrive' | 'leave';
-
 export const TitleScreen: React.FC<TitleScreenProps> = ({
   onStartGame,
   onOpenMap,
@@ -112,38 +86,13 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const [pickThen, setPickThen] = useState<null | (() => void)>(null);
   const updated = formatBuildTime(BUILD_TIME);
 
-  // ---- the entrance ----
-  const scene = useRef<TitleSceneHandle>(null);
-  const [phase, setPhase] = useState<Phase>('wait');
-  /** the name has been carved: the buttons come up */
-  const [named, setNamed] = useState(false);
-  const [cold] = useState(() => bootShowing());
-  useEffect(() => {
-    let live = true;
-    const go = () => {
-      if (!live) return;
-      bootDone();
-      scene.current?.arrive();
-      setPhase('arrive');
-    };
-    void waitForAll({
-      checks: [() => !!scene.current?.ready(), carvedLogoReady],
-      promises: [fontsReady(), ...TITLE_ART.map(decodeArt)],
-      // the first time, as long as the splash may wait; coming back, everything is already here
-      ms: cold ? 15000 : 1500,
-      onProgress: (p) => bootProgress(0.3 + 0.7 * p),
-    }).then(go);
-    return () => {
-      live = false;
-    };
-  }, [cold]);
   const leaving = useRef(false);
   /** step away (the logo and the buttons go), then go on to the next screen */
   const leave = (then: () => void) => {
     if (leaving.current) return;
     leaving.current = true;
     const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    setPhase('leave');
+    front()?.leave();
     window.setTimeout(then, reduced ? 60 : 240);
   };
 
@@ -208,90 +157,37 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  const update = useTitleUpdate();
+  const doings: Record<FrontDoing, () => void> = {
+    start, map: () => goOn(onOpenMap, true), story: () => leave(onViewStory), satchel: () => leave(onOpenSatchel), howto: () => setHowOpen(true),
+    sound: onToggleMute, settings: () => setMenuOpen(true), check: update.check, refresh: update.refresh,
+  };
+  const live = useRef({ doings, covered });
+  live.current = { doings, covered };
+  // (before the first paint: whoever comes back sees the whole page at once)
+  useLayoutEffect(() => {
+    const page = front(), act = (d: FrontDoing) => live.current.doings[d]();
+    page?.refresh();
+    page?.show();
+    page?.connect(act);
+    const rest = playPair(() => live.current.covered);
+    return () => {
+      rest();
+      page?.disconnect(act);
+      // (the next screen is laid over it first: no gap between them)
+      requestAnimationFrame(() => { if (!document.querySelector('[data-title]')) page?.hide(); });
+    };
+  }, []);
+  useLayoutEffect(() => front()?.cover(covered), [covered]);
+  useLayoutEffect(() => front()?.say({ muted: isMuted, wait: waiting, check: update.words, fresh: update.ready }), [isMuted, waiting, update.words, update.ready]);
+
   return (
-    <div className={`gx2 select-none gx2-${phase}${cold ? '' : ' gx2-back'}${named ? ' gx2-named' : ''}${covered ? ' gx2-covered' : ''}`}>
-      <TitleScene ref={scene} worlds={TITLE_WORLDS} hold={13} stageSelector=".gx2-stage" floorSelector=".ttl-ver-side .ttl-ver" dim={covered} />
-
-      <div className="gx2-ui">
-        {/* the corner: sound and Settings, small and out of the way (layout B, Matt 2026-10-30) */}
-        <div className="gx2-top">
-          <button
-            type="button"
-            onClick={onToggleMute}
-            className={`ttl-token bare${waiting ? ' wait' : ''}`}
-            aria-pressed={isMuted}
-            aria-label={isMuted ? 'Sound off' : waiting ? 'Tap for sound' : 'Sound on'}
-            title={isMuted ? 'Sound off' : waiting ? 'Tap for sound' : 'Sound on'}
-          >
-            <PaintedIcon name={isMuted ? 'mute' : 'sound'} size="100%" />
-          </button>
-          <button type="button" onClick={() => setMenuOpen(true)} className="ttl-token bare" aria-label="Settings" data-menu="true">
-            <PaintedIcon name="gear" size="100%" />
-          </button>
-        </div>
-
-        <div className="gx2-logo">
-          <CarvedLogo go={phase === 'arrive'} onName={() => setNamed(true)} />
-          <span className="gx2-glint g1" aria-hidden="true" />
-          <span className="gx2-glint g2" aria-hidden="true" />
-          <span className="gx2-glint g3" aria-hidden="true" />
-        </div>
-        <div className="gx2-stage">
-          <div className="ttl-ver-side">
-            <TitleUpdate version={APP_VERSION} day={formatBuildDay(BUILD_TIME)} />
-          </div>
-        </div>
-
-        {/* one big trail sign to play, and under it, tucked close as one group, three leaf tokens */}
-        <div className="gx2-post">
-          {/* upright: on the log, just above the sign (the pair stand higher on it) */}
-          <div className="ttl-ver-up">
-            <TitleUpdate version={APP_VERSION} day={formatBuildDay(BUILD_TIME)} />
-          </div>
-          <button type="button" data-start="true" onClick={start} className="ttl-play" style={{ ['--i' as string]: 0 }}>
-            <span className="ttl-play-t">
-              <PaintedIcon name="play" size={34} />
-              {resume ? 'CONTINUE' : 'START ADVENTURE'}
-            </span>
-            {resume && (
-              <span className="ttl-play-s">
-                {resume.stage} <i>·</i> {resume.stars} <PaintedIcon name="star" size={16} className="ttl-star" />
-              </span>
-            )}
-          </button>
-          <div className="ttl-leaves">
-            <button type="button" onClick={() => goOn(onOpenMap, true)} className="ttl-leaf" style={{ ['--i' as string]: 1 }}>
-              <span className="ttl-leaf-ic">
-                <PaintedIcon name="map" size="118%" className="ttl-obj" />
-              </span>
-              World Map
-            </button>
-            <button type="button" onClick={() => leave(onViewStory)} className="ttl-leaf" style={{ ['--i' as string]: 2 }}>
-              <span className="ttl-leaf-ic">
-                <PaintedIcon name="story" size="118%" className="ttl-obj" />
-              </span>
-              Story
-            </button>
-            <button type="button" onClick={() => leave(onOpenSatchel)} className="ttl-leaf ttl-leaf-satchel" style={{ ['--i' as string]: 3 }}>
-              <span className="ttl-leaf-ic">
-                <img src={SATCHEL_ART} alt="" className="ttl-satchel" />
-              </span>
-              Satchel
-            </button>
-            <button type="button" onClick={() => setHowOpen(true)} className="ttl-leaf" style={{ ['--i' as string]: 4 }}>
-              <span className="ttl-leaf-ic">
-                <PaintedIcon name="howto" size="118%" className="ttl-obj" />
-              </span>
-              How to Play
-            </button>
-          </div>
-        </div>
-        {creditMsg && !menuOpen && (
-          <span className="fixed left-1/2 top-14 z-[70] -translate-x-1/2 whitespace-nowrap rounded-full bg-black/70 px-4 py-1.5 text-sm text-amber-200" role="status">
-            {creditMsg}
-          </span>
-        )}
-      </div>
+    <div data-title="true">
+      {creditMsg && !menuOpen && (
+        <span className="fixed left-1/2 top-14 z-[70] -translate-x-1/2 whitespace-nowrap rounded-full bg-black/70 px-4 py-1.5 text-sm text-amber-200" role="status">
+          {creditMsg}
+        </span>
+      )}
 
       {fsTip && (
         <div className="gx2-tip" role="note">

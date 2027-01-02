@@ -14,6 +14,7 @@ import { DOT_HELP_LABEL, dotHelp, setDotHelp, type DotHelp } from '../game/dotGu
 import { dotSaid } from '../game/dotGuide.ts';
 import { hearTipsAgain } from '../game/dotMemory.ts';
 import { DotFace } from './DotFace.tsx';
+import { VolumeBar } from './VolumeBar.tsx';
 import { PaintedIcon, paint, type AnyIcon } from './icons/PaintedIcon.tsx';
 
 /** "Dot's help" (the new look): Help / Tips / Quiet, "Hear Dot's tips again", and her last three lines under it */
@@ -206,6 +207,9 @@ function Seg<T extends string>({ value, options, onPick }: { value: T; options: 
   );
 }
 
+/** how far the touch can be set: from 75% to 135%, in steps of 5 */
+const SENS_LOW = 0.75, SENS_HIGH = 1.35;
+
 /** how a touch screen controls the game: the whole screen, or a drawn thumb pad with Jump / Punch / Kick buttons (flippable for left-handers) */
 export const ControlsSetting: React.FC = () => {
   const [style, setStyle] = React.useState<ControlStyle>(() => controlStyle());
@@ -300,30 +304,17 @@ export const ControlsSetting: React.FC = () => {
         </div>
       )}
       {style === 'screen' && (
-        <div className="pm-sound-h" style={{ marginTop: 8 }}>
-          <span className="pm-polish-note" style={{ margin: 0 }}>
-            Sensitivity
-          </span>
-          <span className="flex items-center gap-2">
-            <input
-              type="range"
-              min={0.75}
-              max={1.35}
-              step={0.05}
-              value={sens}
-              aria-label="Touch sensitivity"
-              style={{ width: 120, accentColor: '#10b981' }}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                setTouchSensitivity(v);
-                setSens(v);
-              }}
-            />
-            <span className="pm-polish-note" style={{ margin: 0, minWidth: 34, textAlign: 'right' }}>
-              {Math.round(sens * 100)}%
-            </span>
-          </span>
-        </div>
+        <VolumeBar
+          id="touch-sens"
+          label="Sensitivity"
+          value={(sens - SENS_LOW) / (SENS_HIGH - SENS_LOW)}
+          said={`${Math.round(sens * 100)}%`}
+          onChange={(share) => {
+            const v = Math.round((SENS_LOW + share * (SENS_HIGH - SENS_LOW)) * 20) / 20;
+            setTouchSensitivity(v);
+            setSens(v);
+          }}
+        />
       )}
       {style === 'screen' && (
         <div className="pm-sound-h" style={{ marginTop: 8 }}>

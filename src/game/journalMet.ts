@@ -52,6 +52,19 @@ export const ROAD_STAGES = {
   smoke_one: ['9-7'],
   light_behind: ['9-8'],
   hopping_sock: ['9-9'],
+  // (1-1-2027, W8-PITCH-1: whoever still had no card)
+  reed_little_ones: ['2-3'],
+  reed_heron: ['2-3'],
+  frog_line: ['3-3'],
+  old_thorn: ['3-5'],
+  lonely_bat: ['3-9'],
+  cave_salamander: ['3-9'],
+  collared_cub: ['3-9'],
+  patient_turtles: ['6-3', '6-9'],
+  great_stone_bird: ['7-2'],
+  seven_lights: ['8-4'],
+  light_sleepers: ['8-8'],
+  door_moths: ['8-9'],
 } as const satisfies Record<string, readonly string[]>;
 export type RoadId = keyof typeof ROAD_STAGES;
 export const ROAD_IDS = Object.keys(ROAD_STAGES) as RoadId[];

@@ -2,7 +2,8 @@
  * thumbs — A MODE THAT OWNS BOTH THUMBS (ENG-W7DIG, shared with ENG-W6LEAF). The touch layer (touchGestures.ts) has one switch: while
  * somebody owns the thumbs (InputEngine.takeThumbs), every finger goes straight to its reader, and the usual slides, flicks and taps say
  * nothing at all. The owner reads its own meaning: a carved picture one way of four (FourWay, below), a climb a hand for each thumb. With
- * no owner the touch layer is exactly as it was. The keys and pads are not touched by it: they go on writing input.state.
+ * no owner the touch layer is exactly as it was. The drawn pad steps aside for him in the same way (padGlass.ts), all but for the one who reads four ways. The keys and gamepads go on writing input.state: an owner who is to be
+ * played with them reads them too (`keys`), or says that Jump is a finger (`touched`); padOwners.test.ts asks it of every one that stands in a level.
  *
  * To own them: `input.takeThumbs(reader)` as your mode opens and `input.takeThumbs(null)` as it closes. A finger already on the glass as it
  * opens comes to the reader with its next move (a `down` where it is, then the `move`). A finger still down as it closes is dead till it
@@ -19,9 +20,23 @@ export interface ThumbReader {
   readonly wantsOld?: true;
   /** it reads four ways and a tap and nothing else: the drawn pad shows that (PadController.tsx) */
   readonly four?: true;
-  /** THE WHOLE GLASS IS ONE QUESTION, any finger anywhere (ENG-SWIM): is one down now, the keys' not counted (KEY_THUMB). So the drawn pad steps aside and hands every finger over, and Jump on the keys is a finger too
+  /** THE WHOLE GLASS IS ONE QUESTION, any finger anywhere (ENG-SWIM): is one down now, the keys' not counted (KEY_THUMB). So Jump on the keys is a finger too
    *  (inputEngine.ts askKeys) */
   touched?(): boolean;
+  /** what the keys (or a gamepad) hold now, `dt` s after the last look (0: a key has just gone down or up). He reads his own meaning from it, and his legs hear nothing of them while he is the owner. What was held already as he
+   *  took them, or as every input was dropped, has to be pressed anew (ENG-W6MUD) */
+  keys?(held: KeysHeld, dt: number): void;
+}
+/** (`up`: an arrow up or Jump) */
+export interface KeysHeld { readonly left: boolean; readonly right: boolean; readonly up: boolean; readonly down: boolean; readonly jump: boolean }
+/** which of them went down since the last look. The first look after `reset` only sees what a gamepad holds still (it says so every frame); but a key just gone down (`dt` 0) is a press, though nobody had looked yet */
+export class KeyPresses {
+  private was: KeysHeld | null = null;
+  since(h: KeysHeld, dt: number): Partial<KeysHeld> {
+    const w = this.was ?? (dt ? h : null); this.was = { ...h };
+    return { left: h.left && !w?.left, right: h.right && !w?.right, up: h.up && !w?.up, down: h.down && !w?.down, jump: h.jump && !w?.jump };
+  }
+  reset() { this.was = null; }
 }
 
 /** the finger the keys are, to a reader of the whole glass */

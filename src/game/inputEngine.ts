@@ -146,12 +146,21 @@ export class InputEngine {
   /** a reader of the whole glass (ThumbReader.touched), every step: Jump on the keys, or one held for him after a pause in mid-air (carry), is a finger down; the first real finger ends the carry. Is it held at all?
    *  (ENG-SWIM) */
   public askKeys(t: number): boolean {
+    if (this.thumbs?.keys) { this.tellKeys(Math.max(0, Math.min(0.1, (t - this.keysAt) / 1000))); this.keysAt = t; return false; }
     const r = this.thumbs, on = !!r?.touched && this.state.jumpHeld;
     if (on && this.carried && r.touched!()) { this.dropCarry(); return true; }
     if (on !== this.keyDown) { this.keyDown = on; if (on) r!.down(KEY_THUMB, 0, 0, t); else r?.up(KEY_THUMB, t); }
     return on || !!r?.touched?.();
   }
   private keyDown = false;
+  /** ... and one that reads the keys by itself (ThumbReader.keys): at every step, and the moment a key goes down or up, so that none is too short to be heard (ENG-W6MUD). The press is his: no jump comes of it */
+  private tellKeys(dt: number) {
+    const q = this.state, r = this.thumbs;
+    if (!r?.keys) return;
+    r.keys({ left: q.left, right: q.right, up: q.up || q.jumpHeld, down: q.down, jump: q.jumpHeld }, dt);
+    q.jumpPressed = false; this.jumpBufferTimer = 0;
+  }
+  private keysAt = 0;
   /** the drawn pad registers here: somebody owns the thumbs from now on, or (null) nobody does (PadController.tsx) */
   public onThumbs: ((reader: ThumbReader | null) => void) | null = null;
   /** a carved picture's way now (pictures/pictureRun.ts): its thumb's (FourWay), else the keys' or the pad's, the newest one held */
@@ -349,6 +358,7 @@ export class InputEngine {
       this.megaBufferTimer = 0.14;
       this.state.layerSwitchPressed = true;
     }
+    this.tellKeys(0);
   };
 
   private handleKeyUp = (e: KeyboardEvent) => {
@@ -362,6 +372,7 @@ export class InputEngine {
     }
     if (key === 'ArrowDown' || key === 'KeyS') this.state.down = false;
     if (key === 'KeyL' || key === 'ShiftLeft' || key === 'ShiftRight') this.setHold('keys', false);
+    this.tellKeys(0);
   };
 
   /**

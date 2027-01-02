@@ -17,6 +17,7 @@
  * Every wall that is laid goes through tools/engine/flipwall.mjs (solve: can, and `stuck` 0): flipStep.test.ts.
  * Run by pieces/flipPiece.ts, laid by direct/lay.ts Beat.flips.
  */
+import { KeyPresses, type KeysHeld } from './thumbs.ts';
 export const FLIP = {
   /** a step (px): how wide, how deep */
   w: 94, thin: 24,
@@ -547,5 +548,13 @@ export class FlickThumb {
     this.onFlick(dx / d, dy / d);
   }
   up(id: number) { if (id === this.id) { this.id = this.said = null; this.back = false; } }
-  reset() { this.id = this.said = null; this.back = false; }
+  reset() { this.id = this.said = null; this.back = false; this.pressed.reset(); }
+  /** THE KEYS (ENG-W6MUD): an arrow pressed is a flick its way, and with another held one between the two: Left held and Up pressed again and again climbs to the left. Jump is Up. Left and Up together are one (FlickPair) */
+  keys(h: KeysHeld, dt: number) {
+    const q = this.pressed.since(h, dt);
+    if (!q.left && !q.right && !q.up && !q.down) return;
+    const x = Number(h.right) - Number(h.left), y = Number(h.down) - Number(h.up);
+    if (x || y) this.onFlick(x && y ? 0.66 * x : x, x && y ? 0.75 * y : y);
+  }
+  private readonly pressed = new KeyPresses();
 }

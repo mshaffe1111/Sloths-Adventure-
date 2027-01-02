@@ -49,9 +49,9 @@ async function about() {
   for (const [ori, W, H] of SIZES) for (const save of ['fresh', 'old']) {
     const p = await open(ori, W, H, save);
     await p.goto(`${base}/?lessons=off`, { timeout: 300000 });
-    await p.locator('.ttl-play').waitFor({ state: 'visible', timeout: 300000 });
+    await p.locator('.fr-play').waitFor({ state: 'visible', timeout: 300000 });
     await sleep(2500);
-    await p.locator('.ttl-token[aria-label="Settings"]').first().evaluate((e) => e.click());
+    await p.locator('.fr-token[aria-label="Settings"]').first().evaluate((e) => e.click());
     await sleep(600);
     await p.locator('.st-tab[aria-label="About"]').evaluate((e) => e.click());
     await sleep(600);
@@ -186,9 +186,9 @@ async function satchel() {
   for (const [ori, W, H] of SIZES) {
     const p = await open(ori, W, H, 'old');
     await p.goto(`${base}/?lessons=off`, { timeout: 300000 });
-    await p.locator('.ttl-play').waitFor({ state: 'visible', timeout: 300000 });
+    await p.locator('.fr-play').waitFor({ state: 'visible', timeout: 300000 });
     await sleep(2500);
-    await p.locator('.ttl-leaf-satchel').first().evaluate((e) => e.click());
+    await p.locator('[data-do=satchel]').first().evaluate((e) => e.click());
     await sleep(800);
     await p.locator('.sh-tab:has-text("Finds")').first().evaluate((e) => e.click());
     await sleep(600);

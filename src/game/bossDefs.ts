@@ -320,13 +320,13 @@ export const BOSS_TIPS: Record<number, string> = {
   1: 'He is only so long. Go round him.',
   2: 'Get on his back. Mind his mouth.',
   3: 'He guards the dark. He cannot leave a light alone.',
-  4: 'The Sky Sovereign looks down on everybody. Step out of her shadow, ride the wind she leaves up on your open leaf, and come down on her back. She has never had anybody above her.',
+  4: "Nobody has ever been above her. Ride her own wind up.",
   5: 'Be where the cup is going.',
   6: 'He pokes up at your feet. Keep a fruit in between.',
   7: 'He does what you did, only later. Do it, and be gone.',
   8: 'Three nights, three pages. She only wants to stay awake.',
   9: 'Send them back. Let the last one come.',
-  10: 'General Iron-Claw is the last giant. Jump his shocks and clubs, dodge the lightning columns, let him crash into a wall, then hit whatever glows: head, pauldron, mouth, foot, knuckles, cape, or belly.',
+  10: 'The last one. Wait for the red glow, get out of the way, then hit back.',
 };
 
 BOSS_TIPS[11] = 'Nibble through the thorns. When his eyes go red, back to the old roots.';

@@ -2,7 +2,7 @@ import { setPick11 } from './game/testlink1_1.ts';
 import { loadSeedList, seedListSettled } from './game/gen2/seedList.ts';
 import { handleBack } from './components/nav/backStack.ts';
 import { PerfReadout } from './components/PerfReadout.tsx';
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import type { GameScreen, LevelConfig, BossEntity } from './game/types.ts';
 import { generateAllLevels } from './game/worldsData.ts';
 import { mergeBest, type StageBest } from './game/stageBest.ts';
@@ -45,6 +45,7 @@ import { StagePanel } from './components/StagePanel.tsx';
 import { FIND_BY_ID, allFound, loadFinds, saveFinds, withFind } from './game/finds.ts';
 import { THORNBARK_LEVEL, gateFound, hasThornHeart, markGateFound, markThornHeart, maxHearts } from './game/secret.ts';
 import { warmHeroAtlas } from './game/heroSprite.ts';
+import { everyLevelAsks, everyLevelAsksDot } from './game/everyLevelAsks.ts';
 import { BADGES, award, evaluate, type BadgeDef, type BadgeStore, type StageStats, recordStage } from './game/badges.ts';
 import { anyCakeEaten, forgetCakes } from './game/w5Kit.ts';
 import { loadBadgeStore, saveBadgeStore, loadCosmetic, saveCosmetic, type CosmeticChoice } from './game/badgeStore.ts';
@@ -68,16 +69,19 @@ import { FeelPairClock } from './components/FeelPairClock.tsx';
 import { ctestEnabled, isCtestStage, markCtestPlayed, recorder } from './game/playRecorder.ts';
 import { guardBack } from './game/backGuard.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn, stageTitle } from './game/extraStages.ts';
-import { midSceneAfter } from './game/midScene.ts';
+import { gateAfter, midSceneAfter, noteAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
 import { cardWaits, PICTURES_MS, watchPictures, whenPicturesIn } from './game/pictureHold.ts';
-import { askList, fetchNext, fetchWhilePlaying, leaveLine, openFirst } from './game/nextFiles.ts';
-import { holdLine, lineAhead } from './audio/line.ts';
+import { askList, fetchNext, fetchWhilePlaying, leaveLine, noPrologue, openFirst } from './game/nextFiles.ts';
+import { openingFiles } from './game/storyOpening.ts'; // (ENG-W6LEAF)
+import { withWorldPlate } from './game/plateData.ts';
+import { holdLine, lineAhead, lineFree, lineHeld } from './audio/line.ts';
 import { warmLateClips } from './game/heroClips.ts';
 import { isEnding, medalCardMay, medalsFiled, medalsKept } from './components/medalShow.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
 import { bootDone } from './game/boot.ts';
+import { front } from './front/link.ts';
 import { keepScreenOn, nativeApp } from './game/appShell.ts';
 import { ConfirmDialog } from './components/nav/Nav.tsx';
 import { ScreenVeil, STAGE_LIVE_EVENT } from './components/ScreenVeil.tsx';
@@ -209,6 +213,9 @@ export default function App() {
       cleared,
     };
   }, [allLevels, resumeLevel]);
+
+  // (the front page reads the save itself, src/front/state.ts: told whenever a result was written, before it is painted again)
+  useLayoutEffect(() => front()?.refresh(), [allLevels]);
 
   /**
    * the game in storage was just replaced (a save file loaded) or cleared (New Game): re-read every state kept from it, and forget the
@@ -549,6 +556,7 @@ export default function App() {
   // a stage is starting: the menus' own big pictures go (title/TitleScene.tsx letTitleGo; they fade back in over their soft copy)
   useEffect(() => {
     if (screen === 'playing') letTitleGo();
+    else if (screen !== 'paused') void front()?.wake();
   }, [screen]);
   // Update body dataset state for CSS and accessibility hooks
   useEffect(() => {
@@ -572,7 +580,7 @@ export default function App() {
     else if (!storyScreen(screen)) sound.setAmbient(null);
   }, [screen, activeLevel, musicSalt]);
 
-  // the opening splash waits for the title's pictures; any other first screen (a link straight into a stage) lets it go at once
+  // the front page stands from the first moment (index.html); any other screen has it step aside
   useEffect(() => {
     if (screen !== 'title') bootDone();
   }, [screen]);
@@ -631,7 +639,7 @@ export default function App() {
         setScreen('world_map');
       }
     } else if (screen === 'world_map') setScreen('title');
-    else if (screen === 'title' && !document.querySelector('.pm-scrim, .ui-scrim, .nv-scrim')) setAskLeave(true);
+    else if (screen === 'title' && !document.querySelector('.mf-scrim, .ui-scrim')) setAskLeave(true);
     else esc();
   };
   // the Android app keeps the screen on only while a stage is played; a menu, the map, a story, a find's reader or the help offer lets
@@ -686,7 +694,7 @@ export default function App() {
         e.preventDefault();
         return;
       }
-      if (e.code === 'KeyM' && !e.repeat && !document.querySelector('.ui-scrim') && (screen === 'playing' || screen === 'paused' || screen === 'title')) {
+      if (e.code === 'KeyM' && !e.repeat && !document.querySelector('.ui-scrim, .mf-scrim textarea') && (screen === 'playing' || screen === 'paused' || screen === 'title')) {
         handleToggleMute();
         return;
       }
@@ -817,7 +825,12 @@ export default function App() {
     // (its files too, whatever world it is in: nothing is decoded, nextFiles.ts)
     const ready = (lvl: LevelConfig, make: boolean) => void fetchNext(lvl.id).then((all) => { if (all && make) void preloadStage(lvl, canvasRef.current, inPlay); });
     if (screen === 'victory' && nextStage && !ctestEnabled()) ready(nextStage, nextStage.worldIndex === activeLevel.worldIndex);
-    else if ((screen === 'world_story' && !storyAfterClear.current) || screen === 'boss_intro') ready(activeLevel, true);
+    else if ((screen === 'world_story' && !storyAfterClear.current) || screen === 'boss_intro') {
+      // (the story before it opens first: its painting had the line to itself by storyOpening.ts, and the level's files came in beside it here. 6-10's was in after 11 s and Pokey after 27; ENG-STEPFOOT, 1-1)
+      let on = true;
+      void lineFree(20000).then(() => { if (on) ready(activeLevel, true); });
+      return () => { on = false; };
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, activeLevel.id]);
 
@@ -917,7 +930,9 @@ export default function App() {
     cardUp(lvl.id, inPlay, () => { launchSeq.current++; }); // (its end is the watch's: pictureHold.ts)
     whenPicturesIn(holdLine());
     stopAhead.current?.(); stopAhead.current = null;
-    const waited = cardWaits(), first = openFirst(lvl.id, PICTURES_MS - 8000, () => seq === launchSeq.current).then(() => waited(performance.now() - launchAt));
+    // (and first of all Pokey himself and what stands at his feet: a story before the level has stopped them on their way, and no level's list names them)
+    everyLevelAsks();
+    const waited = cardWaits(), first = openFirst(lvl.id, PICTURES_MS - 8000, () => seq === launchSeq.current).then(() => { everyLevelAsksDot(); waited(performance.now() - launchAt); });
     // (the mode this run is played on: a change in the menu applies from the next stage, so this is the one its results are kept with)
     startRun(lvl.id);
     // (the 'launch' moment, the lead 11-06: each phase from the tap to the first frame, so testers' real phones give the true split)
@@ -1041,7 +1056,7 @@ export default function App() {
             if (lvl.objectiveType === 'boss_lair') {
               // Boss defeated: play the defeat scene first
               setScreen('boss_defeat');
-            } else if (lvl.worldIndex === 1 && lvl.miniIndex === 1 && WORLD_STORIES[1] && !hasSeenFirstNote()) {
+            } else if (noteAfter(lvl) && WORLD_STORIES[1] && !hasSeenFirstNote()) {
               // the first stage is cleared: Dot arrives with Meeca's first note
               storyAfterClear.current = true;
               setScreen('world_story');
@@ -1054,7 +1069,7 @@ export default function App() {
               // (a stage that ends at the next one's door goes straight on into it, by its own story first: 4-9 at her door, then 4-10's
               //  intro, her line said there once; screenFlow.ts straightOnTo)
               startLevel(straightOnTo(lvl, generateAllLevels())!);
-            } else if (lvl.miniIndex === 9 && WORLD_GATE[lvl.worldIndex] && !hasSeenGateStory(lvl.worldIndex)) {
+            } else if (gateAfter(lvl) && WORLD_GATE[lvl.worldIndex] && !hasSeenGateStory(lvl.worldIndex)) {
               // at the fortress gate, Dot goes around to the cookhouse seam and leaves Flicker with him
               setScreen('world_gate');
             } else {
@@ -1225,18 +1240,29 @@ export default function App() {
   const nextStage = curStageIdx !== -1 && curStageIdx + 1 < allLevels.length ? allLevels[curStageIdx + 1] : null;
   const prevStage = curStageIdx > 0 ? allLevels[curStageIdx - 1] : null;
   // (and on the title, behind the opening story and in what comes between a level won and its card, once their own pictures are in: the level he goes on to, nextFiles.ts)
-  const between = screen === 'boss_defeat' || screen === 'world_mid' || screen === 'world_gate' || (screen === 'world_story' && storyAfterClear.current);
+  const between = screen === 'boss_defeat' || screen === 'world_mid' || screen === 'world_gate' || (screen === 'world_story' && storyAfterClear.current) || (screen === 'memory' && memoryPlay?.back === 'victory'), betweenNow = useRef(between);
+  betweenNow.current = between;
   const ahead = (between ? nextStage : null)?.id ?? resumeLevel.id;
+  // (a new player's first tap opens the prologue, before the level)
+  const prologue = screen === 'title' && resumeLevel.id === allLevels[0].id && !hasSeenWorldStory(1);
   useEffect(() => {
     if ((screen !== 'title' && screen !== 'story_cutscene' && !between) || ctestEnabled()) return;
     if (screen === 'story_cutscene') leaveLine();
+    if (!prologue) noPrologue(); // (ENG-W6LEAF)
     askList();
     lineAhead(true); // (the title's own extras after it: TitleScene.tsx)
     let t = 0;
-    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length) void fetchNext(ahead); else t = window.setTimeout(look, 500); };
-    t = window.setTimeout(look, 1000);
-    return () => window.clearTimeout(t);
-  }, [screen, ahead, between]);
+    // (what the page he reads has asked for is in)
+    const quiet = () => document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length && !lineHeld();
+    const first = prologue ? openingFiles(INTRO_PANELS.slice(0, 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, window.innerWidth / Math.max(1, window.innerHeight) >= 1.3) }))) : [];
+    const look = () => { if (quiet()) void fetchNext(ahead, first, between ? { of: activeLevel.id, may: (k) => !betweenNow.current || (k < 2 && quiet()) } : undefined); else t = window.setTimeout(look, 500); };
+    // (the front page says itself when it stands: src/front/link.ts. Without it, or behind a story, once a second)
+    const front = prologue ? (window as { __front?: { ready?: boolean } }).__front : undefined, start = () => { window.clearTimeout(t); void fetchNext(ahead, first); };
+    if (!front) t = window.setTimeout(look, 1000);
+    else if (front.ready) start();
+    else window.addEventListener('sloth-front-ready', start, { once: true });
+    return () => { window.clearTimeout(t); window.removeEventListener('sloth-front-ready', start); };
+  }, [screen, ahead, between, prologue]);
 
   const handleNextStage = () => {
     if (nextStage) startLevel(nextStage);
@@ -1541,7 +1567,11 @@ export default function App() {
           onPlaySecret={() => startLevel(THORNBARK_LEVEL)}
           resumeId={resumeLevel.id}
           onSaveLoaded={onSaveLoaded}
+          onNewGame={onNewGame}
+          trophyCount={badgeCount}
+          trophyTotal={BADGES.length}
           onOpenTrophies={() => openSatchel('world_map', 'trophies')}
+          onOpenCards={() => openSatchel('world_map', 'creatures')}
           onOpenSatchel={() => openSatchel('world_map', 'finds')}
         />
       )}

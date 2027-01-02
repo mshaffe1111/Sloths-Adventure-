@@ -58,6 +58,11 @@ function componentSource(file: string, component: string): string {
   return src.slice(at, next < 0 ? undefined : next);
 }
 
+test('the shared pieces that own Back for a screen do push a handler: BackButton and MenuPage', () => {
+  assert.match(componentSource('components/nav/Nav.tsx', 'BackButton'), /useBack\(onBack\)/);
+  assert.match(componentSource('components/nav/MenuPage.tsx', 'MenuPage'), /useBack\(\(\) => \(back \? back\.onBack\(\) : p\.onClose\(\)\)\)/);
+});
+
 test('every screen of the game has a Back owner that handles Back', () => {
   const missing: string[] = [];
   for (const [screen, owners] of Object.entries(BACK_OWNER)) {
@@ -65,7 +70,7 @@ test('every screen of the game has a Back owner that handles Back', () => {
     for (const o of owners) {
       if (o === 'app') {
         if (!androidBack.includes(`'${screen}'`)) missing.push(`${screen}: App.tsx androidBack has no branch for it`);
-      } else if (!/useBack\(|<BackButton\b|'Escape'/.test(componentSource(o.file, o.component))) {
+      } else if (!/useBack\(|<BackButton\b|<MenuPage\b|'Escape'/.test(componentSource(o.file, o.component))) {
         missing.push(`${screen}: ${o.component} (${o.file}) pushes no Back handler and listens for no Escape`);
       }
     }

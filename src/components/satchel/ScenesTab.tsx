@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Jump } from '../nav/Jump.tsx';
+import { GAMES_TITLE } from '../about/gamesWeLove.ts';
 import { PaintedIcon } from '../icons/PaintedIcon.tsx';
 import { KIND_LABEL, sceneList, sceneUnlocked, type SceneEntry, type SceneProgress } from '../../game/sceneList.ts';
 import { WORLD_NAMES } from '../../game/badges.ts';
@@ -8,7 +10,9 @@ import { WORLD_NAMES } from '../../game/badges.ts';
  * open scene one after another, from the prologue. Scenes open by progress (sceneList.ts), so a player who passed them before gets
  * them at once.
  */
-export const ScenesTab: React.FC<{ progress: SceneProgress; onPlay: (queue: SceneEntry[]) => void }> = ({ progress, onPlay }) => {
+export const ScenesTab: React.FC<{ progress: SceneProgress; onPlay: (queue: SceneEntry[]) => void; /** the world he is in: its scenes stand there first */ world: number; /** to "Games we love" */ onGames: () => void }> = ({ progress, onPlay, world, onGames }) => {
+  // (0: the prologue stands with World 1; 11: the end, and after)
+  const [at, setAt] = useState(world);
   const list = sceneList();
   const open = list.filter((e) => sceneUnlocked(e, progress));
   const groups: { world: number; items: SceneEntry[] }[] = [];
@@ -28,7 +32,13 @@ export const ScenesTab: React.FC<{ progress: SceneProgress; onPlay: (queue: Scen
           <PaintedIcon name="play" size={20} /> Play all in order
         </button>
       </div>
-      {groups.map((g) => {
+      <Jump
+        label="The worlds"
+        at={at}
+        onPick={setAt}
+        to={groups.filter((g) => g.world > 0).map((g) => ({ id: g.world, show: g.world === 11 ? <PaintedIcon name="heart" size={28} /> : g.world, label: head(g.world), pale: !g.items.some((e) => sceneUnlocked(e, progress)) }))}
+      />
+      {groups.filter((g) => g.world === at || (g.world === 0 && at === 1)).map((g) => {
         // a world not reached yet shows as one locked line, not a wall of locks
         const any = g.items.some((e) => sceneUnlocked(e, progress));
         return (
@@ -61,6 +71,7 @@ export const ScenesTab: React.FC<{ progress: SceneProgress; onPlay: (queue: Scen
           </React.Fragment>
         );
       })}
+      <button type="button" className="st-btn sh-link" onClick={onGames}>{GAMES_TITLE}</button>
     </>
   );
 };

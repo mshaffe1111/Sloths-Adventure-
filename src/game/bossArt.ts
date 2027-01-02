@@ -42,6 +42,8 @@ const CARD_POSES: Record<number, [string, string, string]> = {
 
 /** the guardians a story card shows after their level as they are, not dizzy: nobody beats these (`beaten` is how each is after it), and the General's fall is no joke */
 export const NOT_DIZZY: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 6, 9, 10]);
+/** who stands or lies on the ground on a story card, and how wide (scene units at scale 1; before his level, after it): a soft shadow lies there under him, as under Pokey (the Queen hung in the air; the lead, 1-1). Who flies, looks out of the water or brings his own ground has none */
+export const CARD_STANDS: Readonly<Record<number, readonly [number, number]>> = { 1: [270, 190], 2: [300, 250], 3: [190, 190], 5: [170, 170], 9: [230, 230] };
 
 
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */

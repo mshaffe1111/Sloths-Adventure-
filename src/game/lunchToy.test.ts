@@ -2,6 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { BOUGH, COURSES, DINER, JACK, LEAP, Leaps, LUNCH, POOL, onSpear, thump, Pokes, REAVER_ROW, REAVER_TOY, reaverLayout } from './direct/lunchHarness.ts';
 import { FOOD } from './lunchArt.ts';
 import { guardianFaults, type GuardDoes, type GuardHim, type GuardTell } from './guardian.ts';
@@ -61,6 +62,7 @@ test('the last picture (the lead, 12-31): the jackfruit has four places, and he 
   const r = play('normal', { late: 0.3, seed: 3 }, { from: 2, one: true, most: 90 }); assert.ok(r.won); assert.equal(r.rounds[2].t > 20, true); const R = new Leaps(COURSES[2], false); let most = 0, n = 0, got = 0, away = false; const tell = { missed: () => 'heart', got: () => { got++; }, cue: () => true, help() {} } as unknown as GuardTell;
   for (let i = 0; i < 30 * 90 && got < JACK.length; i++) { const at = R.does === 'leaps' && !R.stab ? 1 : 0; R.step(1 / 30, { x: R.mid + (R.away ? 0 : JACK[R.at].x), y: POOL.y - BOUGH, vx: 0, vy: 0, grounded: true } as GuardHim, tell); if (R.away !== away) { away = R.away; n = 0; } if (away && !at && R.does === 'leaps' && !R.stab) n++; most = Math.max(most, n); }
   assert.equal(got, JACK.length); assert.equal(JACK.length, 4); assert.equal(most, LEAP.most);
+  /* (and he does not yawn at "There is only the one chair.": awake in every step of the last picture; the clips themselves are drawn on no screen here) */ assert.match(readFileSync(new URL('./lunchCast.ts', import.meta.url), 'utf8'), /steps\(_dt, host, g\) \{ flies\(g, host\); if \(ended\(g\)\) stayAwake\(host\.t\);/);
   let was = thump(false, 0); assert.deepEqual([was.lets, was.sat, was.tall, was.juice], [0, false, 1, 0]); for (let t = 0; t < 9; t += 1 / 30) { const M = thump(false, t); assert.ok(M.lets >= was.lets && M.lets - was.lets < 0.2, `his arms, ${M.lets - was.lets} at once`); assert.ok(Math.abs(M.tall - was.tall) < 0.09, `${M.tall}`); if (M.juice > 0) assert.equal(M.lets, 1); if (M.sat && !was.sat) assert.ok(M.juice > 0.3 && M.juice < 0.6, `the juice ${M.juice} through as he takes knife and fork`); was = M; } assert.ok(was.sat && was.tall === 1);
   for (const [w, h] of [[412, 915], [844, 390]]) { const T = guardianToy(REAVER_TOY, reaverLayout, 'normal'), e = T.sim.e as unknown as { viewCssW: number; viewCssH: number; applyZoom?: () => void; pieceHost: never }; Object.assign(e, { viewCssW: w, viewCssH: h }); e.applyZoom?.(); T.q.resume(e.pieceHost, [2]); let seen = 0;
     guardianPlay(REAVER_TOY, reaverLayout, 'normal', { late: 0.3, seed: 2 }, { on: T, from: 2, most: 90, watch: (_s, q) => { const g = q.g; if (g.word?.word.who !== 'Pokey') return; const f = DINER.voice!(g, 'Flicker')!, p = DINER.voice!(g, 'Pokey')!; seen++; assert.ok(Math.abs(f.x - p.x) > 170, `${w} wide: ${Math.round(Math.abs(f.x - p.x))} px beside him`); } }); assert.ok(seen > 30, `${seen}`); }

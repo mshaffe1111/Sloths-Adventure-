@@ -42,6 +42,23 @@ export const UpdateLink: React.FC = () => {
   );
 };
 
+/** Settings > About, for everybody and always (the front page leaves its row out on a first visit): the whole game fetched anew, as the button on the front page does. Not in the app, which Google Play updates */
+export const RefreshRow: React.FC<{ inStage?: boolean }> = ({ inStage }) => {
+  if (storeBuild()) return null;
+  return (
+    <div className="st-row">
+      <PaintedIcon name="restart" size={40} />
+      <span className="st-row-t">
+        Refresh game
+        <small>{inStage ? 'Not in the middle of a stage: you would start it again' : 'If something looks stuck. Your saved game stays'}</small>
+      </span>
+      <button type="button" className="st-btn" disabled={inStage} onClick={() => void hardRefresh()}>
+        Refresh
+      </button>
+    </div>
+  );
+};
+
 /** in the pause menu, only when a newer build is waiting: it restarts the stage, so it is a button and never automatic */
 export const UpdateRow: React.FC = () => {
   const ready = useUpdateAvailable();
@@ -60,47 +77,20 @@ export const UpdateRow: React.FC = () => {
 };
 
 /**
- * On the title, in the middle of the log under Pokey and Meeca (Matt, 2026-10-31: "people aren't getting the updates and they don't know
- * where to refresh"; "bigger, in the middle of the log, so it pops out"): the version number and date, and two big buttons. A newer build
- * turns them into one big gold "New version ready: tap to refresh". "Refresh game" always does a full refresh (drops the old copy and its
- * caches, hardRefresh), so a stuck phone has a sure way out from the first screen. The store app hides the buttons (Google Play updates it)
- * but keeps the version.
+ * The front page's quiet row (Matt, 2026-10-31: "people aren't getting the updates and they don't know where to refresh"): what its two
+ * buttons say and do. A newer build turns the row into one gold "New version ready: tap to refresh". "Refresh game" always does a full
+ * refresh (drops the old copy and its caches, hardRefresh), so a stuck phone has a sure way out from the first screen. The store app has
+ * neither (Google Play updates it), only the version.
  */
-export const TitleUpdate: React.FC<{ version?: string; day?: string }> = ({ version, day }) => {
+export function useTitleUpdate(): { ready: boolean; words: string; check: () => void; refresh: () => void } {
   const ready = useUpdateAvailable();
   const [state, setState] = useState<'idle' | 'checking' | 'same' | 'unknown'>('idle');
-  const label = [version && `Version ${version}`, day].filter(Boolean).join('  ·  ');
   const run = async () => {
     setState('checking');
     const r = await checkForUpdate();
     setState(r === 'new' ? 'idle' : r);
     if (r !== 'new') window.setTimeout(() => setState('idle'), 4000);
   };
-  return (
-    <div className="ttl-ver">
-      {label && <div className="ttl-ver-l">{label}</div>}
-      {!storeBuild() &&
-        (ready ? (
-          <button type="button" className="ttl-ver-b ttl-ver-ready" onClick={() => void applyUpdate()}>
-            <PaintedIcon name="restart" size={22} />
-            New version ready: tap to refresh
-          </button>
-        ) : (
-          <div className="ttl-ver-row">
-            <button type="button" className="ttl-ver-b" onClick={() => void run()} disabled={state === 'checking'}>
-              {state !== 'same' && <PaintedIcon name="spyglass" size={26} />}
-              {state === 'checking' ? 'Checking…' : state === 'same' ? (
-                <>
-                  Up to date <TextGlyph name="check" size={16} />
-                </>
-              ) : state === 'unknown' ? 'Offline? Try again' : 'Check for updates'}
-            </button>
-            <button type="button" className="ttl-ver-b" onClick={() => void hardRefresh()}>
-              <PaintedIcon name="restart" size={22} />
-              Refresh game
-            </button>
-          </div>
-        ))}
-    </div>
-  );
-};
+  const words = { idle: 'Check for updates', checking: 'Checking…', same: 'Up to date', unknown: 'Offline? Try again' }[state];
+  return { ready, words, check: () => (ready ? void applyUpdate() : state === 'checking' ? undefined : void run()), refresh: () => void hardRefresh() };
+}

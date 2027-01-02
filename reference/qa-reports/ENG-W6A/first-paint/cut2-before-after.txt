@@ -1,0 +1,25 @@
+== before
+1-1 tap to card gone [5891,6574,6034] mid 6034 | longest block mid 1778 | in blocks mid 4893
+1-6 tap to card gone [6143,7282,6625] mid 6625 | longest block mid 2184 | in blocks mid 5402
+5-7 tap to card gone [9910,10587,9718] mid 9910 | longest block mid 2467 | in blocks mid 8490
+9-3 tap to card gone [5754,6449,6136] mid 6136 | longest block mid 1552 | in blocks mid 4929
+1-10 tap to card gone [5653,4335,5244] mid 5244 | longest block mid 1495 | in blocks mid 3782
+== after
+1-1 tap to card gone [5850,5423,5570] mid 5570 | longest block mid 1681 | in blocks mid 4413
+1-6 tap to card gone [6098,5690,6442] mid 6098 | longest block mid 1507 | in blocks mid 4869
+5-7 tap to card gone [8411,8047,8535] mid 8411 | longest block mid 2050 | in blocks mid 7033
+9-3 tap to card gone [4808,4906,5010] mid 4906 | longest block mid 1125 | in blocks mid 4081
+1-10 tap to card gone [4564,4469,4117] mid 4469 | longest block mid 1082 | in blocks mid 2919
+== before
+1-1 tap to card gone [6255,6438,6438] mid 6438 | longest block mid 1943 | in blocks mid 5424
+1-6 tap to card gone [6348,6697,6552] mid 6552 | longest block mid 2049 | in blocks mid 5455
+5-7 tap to card gone [9513,9257,9125] mid 9257 | longest block mid 2203 | in blocks mid 7787
+9-3 tap to card gone [5860,5951,5890] mid 5890 | longest block mid 1970 | in blocks mid 5229
+1-10 tap to card gone [4901,4213,5080] mid 4901 | longest block mid 1429 | in blocks mid 3532
+== after
+1-1 tap to card gone [6052,5918,5835] mid 5918 | longest block mid 1741 | in blocks mid 4585
+1-6 tap to card gone [6428,5988,6035] mid 6035 | longest block mid 1525 | in blocks mid 4829
+5-7 tap to card gone [8661,8592,10478] mid 8661 | longest block mid 2083 | in blocks mid 7263
+9-3 tap to card gone [5625,5875,5807] mid 5807 | longest block mid 1228 | in blocks mid 4786
+1-10 tap to card gone [5115,3831,6063] mid 5115 | longest block mid 1159 | in blocks mid 3587
+ALL

@@ -32,7 +32,7 @@ export function liftForFeet(gy: number, h: number, feetMax: number, lift: number
  */
 /** how far below its feet a painted guardian's card frame reaches, per unit of actor scale (the boss case: 0.62 x the 24-unit drop, and
  * a little for the frame's own shadow) */
-const BEATEN_DROP = 0.62 * 24 + 6;
+export const BEATEN_DROP = 0.62 * 24 + 6;
 
 export function clearOfBox<A extends { kind: string; world?: number; beaten?: boolean; seq?: unknown; y?: number; scale?: number }>(
   a: A, ground: number, h: number, fy: number, z: number, vh: number, lift: number, feetMax: number, sink = 5,

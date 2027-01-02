@@ -8,6 +8,8 @@
  */
 import type { Enemy, Platform, PlayerState } from './types.ts';
 import type { DemoId } from './movesJournal.ts';
+import { pendingSheets } from './atlasLoader.ts';
+import { demoUnseen } from './heroSprite.ts';
 import { drawBranchArt, drawBushArt, drawKitPiece, drawLogArt, drawSwingLianaArt, firstKitReady, paintedKitEnabled } from './protoArt.ts';
 import { VINE_HANG } from './heroVine.ts';
 import { drawRopeAlong } from './ropeArt.ts';
@@ -20,20 +22,8 @@ import { drawVenomSmall } from './venomSmall.ts';
 import { FONT_UI } from './fonts.ts';
 import { withHurtFlash, withWash } from './hurtFlash.ts';
 import { MOSS_TINT } from './sweepPose.ts';
-import { gateArtReady, stageArtReady } from './stageArt.ts';
-import { FLOOR, SCENE_H, SCENE_W, TAU, arc, backdrop, bang, clamp01, eagle, foe, ground, item, lerp, loadBackdrop, pit, pokey, run, snake, sparkle, swingAt, tapRing, vyOf } from './journalStage.ts';
-import { ROAD_LEN, drawRoadScene, isRoadScene, warmRoadScenes } from './journalRoadScenes.ts';
-
-/**
- * Start loading the painted sheets the scenes draw from (the journal opens: HowToPlay.tsx): the backdrop, World 1's exit gate and the
- * shared sheet with the heart, the power-ups and the finds (stageArt.ts). Without it they came in a moment after a page opened.
- */
-export function warmJournalArt(): void {
-  stageArtReady();
-  gateArtReady(1);
-  loadBackdrop();
-  warmRoadScenes();
-}
+import { FLOOR, SCENE_H, SCENE_W, TAU, arc, backdrop, bang, clamp01, eagle, foe, ground, item, lerp, pit, pokey, run, snake, sparkle, stageIn, swingAt, tapRing, vyOf } from './journalStage.ts';
+import { ROAD_LEN, drawRoadScene, isRoadScene } from './journalRoadScenes.ts';
 
 export { SCENE_H, SCENE_W };
 
@@ -47,6 +37,41 @@ export const SCENE_LEN: Record<DemoId, number> = {
   shrine: 3, goals: 3.6, heart: 2.6, power: 2.8, flag: 3, cage: 3.2, finds: 3, ferns: 3.6,
   ...ROAD_LEN,
 };
+
+// ───────────── their pictures ─────────────
+
+/**
+ * A PAGE ASKS FOR ITS OWN PICTURES, when it is opened or about to be, never the whole book (the lead, 1-1; ENG-W6A). The book used to ask for every scene's sheets as it
+ * opened, 4 MB of them, in front of a new player who sees Run, Jump and Punch: on a slow line 1-1 stood waiting behind World 5's chairs for 6 s.
+ * There is no list to keep: each thing drawn asks for its own sheet, so the scene is drawn through once where nobody sees it.
+ */
+const asked = new Map<DemoId, readonly string[]>();
+/** the sheets the scenes have asked for since the book opened */
+const ours = new Set<string>();
+/** the book opens: what an earlier visit asked for may have been let go since, by a level of another world */
+export function openBook(): void { asked.clear(); ours.clear(); }
+/** so many looks at a scene, evenly over its loop, show everything that is ever in it (journalAsk.test.ts) */
+export const LOOKS = 24;
+/** ask for all that scene `id` draws */
+export function askScene(id: DemoId): void {
+  if (asked.has(id) || typeof document === 'undefined') return;
+  const c = document.createElement('canvas'), was = new Set(pendingSheets());
+  c.width = SCENE_W; c.height = Math.ceil(SCENE_H);
+  const g = c.getContext('2d');
+  if (!g) return;
+  // (its clock well on: the first two seconds of a page have rules of their own, below)
+  demoUnseen(() => { for (let k = 0; k < LOOKS; k++) { const t = (SCENE_LEN[id] * k) / LOOKS; g.save(); try { drawScene(g, id, t, 10 + t); } catch { /* shown, it says so itself: JournalDemo.tsx */ } g.restore(); } });
+  c.width = c.height = 0;
+  for (const u of pendingSheets()) if (!was.has(u)) ours.add(u);
+  asked.set(id, [...ours]);
+}
+/** is everything scene `id` shows here? (Asks for it. A file that will not come is not waited for: the scene plays without that piece, as ever) */
+export function sceneIn(id: DemoId): boolean {
+  askScene(id);
+  if (!stageIn()) return false;
+  const late = new Set(pendingSheets());
+  return !asked.get(id)?.some((u) => late.has(u));
+}
 
 // ───────────── the scenes ─────────────
 

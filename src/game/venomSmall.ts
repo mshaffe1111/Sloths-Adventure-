@@ -4,6 +4,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSheet } from './sheetBake.ts';
+import { cardHead, type Head, type Heads } from './cardHead.ts';
 import { VENOM_SMALL } from './venomSmallSheet.ts';
 
 export const VENOM_SMALL_URL = new URL('../assets/enemies/venom-small.webp', import.meta.url).href;
@@ -12,6 +13,9 @@ export type VenomPose = keyof typeof VENOM_SMALL;
 const K = 320 / VENOM_SMALL.calm.h / (3 * 0.62 * 1.3);
 /** tied, he is painted so much bigger on the sheet (in his own knot, as at the end of the level: reference/art/w1-knot/tied.mjs, ART-W6): his head is as big as in the talk */
 const TIED = 0.76;
+/** his head on his card, his crown to his chin: before, as he threatens, after (storyFaces.ts; in each picture's px) */
+const headOf = (p: VenomPose, head: Head, k = K) => cardHead({ footX: VENOM_SMALL[p].w / 2, footY: VENOM_SMALL[p].h - 6, head }, k);
+export const VENOM_HEADS: Heads = [headOf('calm', [200, 352, 0, 113]), headOf('angry', [236, 375, 0, 118]), headOf('tied', [320, 475, 0, 108], K * TIED)];
 let img: HTMLImageElement | null = null, ready = false;
 /** asked for, and there */
 export function loadVenomSmall(): boolean {

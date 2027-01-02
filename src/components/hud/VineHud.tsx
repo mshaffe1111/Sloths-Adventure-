@@ -32,6 +32,7 @@ import './hud.css';
 import { POWER_UP_SECS } from '../../game/powerUps.ts';
 import { facesKey, type Face } from '../../game/followFaces.ts';
 import { LineFace } from './LineFace.tsx';
+import { useTapLift } from '../tapLift.ts';
 
 export interface VineHudProps {
   levelConfig: LevelConfig;
@@ -112,6 +113,7 @@ export const CHIP_SHOW = 3500;
 
 export const VineHud: React.FC<VineHudProps> = (props) => {
   const { levelConfig, hp, maxHp, currentObjectiveCount, targetObjectiveCount, distanceRatio = 0, score, onMenu, activePowerUp, powerUpTimer, lives = 3, heroPoint } = props;
+  const menuTap = useTapLift<HTMLButtonElement>(() => onMenu());
   const isBoss = props.bossHp !== undefined && props.bossMaxHp !== undefined;
   const dotStage = levelConfig.id === DOT_STAGE_ID;
   // Meeca's stage: no hearts, lives or score (nothing can hurt her), the count plate only ("M. 1/5"), and her title card instead of the goal card
@@ -620,7 +622,7 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
             type="button"
             className="vh-menu painted"
             data-hud-fade=""
-            onClick={onMenu}
+            {...menuTap}
             aria-label="Settings (pauses the game)"
             title="Settings [Esc]"
             style={{ right: g.gutter - (mbw - lw) / 2, top: base - Math.round(6 * k), width: mbw, height: mbh }}
@@ -632,7 +634,7 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
             type="button"
             className="vh-menu"
             data-hud-fade=""
-            onClick={onMenu}
+            {...menuTap}
             aria-label="Settings (pauses the game)"
             title="Settings [Esc]"
             style={{ right: g.gutter - (g.menuHit - mw) / 2, top: base - 4, width: g.menuHit, height: g.menuHit + 6 }}
@@ -689,7 +691,7 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
       )}
 
       {showCard && !counting && (
-        <GoalCard key={`${levelConfig.id}#${props.runKey ?? 0}`} stageId={levelConfig.id} label={stageLabel} info={info} target={target} lane={safe} mode={mode} counter={counterRef} />
+        <GoalCard key={`${levelConfig.id}#${props.runKey ?? 0}`} stageId={levelConfig.id} label={stageLabel} info={info} target={target} lane={safe} mode={mode} insets={ins} counter={counterRef} />
       )}
 
     </div>

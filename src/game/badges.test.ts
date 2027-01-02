@@ -181,7 +181,7 @@ test('Ghost Walk: ten clears without a hit, over any number of stages', () => {
 
 test('naturalist needs every creature in the journal: the 9 predators there are and everybody met on the road (12-30: the hand-made worlds are in it; 12-31: no spider any more)', () => {
   const nat = BADGE_BY_ID.naturalist, all = JOURNAL_CARDS.length;
-  assert.equal(all, 50);
+  assert.equal(all, 62); // (1-1-2027: twelve who still had no card)
   assert.equal(nat.desc, `Meet all ${all} creatures in the journal`);
   const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'caiman', 'turtle', 'harpy'];
   let s = recordStage(emptyStore(), stage({ seen: predators }));
@@ -358,4 +358,10 @@ test('every medal has its painted emblem and tier medallion in the medal sheet',
     const m = MEDALLION_FRAMES[t];
     assert.ok(m.r > 0.15 && m.r < 0.45 && Math.abs(m.cx - 0.5) < 0.12 && Math.abs(m.cy - 0.5) < 0.12, `${t}: enamel ${JSON.stringify(m)}`);
   }
+});
+
+test('Friends Freed asks 10, 30 and 60 (the lead, 1-1), under the names the old 10, 75 and 300 were saved with: who has one keeps it', () => {
+  const f = BADGES.filter((b) => b.name.startsWith('Friends Freed'));
+  assert.deepEqual(f.map((b) => b.id), ['freed_10', 'freed_75', 'freed_300']);
+  for (const [b, n] of f.map((b, i) => [b, [10, 30, 60][i]] as const)) assert.match(b.desc, new RegExp(`^Free ${n} friends`));
 });

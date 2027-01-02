@@ -136,13 +136,15 @@ export const SEALED = chapter({ name: 'WORLD 6 · THE SEALED NOTE', w: 6, m: 'du
 ]);
 
 // ART HOOK: the nest-in-the-storm plate (two grown sloths seen from behind, going out along the branch; a cub's hands on the rim) belongs on the "It had been his parents' nest" beat once it is painted.
-export const STORM = chapter({ name: 'MEMORY · THE SINGING STORM', w: 1, m: 'storm', cue: 'tender', i: 0.3, base: { memory: true, plate: 'nest-night', particles: 'rain' } }, [
+/** the night nest lies at the painting's left: an upright screen, which sees a part of its width, looks a little further that way (the cub's back touched the screen's edge; the lead, 1-1) */
+const NEST = { plate: 'nest-night', plateX: 0.31 };
+export const STORM = chapter({ name: 'MEMORY · THE SINGING STORM', w: 1, m: 'storm', cue: 'tender', i: 0.3, base: { memory: true, ...NEST, particles: 'rain' } }, [
   N('A storm, in the old nest. Pokey was small, and the nest was bigger than he was.', kn('duck'), { cue: 'dread', i: 0.2 }),
   P('It\'s only weather.', `${kn('duck')} ${mn('happy')}`, { p: { fx: [{ at: 0.4, kind: 'flash', dur: 0.3, amount: 0.5 }] } }),
   M('You\'re holding the nest with both hands.', `${kn('duck')} ${mn('talk')}`),
   P('It\'s a very good nest. I want it to stay.', `${kn('duck')} ${mn('talk')}`),
-  N('It had been his parents\' nest. He remembered a few small things about them. The sound his father\'s claws made on the bark, coming home. His mother humming something he could never get all the way back.', kn('sad'), { cue: 'sorrow', i: 0.3, p: { plate: 'nest-storm' } }),
-  N('On a night like this one they\'d gone out along the far branches, and afterward the grown-ups said it was a storm, sweetheart, and talked about something else. No one ever said what they went out for.', kn('sad'), { cue: 'sorrow', i: 0.3, p: { plate: 'nest-storm' } }),
+  N('It had been his parents\' nest. He remembered a few small things about them. The sound his father\'s claws made on the bark, coming home. His mother humming something he could never get all the way back.', kn('sad'), { cue: 'sorrow', i: 0.3, p: { plate: 'nest-storm', plateX: 0.5 } }),
+  N('On a night like this one they\'d gone out along the far branches, and afterward the grown-ups said it was a storm, sweetheart, and talked about something else. No one ever said what they went out for.', kn('sad'), { cue: 'sorrow', i: 0.3, p: { plate: 'nest-storm', plateX: 0.5 } }),
   M('Can I sit?', `${kn('duck')} ${mn('talk')}`),
   P('It\'s small.', `${kn('duck')} ${mn('talk')}`),
   M('I\'m small.', `${kn('worried')} ${mn('happy')}`, { cue: 'meeca', i: 0.4 }),
@@ -150,8 +152,8 @@ export const STORM = chapter({ name: 'MEMORY · THE SINGING STORM', w: 1, m: 'st
   M('♪ Slow the rain... slow the thunder... ♪', `${kn('worried')} ${mn('sing')}`, { cue: 'meeca', i: 0.8, sting: 'bloom', m: 'dusk', p: { particles: 'petals' } }),
   N('The thunder kept coming. After a while, he could hear her over it.', `${kn('sleep')} ${mn('sing')}`, { cue: 'tender', i: 0.6 }),
   P('Who taught you that?', `${kn('happy')} ${mn('happy')}`),
-  M('Grandma. It was her song first. She has a music box that plays it, with a little iron key. When it runs down, I sing the rest.', `${kn('happy')} ${mn('think')} GR:box_sit@.76*.9`, { cue: 'grandma', i: 0.5 }),
-  N('Down in the house, the music box ran down. She went on without it, and he fell asleep with both hands still on the nest.', `${kn('sleep')} ${mn('happy')} GR:hum_sit@.86*.7`, { cue: 'pokey', i: 0.5, p: { particles: 'sparkles' } }),
+  M('Grandma. It was her song first. She has a music box that plays it, with a little iron key. When it runs down, I sing the rest.', `${kn('happy')} ${mn('think')} GR:box_sit@.72*.9`, { cue: 'grandma', i: 0.5 }),
+  N('Down in the house, the music box ran down. She went on without it, and he fell asleep with both hands still on the nest.', `${kn('sleep')} ${mn('happy')} GR:hum_sit@.78*.7`, { cue: 'pokey', i: 0.5, p: { particles: 'sparkles' } }),
 ]);
 
 // ═════════════════════════════════ World 7 · who the General is ═════════════════════════════════

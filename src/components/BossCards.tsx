@@ -15,8 +15,17 @@ import { realStageIds } from '../game/worldsData.ts';
 import { useBack } from './nav/useBack.ts';
 import { fetchTitle } from './title/TitleScene.tsx';
 import { stageTitle } from '../game/extraStages.ts';
+import { WORLD_PLATES } from '../game/plateData.ts';
 
 /** keyboard shortcut hints only make sense when there is a keyboard (not on a touch-only phone) */
+/** the painted place behind a card, dimmed: the picture the scene before it stood in, so it is there already (never a black hole: MENUS, 1-1). Till it is in, the dark green of before */
+const Behind: React.FC<{ plate: string }> = ({ plate }) => {
+  const [here, setHere] = React.useState(false);
+  return <img className={`clr-behind${here ? ' here' : ''}`} ref={(im) => { if (im?.complete && im.naturalWidth) setHere(true); }} onLoad={() => setHere(true)} src={new URL(`../assets/story/plates/${plate}.webp`, import.meta.url).href} alt="" aria-hidden="true" draggable={false} decoding="async" />;
+};
+/** a guardian's world, by its story picture; World 9's is his own cave, Thornbark's the ruins he is hidden in */
+const plateOf = (world: number | 'thornbark'): string => (world === 9 ? 'drake-cave' : WORLD_PLATES[Object.keys(WORLD_PLATES).find((k) => k.startsWith(`${world === 'thornbark' ? 7 : world}-`)) ?? '1-day'].plate);
+
 const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
 
 /**
@@ -84,9 +93,13 @@ export const BossIntroCard: React.FC<{ levelConfig: LevelConfig; onGo: () => voi
   }, []);
   return (
     <div className="clr-scrim boss select-none">
+      <Behind plate={plateOf(key)} />
       <GhostOnExit />
       <div className="clr-card boss-card" role="dialog" aria-label={`${crestName(key)}: the guardian`}>
         <ClrRibbon title={levelConfig.secret ? 'Secret guardian' : 'Guardian ahead'} />
+        <button type="button" className="mf-corner mf-x" onClick={onBack} aria-label="Back to the map">
+          <PaintedIcon name="close" size={26} />
+        </button>
         <div className="boss-card-pic">
           <Crest world={key} size={short ? 150 : 190} label={crestName(key)} className="boss-card-crest" />
         </div>
@@ -166,6 +179,7 @@ export const EndingCard: React.FC<{ onOpenMap: () => void; onOpenTitle: () => vo
   const h = typeof window !== 'undefined' && window.innerHeight <= 520 ? 120 : 170;
   return (
     <div className="clr-scrim ending select-none">
+      <Behind plate="hill" />
       <GhostOnExit />
       <div className="clr-card ending-card" role="dialog" aria-label="Meeca is home">
         <ClrRibbon title="Meeca is home" />

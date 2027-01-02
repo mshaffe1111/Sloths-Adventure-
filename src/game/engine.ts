@@ -354,7 +354,7 @@ import { mayBeSaid, type SayWho } from './speaker.ts'; // ENG-W5T
 import { waitDue, waitStep } from './waitLine.ts'; // ENG-W5T
 import { hurryHold, panelDue, panelSide, startHold, stepHold, type PanelHold, type PanelSide } from './stagePanel.ts';
 import { STAGE_PANELS } from './storyStage.ts';
-import { introCardUp } from './introCard.ts';
+import { introCardUp, setIntroHero } from './introCard.ts';
 import type { StoryPanel } from './story.ts';
 
 /** how far past the view's edge a log's knock is still heard (px): the bank it slides out from is about to come into view */
@@ -2757,6 +2757,7 @@ export class GameEngine {
       // what his thumb holds, for a pause in mid-air (pause / resume)
       const inp = this.input.state;
       if (this.input.askKeys?.(this.gameTime * 1000) || inp.jumpHeld) this.heldJumpAt = this.gameTime; // (askKeys: a flight's one thumb, ENG-SWIM)
+      if (this.input.thumbs?.keys) { const held = this.heldMask(); this.noKeys(); this.takeThumb(held); } // (they are the owner's: his legs and fists hear nothing of them, thumbs.ts; ENG-W6MUD)
       const d = inp.left ? -1 : inp.right ? 1 : 0;
       if (d) {
         this.heldDir = d;
@@ -3170,7 +3171,8 @@ export class GameEngine {
       this.seenCheck = 0;
       const cam = this.camera;
       for (const e of this.enemies) {
-        if (e.defeated || e.type === 'boss' || e.type === 'ant_hazard' || this.statSeen.has(e.type)) continue;
+        // (somebody who only wants something, like the cub in 3-9, is drawn and moved as an animal of his kind, but he is not the one the card tells how to beat)
+        if (e.defeated || e.type === 'boss' || e.type === 'ant_hazard' || e.kitWant || this.statSeen.has(e.type)) continue;
         if (e.x > cam.x - 60 && e.x < cam.x + cam.viewportWidth + 60 && e.y > cam.y - 60 && e.y < cam.y + cam.viewportHeight + 60) this.statSeen.add(e.type);
       }
     }
@@ -10698,6 +10700,7 @@ export class GameEngine {
       ctx.restore();
       return;
     }
+    if (introCardUp()) { const b = focusHero(this.player.x, this.player.y), c = this.camera, z = this.zoom; setIntroHero(this.currentStage.config.id, this.gameTime, !!(this.arriving || this.travelLook || this.pieces.some((q) => q.showsFirst?.())), this.viewCssX + (b.x0 - c.x) * z, this.viewCssY + (b.y0 - c.y) * z, this.viewCssX + (b.x1 - c.x) * z, this.viewCssY + (b.y1 - c.y) * z); } // (the level's board keeps off him: goalPlace.ts)
     if (this.spire) {
       this.renderSpire(ctx, dpr, world, this.spire);
       ctx.restore(); // end DPR transform
@@ -13331,9 +13334,9 @@ export class GameEngine {
   /** what they said, for the piece that holds him (PieceHost.held) */
   private pieceThumb: { steer: -1 | 0 | 1; jump: boolean } | null = null;
   /** a piece holds him (StagePiece.holdsHim): nothing his thumbs do reaches him this step */
+  private noKeys() { Object.assign(this.input.state, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false }); }
   private stillThumbs() {
-    const inp = this.input.state;
-    Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
+    this.noKeys();
     this.jumpBufferTimer = 0;
     this.upIntent = 0;
     this.climbAssist = 0;
